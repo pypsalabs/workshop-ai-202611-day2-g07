@@ -53,10 +53,27 @@ high German renewable infeed (flow-based market coupling leaves less room then).
   outcomes, which is forbidden for the test week.
 - Runs before M3 (adopted 2026-12-11): 3rd in the run order, after M2 and M4.
 
+## Adaptation after C2 (2026-12-11): trade limits in the market run only
+Since C2 the grid run is a redispatch of the market run (`backcast: redispatch` in the config,
+`apply_redispatch` in `scripts/backcast/solve_week.py`): neighbours, links leaving DE-LU and storage keep
+their market schedule. An NTC or flow-based limit is a **trade** limit, not a physical rating. Applied
+to the lines of the grid run it would throttle physical (and loop) flows and create congestion that
+does not exist. Therefore:
+- Every limit of this step acts **only when `variant == "market"`**. The grid run keeps the physical
+  rating (`s_max_pu` 0.7) and receives the traded volumes through the fixed schedules.
+- This is the one deliberate exception to "everything in `calibrate()` is the same in both runs"; it is
+  exactly the difference between the two runs (market sees trade limits, grid sees physics).
+- Why it is urgent: in C2, with Germany as one copper-plate node and physical border lines, the market
+  run loads up to 20 border lines at their limit at the same time (50 to 99 % of hours in June). The
+  physical grid cannot carry that pattern; the grid run then countertrades 1.4 TWh in the June week
+  (0.3 TWh in January). Realistic trade limits should bring this down; check the countertrade volume
+  (`carrier == "countertrade"` in `solved_grid.nc`) after each change of this step.
+
 ## Tasks
-1. **Import capability (4d):** in `calibrate()`, `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`
+1. **Import capability (4d):** in `calibrate()`, **market run only**,
+   `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`
    (< 0.7, e.g. 0.5), cross-border = DE/LU on exactly one end. Interior lines stay 0.7. Note: `s_max_pu`
-   is symmetric, so it caps export as well.
+   is symmetric, so it caps export as well. Grid run: unchanged (see the adaptation after C2).
 2. **Export limit (4c):** in `custom_extra_functionality`, per snapshot: DE+LU net export ≤ `E_max(t)`
    (sum of `Line-s` and `Link-p` over the cross-border branches, sign = export). Optionally net import
    ≤ `I_max(t)` for an asymmetric import limit.
@@ -65,12 +82,14 @@ high German renewable infeed (flow-based market coupling leaves less room then).
      training-week windows; for the test week only these pre-auction limits, nothing observed.
    - Fallback rule: `E_max(t) = E0 − k · max(0, VRE_avail(t)/load(t) − θ)` with the model's own
      available VRE and load; `E0, k, θ` from published NTC values, not from observed flows.
-   - Apply in both runs (schedules are fixed after the auction).
+   - Apply in the market run only; since C2 the grid run inherits the resulting schedules (they are
+     fixed after the auction), so the limit holds there without a constraint of its own.
 3. Constants (`X_BORDER`, `E0`, `k`, `θ`) at the top of `calibration.py` / the hook, with their source.
 4. One change at a time: first 4d, rerun, score; then 4c, rerun, score. Rows in the score table.
 
 ## Done when
-In the M1 flow plot net export ≤ `E_max(t)` in every hour; scores and NOTES.md written; committed, pushed.
+In the M1 flow plot net export ≤ `E_max(t)` in every hour; countertrade volume of the grid run
+reported per week; scores and NOTES.md written; committed, pushed.
 
 ## Caveats
 NO and SE are not modelled, so the import balance cannot match fully. Do not sweep `X_BORDER` or `k`
