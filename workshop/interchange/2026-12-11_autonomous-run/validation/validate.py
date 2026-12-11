@@ -72,7 +72,7 @@ def compare(a) -> None:
     for lab in labels:
         d = mae[lab] - mae[best]
         se = d.std(ddof=1) / np.sqrt(len(d))
-        qual = lab == best or d.mean() < 2 * se
+        qual = lab == best or d.mean() < 2 * se or d.abs().max() < 1e-6  # review B1: tie counts as qualified
         res.append({"label": lab, "mean_daily_mae": means[lab], "d_mean": d.mean(), "se": se,
                     "d_over_2se": d.mean() / (2 * se) if se > 0 else np.nan, "qualifiziert": qual})
         if qual and accepted is None:
