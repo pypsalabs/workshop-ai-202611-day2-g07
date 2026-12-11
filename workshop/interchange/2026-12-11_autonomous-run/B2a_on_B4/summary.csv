@@ -1,0 +1,3 @@
+week,curt_grid_Onshore wind_gwh,curt_market_Onshore wind_gwh,curt_grid_Offshore wind_gwh,curt_market_Offshore wind_gwh,curt_grid_Solar_gwh,curt_market_Solar_gwh,curt_scored_gwh,curt_observed_gwh,price_mae,price_bias,price_model_mean,curtailment_daily_mae_gwh,negative_price_hours_model,negative_price_hours_observed,load_shedding_grid_mwh,load_shedding_market_mwh,countertrade_twh
+2025-01-06,130.22,0.0,66.24,0.0,0.0,0.0,196.46,321.91,24.34,7.67,98.22,17.94,0,0,604.79,604.79,0.51
+2025-06-23,429.26,81.28,193.69,22.9,0.4,0.0,623.35,230.06,19.81,-7.3,56.32,56.18,0,32,0.0,0.0,0.94

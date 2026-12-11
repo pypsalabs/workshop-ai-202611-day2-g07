@@ -182,7 +182,7 @@ def ntc_border_limits(n: pypsa.Network) -> None:
 
 # Switches of the AUTO steps (merge with C1/C2: each step is re-solved in the order
 # start -> B2 -> B4 -> B2a -> B3 ...; a step stays on once its run is done).
-STEPS = {"B2": True, "B2a": False, "B4": True}
+STEPS = {"B2": True, "B2a": True, "B4": True}
 
 
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
