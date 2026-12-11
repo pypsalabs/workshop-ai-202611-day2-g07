@@ -9,7 +9,8 @@ Startzeile für den Chat:
 > Lies `AGENTS.md`, `workshop/BACKCAST.md`, `workshop/plan/README.md` und
 > `workshop/plan/D_auftrag_autonom.md` und führe den autonomen Auftrag vollständig aus, ohne Rückfragen.
 
-Umfang: Phase A sammelt Daten (Teil D). Phase B setzt die bereits entschiedenen Modellschritte um: M3b,
+Umfang: Phase A repariert M2 (Windprofile im Workflow, Option B aus `OPTIONS.md`), repariert die
+M1-Diagnose, falls nötig, und sammelt Daten (Teil D, parallel durch Subagenten). Phase B setzt die bereits entschiedenen Modellschritte um: M3b,
 M4.1, M5 (ohne Exportgrenze), den Rest von M4 und M3a/3b. Nach jedem Modellschritt wird die M1-Diagnose
 neu erzeugt. **Nicht** Teil des Auftrags: M6 (Einsatzplanung, ändert den gemeinsamen Workflow), die
 Exportgrenze aus M5, die offenen Optionen aus den M2-Notizen, M7 (Abgabe).
@@ -32,7 +33,8 @@ Exportgrenze aus M5, die offenen Optionen aus den M2-Notizen, M7 (Abgabe).
    über 1 GWh pro Woche über den Stand davor, oder `backcast_all` scheitert. Dann `git checkout` der
    geänderten Dateien auf den letzten Commit, Ursache in NOTES.md, weiter mit dem nächsten Schritt.
 6. **Ein Modellschritt = eine Änderung:** umsetzen, `pixi run snakemake backcast_all -c4 --configfile
-   config/config.backcast.yaml`, Diagnose in den eigenen Ordner (B0), eine Zeile in der Punktetabelle in
+   config/config.backcast.yaml config/config.m2-wind.yaml` (die zweite Datei, sobald A0 sie angelegt
+   hat), Review-Subagent, Diagnose in den eigenen Ordner (B0), eine Zeile in der Punktetabelle in
    `workshop/plan/README.md`, NOTES.md, ein Commit.
 7. **Datenquellen:** Rohdaten in `raw/` (git-ignoriert), Skripte daneben, Auswertung mit `pixi run python
    -I <skript> <pfade>`.
@@ -42,6 +44,77 @@ Exportgrenze aus M5, die offenen Optionen aus den M2-Notizen, M7 (Abgabe).
 10. **Parameter-CSV-Schema** für alle gesammelten Werte: `group, item, quantity, value, low, high, unit,
     season, source, retrieved, status` (`ok`, `range`, `derived`, `not_found`).
 
+
+## 0b. Subagenten: Entscheidungen, Prüfung, parallele Datensuche
+
+Statt Rückfragen an die Gruppe nutzt der Auftrag Subagenten (Agent-Tool). Ihre Ergebnisse sind
+Empfehlungen; der Hauptagent setzt sie um, außer sie verletzen eine Regel aus Abschnitt 0 (dann gilt
+die Regel, und der Konflikt steht in NOTES.md).
+
+- **Entscheidungs-Subagent** (frischer Agent, kein Fork), wenn eine Wahl zwischen Kandidaten nötig ist,
+  die hier nicht schon festgelegt ist. Er bekommt: die Kandidaten, die Kriterien in fester Reihenfolge
+  (1. Regeln aus AGENTS.md, 2. Quelle/Physik, 3. Fehler außerhalb der Stichprobe, nie Trainingsscores),
+  die Pfade der Daten. Er gibt zurück: Wahl, Begründung in 3–5 Sätzen, verworfene Kandidaten mit Grund.
+  Wahl und Begründung wörtlich in NOTES.md unter „Entscheidungen“.
+- **Review-Subagent** (frischer Agent) nach jedem Schritt, vor dem Commit. Er bekommt den Diff
+  (`git diff`), die NOTES.md des Schritts und den Auftrag, **nicht** die eigene Einschätzung des
+  Hauptagenten. Er prüft: Daten der Testwoche verwendet? Parameter nach Trainingsscores gewählt? Gilt die
+  Änderung für jede Woche 2025? Fehler im Code (Vorzeichen, Einheiten, Varianten markt/netz, nur
+  Deutschland wo gemeint)? Stimmen die Zahlen in NOTES.md mit den Dateien? Ergebnis: Liste von Befunden
+  mit Schwere. Befunde „kritisch“ werden behoben (eine Runde), die übrigen behoben oder in NOTES.md
+  begründet. Höchstens eine Review-Runde je Schritt.
+- **Daten-Subagenten** für A1–A5, parallel gestartet, während der Workflow in A0 die Profile neu baut.
+  Jeder bekommt genau seinen Abschnitt dieses Auftrags, Abschnitt 0 und seinen Zielordner; er schreibt
+  nur dort und **committet nicht** (der Hauptagent prüft und committet, damit keine Git-Konflikte
+  entstehen). Höchstens 5 Subagenten gleichzeitig; Speichergrenze des Arbeitsbereichs beachten (ein
+  laufender Neubau mit `-c2` plus Subagenten, die nur Daten laden, passt).
+
+## Phase A0 – M2-Reparatur: Windprofile im Workflow (Option B)
+
+Hintergrund: `workshop/interchange/2026-12-11_wind-calibration/OPTIONS.md`, Option B. Das Offshore-Profil
+sättigt (Anlage `NREL_ReferenceTurbine_2020ATB_5.5MW`, Nennleistung bei 9,8 m/s), die Kurve muss 0,8855
+auf ~0,5 drücken und kann windreiche Stunden nicht abbilden; die Onshore-Spitzen sind zu hoch.
+**Vorab entschieden** (Vorgabe der Gruppe 2026-12-11, B vorgezogen):
+- Änderungen in einer eigenen Konfigurationsdatei `config/config.m2-wind.yaml`, ab dann bei **jedem**
+  Lauf hinter `config/config.backcast.yaml` angeben (auch `backcast_test` für die Abgabe; in
+  `workshop/plan/README.md` und `M7_handin.md` vermerken).
+- Die Nachbarländer ändern sich mit (der Standard-Workflow kann `renewable:` nicht auf Deutschland
+  begrenzen). Das wird akzeptiert und dokumentiert (bricht D8 aus `OPTIONS.md`).
+- Neubau mit `-c2` (Speicher), ~15 Minuten je Änderung.
+- **Annahme-Regel:** Nach jedem Neubau `fit_wind.py` neu anpassen (Einstellungen aus `workshop/wind_fit.yaml`,
+  Modus `balanced`) und `fit_wind.py --compare` laufen lassen. Die Änderung bleibt, wenn der
+  Leave-one-month-out-Fehler (mittlerer |Fehler| der Monatsenergie gegen die Prognose) der betroffenen
+  Technologie **nicht größer** ist als vorher (onshore 4,5 %, offshore 7,7 %) **oder** um höchstens
+  1 Prozentpunkt größer und der Anteil gesättigter Stunden (`p_max_pu` ≥ 0,99 × Maximum) deutlich
+  sinkt. Sonst Konfiguration zurücknehmen, neu bauen, dokumentieren.
+
+| Schritt | Änderung | Kandidaten / Wahl |
+|---|---|---|
+| **A0.1 Onshore-Glättung** | `renewable: onwind: resource: smooth: true` | fest |
+| **A0.2 Offshore-Anlage + Glättung** | `renewable: offwind-ac: resource: turbine: <T>`, `smooth: true`, `correction_factor: 1.0` (Glättung enthält schon Parkverluste η 0,95; beides zusammen zählte doppelt) | `<T>` wählt der **Entscheidungs-Subagent** zwischen `Vestas_V164_7MW_offshore` und `Siemens_SWT_107_3600kW` (atlite-Bibliothek), Kriterium: Nähe der Nennwindgeschwindigkeit und spezifischen Leistung (W/m²) zur leistungsgewichteten deutschen Offshore-Flotte (WindGuard-Bericht, PDF in `../2026-12-11_wind-fit/raw/`) |
+
+Je Schritt: Neubau, Neuanpassung, `backcast_all`, Diagnose in
+`workshop/interchange/2026-12-11_wind-calibration/diag_4_<name>/`, Score-Zeile, Abschnitt in der M2-
+NOTES.md, Review-Subagent, Commit. Danach in den M2-Notizen den Status von Option B und C aktualisieren
+(„B ausgeführt; C: Januar nach M4/M5 erneut bewerten“).
+
+## Phase A0b – M1-Reparatur, falls nötig
+
+Die Diagnose (`diagnostics.py`, `report.py`) muss nach jedem Schritt ihre vier Prüfungen bestehen: Preis =
+`predictions.csv`; Summe der Abregelung je Technologie ≈ `metrics.csv` (Abweichung nur durch die
+Begrenzung je Technologie); deutsche Energiebilanz geht in beiden Läufen auf (< 1 MW); keine Ausnahme.
+Schlägt eine Prüfung fehl, weil das **Werkzeug** die neue Modellstruktur nicht kennt (nicht weil das
+Modell falsch rechnet), wird das Werkzeug repariert. Erwartbare Fälle:
+- geänderte Konfiguration (A0) → Pfade/Netze unverändert, aber Offshore-Generatoren und Nachbarn neu;
+- aufgeteilte Generatoren (B3, B8) → Gruppierung nach `carrier`, nicht nach Namen;
+- die Senke aus B8 → eigener Träger (z. B. `curtailment sink`), in Mix und Energiebilanz als eigene
+  Zeile, **nicht** in der Abregelung (die bewertete Definition in `compute_metrics.py` bleibt unverändert);
+- negative Preise und Preisbänder ≤ 0 → Preisband-Grafik muss leere Bänder vertragen.
+Regeln: Die bewertete Definition (`scripts/backcast/compute_metrics.py`) wird **nie** geändert. Der
+M1-Baseline-Ordner bleibt unverändert (Werkzeug nur mit Zielordner aufrufen). Jede Reparatur: eigener
+Commit „M1 repair: …“ mit Grund, Review-Subagent, Vermerk in
+`workshop/interchange/2026-12-11_diagnostics/NOTES.md`.
+
 ## Vorbedingung für Phase B (prüfen, nicht fragen)
 
 `git status` darf in `workshop/calibration.py`, `config/`, `rules/`, `scripts/` und
@@ -50,7 +123,7 @@ zeigen (das wäre jemand anderes, der gerade daran arbeitet). Sonst: Phase A vol
 Phase B auslassen und im Schlussbericht vermerken. Dasselbe, wenn `diagnostics.py` keinen Zielordner als
 Argument annimmt (`diagnostics.py <ordner>`).
 
-## Phase A – Daten (keine Modelländerung)
+## Phase A – Daten (keine Modelländerung; parallel durch Daten-Subagenten, siehe 0b)
 
 Ordner: `workshop/interchange/2026-12-11_heat-demand/`, `…_ntc/`, `…_res-marketing/`, `…_plant-costs/`.
 
@@ -127,6 +200,8 @@ negative Preisstunden, Nutzung der Senke aus B8 (Energie je Woche).
 
 ## Abschluss
 
+0. Reihenfolge des ganzen Laufs: A0.1 → A0.2 (Daten-Subagenten A1–A5 laufen parallel dazu) → A0b
+   nach Bedarf → B1 … B9.
 1. Punktetabelle in `workshop/plan/README.md` hat eine Zeile je ausgeführtem Schritt; Statusspalten der
    betroffenen Schritte aktualisiert (`done`, `teilweise`, `ausgelassen: Grund`).
 2. Ein zusammenfassendes `workshop/interchange/<datum>_autonomous-run/NOTES.md`: Tabelle aller Schritte
@@ -136,6 +211,8 @@ negative Preisstunden, Nutzung der Senke aus B8 (Energie je Woche).
 4. Schlussbericht im Chat mit denselben Punkten. Keine Rückfrage.
 
 ## Fertig, wenn
+Phase A0: A0.1 und A0.2 ausgeführt oder nach der Annahme-Regel zurückgenommen, jeweils mit
+Score-Zeile und Diagnose; Phase A0b: alle Diagnose-Prüfungen nach jedem Schritt bestanden.
 Phase A: vier Datenordner mit CSV (Quelle oder `not_found` je Zeile) und NOTES.md gepusht, Wärmeindex
 mit 8760 Stunden. Phase B: jeder Schritt B1–B9 ausgeführt, zurückgenommen oder mit Grund ausgelassen;
 jede ausgeführte Änderung mit Score-Zeile, Diagnose-Ordner und Commit; der M1-Baseline-Ordner unverändert.
