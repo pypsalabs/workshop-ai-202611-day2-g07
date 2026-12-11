@@ -1,6 +1,6 @@
 # M2 – Offshore placement and wind availability, onshore and offshore
 
-Run order: 1st after M1 (see README). Status: **ready to start** (prepared 2026-12-11).
+Run order: 1st after M1 (see README). Status: **done** 2026-12-11, see `workshop/interchange/2026-12-11_wind-calibration/NOTES.md`.
 
 ## Goal
 The model's wind is too high: offshore available ×2.1 the measured output in both training weeks,

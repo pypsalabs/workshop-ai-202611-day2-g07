@@ -7,7 +7,7 @@ Model: p_max_pu_cal[g,t] = f(p_max_pu[g,t]) for every German onwind / offwind ge
 piecewise-linear on fixed knots, f(0) = 0, f <= 1; the unknowns are the non-negative rises of f per
 segment, solved with scipy.optimize.lsq_linear so that the national available output
 sum_g p_nom_g f(p_max_pu[g,t]) matches the forecast in the least-squares sense, plus a small penalty on
-changes of slope (SMOOTH, optional first argument, default 0.3) so that f has no plateaus.
+changes of slope (SMOOTH, optional first argument, default 0.03) so that f has no plateaus.
 
 Inputs (no observed outcome of the test week; nothing from September):
   p_max_pu, p_nom  resources/de-backcast-2025/networks/backcast_2025.nc, i.e. the network solve_week reads
@@ -57,7 +57,7 @@ TECH = {  # name -> (carrier prefix, forecast column, knots of f, colour)
 LABEL = {"onwind": "Onshore wind", "offwind": "Offshore wind"}
 
 
-SMOOTH = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3  # weight of the slope-change penalty
+SMOOTH = float(sys.argv[1]) if len(sys.argv) > 1 else 0.03  # weight of the slope-change penalty
 
 
 def smoothness_rows(knots, p_nom_total, hours):

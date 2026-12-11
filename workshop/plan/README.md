@@ -14,8 +14,8 @@ Steps in the order they are carried out (file names keep their original numbers)
 | Order | Step | File | Content | Status |
 |---|---|---|---|---|
 | 0 | M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, borders, price response vs observed | **done** 2026-12-11: [REPORT.md](../interchange/2026-12-11_diagnostics/REPORT.md) |
-| 1 | M2 | [M2_wind.md](M2_wind.md) | Offshore capacity to the right sea, then wind availability `f(p_max_pu)` onshore and offshore | **next, ready to start** |
-| 2 | M4 | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Plant costs (fuel/CO2, efficiencies, cost spread), availability (incl. biomass), must-run (CHP heat, lignite floor) | open |
+| 1 | M2 | [M2_wind.md](M2_wind.md) | Offshore capacity to the right sea, then wind availability `f(p_max_pu)` onshore and offshore | **done** 2026-12-11: [NOTES.md](../interchange/2026-12-11_wind-calibration/NOTES.md); open options for the group there |
+| 2 | M4 | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Plant costs (fuel/CO2, efficiencies, cost spread), availability (incl. biomass), must-run (CHP heat, lignite floor) | **next** |
 | 3 | M5 | [M5_borders.md](M5_borders.md) | Seasonal published NTC per border as `s_max_pu`; export limit at high renewables | open |
 | 4 | M3 | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids; no grid-caused solar curtailment, expensive renewable redispatch | open |
 | 5 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment (replaces the transitional lignite floor) | open |
@@ -39,6 +39,7 @@ table below. One change at a time, one commit per change.
 |---|---|---|---|---|---|---|
 | Baseline | 22.2 | 18.7 | 20.4 | 72.5 | 0 | `workshop/backcast-baseline/` |
 | M2.1 offshore to published sea split | 22.2 | 18.7 | 23.0 | 60.7 | 0 | offshore grid curtailment Jan 102→49, Jun 277→167 GWh |
+| M2.2 wind curves f(p_max_pu) to TSO forecast | 25.9 | 19.6 | 44.9 | 29.7 | 0 | wind ≈ forecast; Jan curtailment 8 vs 322 GWh (no must-run yet, M4); Jan price bias +8.5 |
 
 ## Rules that hold for every step
 
@@ -84,4 +85,14 @@ table below. One change at a time, one commit per change.
 - Order M5 before M3; lignite: running costs first (M4 4c), then a transitional floor from literature,
   replaced by unit commitment in M6. (Adopted with the instruction to adapt the whole plan; revisit if
   the group disagrees.)
-- Every step: rerun `diagnostics.py` and `report.py` and compare with the M1 report.
+- Every step: rerun `diagnostics.py` and `report.py` and compare with the M1 report. Both take an
+  output folder (`diagnostics.py <dir>`, `report.py <dir>`); write into the step's interchange folder so
+  the M1 baseline report stays.
+
+## Group decisions in M2 (2026-12-11)
+
+- Wind target: TSO day-ahead forecast, fitted curve per technology (not hourly scaling to the forecast).
+- After M2 January grid curtailment is 8 vs 322 GWh observed: the baseline's curtailment came from wind
+  that did not exist. Expected to come back with must-run (M4) and borders (M5); do not raise the wind to
+  recover it. Open options (lower bound from measured output; offshore turbine/smoothing in the workflow)
+  in the M2 NOTES.md.

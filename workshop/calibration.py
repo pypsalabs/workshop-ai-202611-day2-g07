@@ -18,6 +18,9 @@ Changes that need the full workflow (for example another number of nodes) go
 into a config file instead; see workshop/BACKCAST.md.
 """
 
+from pathlib import Path
+
+import numpy as np
 import pandas as pd
 import pypsa
 
@@ -52,6 +55,25 @@ def relocate_offshore(n: pypsa.Network) -> None:
         n.generators.loc[g[finite], attr] = col[finite] * scale[finite]
 
 
+# --- M2.2: one availability curve per wind technology -------------------------------------------
+# p_max_pu_cal = f(p_max_pu), element-wise for every German onwind and offwind generator. f is
+# monotone piecewise-linear, fitted to the TSO day-ahead wind forecast (before curtailment) of the
+# two training weeks by workshop/interchange/2026-12-11_wind-calibration/fit_wind.py.
+WIND_CURVES = Path(__file__).with_name("wind_calibration.csv")
+
+
+def apply_wind_curves(n: pypsa.Network) -> None:
+    curves = pd.read_csv(WIND_CURVES)
+    de = n.generators.bus.map(n.buses.country) == "DE"
+    for carrier, c in curves.groupby("carrier"):
+        g = n.generators.index[de & n.generators.carrier.str.startswith(carrier)]
+        g = g.intersection(n.generators_t.p_max_pu.columns)
+        if g.empty:
+            continue
+        p = n.generators_t.p_max_pu[g].to_numpy()
+        n.generators_t.p_max_pu[g] = np.clip(np.interp(p, c.x, c.y), 0.0, 1.0)
+
+
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     Adjust the network before it is solved.
@@ -67,6 +89,7 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
         The full workflow configuration.
     """
     relocate_offshore(n)
+    apply_wind_curves(n)
 
     # Examples (remove the comment sign to try one):
     #
