@@ -111,6 +111,7 @@ backcast:
   calibration_data: # files calibrate() reads; a change reruns the solves
   - workshop/wind_calibration.csv
   - workshop/fuel_prices_2025.csv
+  - workshop/ntc_seasonal_2025.csv
   observed_dir: data/backcast/observed
   # Grid run as a redispatch of the market run, as transmission operators do
   # it (scripts/backcast/solve_week.py): generators outside DE-LU, links that

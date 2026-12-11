@@ -147,9 +147,42 @@ def waste_must_run(n: pypsa.Network) -> None:
         n.generators_t.p_min_pu[tv] = n.generators_t.p_max_pu[tv]
 
 
+# --- B4 (M5): published NTC per direction as a net-exchange limit, market run only -----------------
+# Group decision G3, method_B4/METHOD.md section 1. Trade capacities limit the market, not the
+# physics: the grid run keeps its lines (0.7) and takes over the market schedule via the redispatch
+# (C2). For each German border with a published NTC (workshop/ntc_seasonal_2025.csv, copy of
+# interchange/2026-12-11_ntc: CH 1146 out / 3867 in, ElCom 2025; DK 3500 both, Energistyrelsen 2025)
+# the branches and their signs go to n.meta["b4_ntc"]; data/custom_extra_functionality.py adds
+# -NTC_import <= sum(sign * flow) <= NTC_export for every snapshot. Other borders keep 0.7.
+NTC_FILE = Path(__file__).with_name("ntc_seasonal_2025.csv")
+
+
+def ntc_border_limits(n: pypsa.Network) -> None:
+    ntc = pd.read_csv(NTC_FILE)
+    ntc = ntc[(ntc.group == "ntc") & ntc.value.notna()]
+    season = "winter" if week_monday(n).month in (10, 11, 12, 1, 2, 3) else "summer"
+    ntc = ntc[ntc.season == season]
+    c = n.buses.country
+    borders = {}
+    for x in sorted({i.split("-")[1] for i in ntc["item"]}):
+        rows = ntc[ntc["item"] == f"DE-{x}"].set_index("quantity").value
+        b = {"export_mw": float(rows[f"DE->{x}"]), "import_mw": float(rows[f"{x}->DE"]),
+             "lines": {}, "links": {}}
+        for comp, df in (("lines", n.lines), ("links", n.links)):
+            c0, c1 = df.bus0.map(c), df.bus1.map(c)
+            sel = ((c0 == "DE") & (c1 == x)) | ((c0 == x) & (c1 == "DE"))
+            if comp == "links":
+                sel &= df.carrier == "DC"
+            b[comp] = {name: (1 if c0[name] == "DE" else -1) for name in df.index[sel]}
+        if not b["lines"] and not b["links"]:
+            raise ValueError(f"B4: no branch found on the border DE-{x}")
+        borders[x] = b
+    n.meta["b4_ntc"] = {"season": season, "borders": borders}
+
+
 # Switches of the AUTO steps (merge with C1/C2: each step is re-solved in the order
 # start -> B2 -> B4 -> B2a -> B3 ...; a step stays on once its run is done).
-STEPS = {"B2": True, "B2a": False}
+STEPS = {"B2": True, "B2a": False, "B4": True}
 
 
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
@@ -173,6 +206,9 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
         set_running_costs(n)
     if STEPS["B2a"]:
         waste_must_run(n)
+    # B4 is the last step (method_B4 A139): trade limits of the market run only
+    if STEPS["B4"] and variant == "market":
+        ntc_border_limits(n)
 
     # Examples (remove the comment sign to try one):
     #

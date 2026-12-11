@@ -67,3 +67,29 @@ def custom_extra_functionality(n, snapshots, snakemake):
         m._solver_dir = solver_dir
 
     # Your own constraints go here, e.g. m.add_constraints(...).
+    variant = getattr(getattr(snakemake, "wildcards", None), "variant", None)
+    if "b4_ntc" in n.meta and variant == "market":
+        add_ntc_limits(n, snapshots)
+
+
+def add_ntc_limits(n, snapshots):
+    """B4 (AUTO run, method_B4/METHOD.md section 1): published NTC as a limit on the net exchange per
+    German border and direction, market run only. calibrate() puts the branches and signs (+1 if bus0
+    is in DE) into n.meta["b4_ntc"]; E = sum(sign * flow) is the export from DE."""
+    m = n.model
+    for border, b in n.meta["b4_ntc"]["borders"].items():
+        terms = []
+        for comp, var in (("lines", "Line-s"), ("links", "Link-p")):
+            names = list(b[comp])
+            if not names:
+                continue
+            index = n.lines.index if comp == "lines" else n.links.index
+            missing = set(names) - set(index)
+            if missing:
+                raise ValueError(f"B4 {border}: branches missing after merge: {missing}")
+            sign = xr.DataArray([float(b[comp][x]) for x in names], coords={"name": names}, dims="name")
+            terms.append((m.variables[var].sel(name=names) * sign).sum("name"))
+        e = terms[0] if len(terms) == 1 else terms[0] + terms[1]
+        m.add_constraints(e <= float(b["export_mw"]), name=f"NTC-{border}-export")
+        m.add_constraints(e >= -float(b["import_mw"]), name=f"NTC-{border}-import")
+        print(f"B4: NTC limit {border} export {b['export_mw']} / import {b['import_mw']} MW", flush=True)
