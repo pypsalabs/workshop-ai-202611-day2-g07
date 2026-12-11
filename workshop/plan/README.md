@@ -41,7 +41,7 @@ table below. One change at a time, one commit per change.
 
 ## Score table (training weeks)
 
-| After | Jan price MAE | Jun price MAE | Jan curt. MAE GWh/d | Jun curt. MAE GWh/d | Jun neg.-price h (obs 32) | Val. price MAE (4 wks, daily) | Note |
+| After | Jan price MAE | Jun price MAE | Jan curt. MAE GWh/d | Jun curt. MAE GWh/d | Jun neg.-price h (obs 32) | Val. price MAE (3 wks after G1, daily; 4 wks before) | Note |
 |---|---|---|---|---|---|---|---|
 | Baseline | 22.2 | 18.7 | 20.4 | 72.5 | 0 | – | `workshop/backcast-baseline/` |
 | M2.1 offshore to published sea split | 22.2 | 18.7 | 23.0 | 60.7 | 0 | – | offshore grid curtailment Jan 102→49, Jun 277→167 GWh |
@@ -53,6 +53,8 @@ table below. One change at a time, one commit per change.
 | C2: grid run = redispatch of the market run; B1 moved into it (solar +1000, wind/ror/biomass +300 EUR/MWh extra curtailment cost) | 25.8 | 19.6 | 13.7 | 67.6 | 0 | – | Jan 227 vs 322 GWh (corr. 0.91); Jun 701 vs 230 GWh, solar 0; countertrade Jan 0.3, **Jun 1.4 TWh**: market run loads all border lines at once, needs M5 trade limits (market run only, see M5_borders.md) |
 | B2 M4.1: running costs from 2025 fuel/CO2 prices of the month before the week | 25.1 | 20.4 | 42.6 | 23.0 | 0 | – | *scores measured on the B1 state, before C1/C2 were merged;* lignite now below coal (Jan, mean over all countries' generators: 90 vs 103 EUR/MWh); June CCGT 118→101; price bias Jan +7.2, Jun −1.1 |
 | B2a waste incineration must-run (group decision G2) | 24.6 | 20.9 | 40.7 | 21.4 | 0 | – | *measured before C1/C2;* price bias Jan +5.8, Jun −4.7; load shedding unchanged; validation now 3 weeks (G1), start state 19.7 |
+| Start on C1/C2 (M2.3 wind + C1 + C2, no B2/B2a), validation weeks solved | 25.8 | 19.6 | 15.0 | 66.9 | 0 | 19.5 | re-solve of C2 state (C2 row: 13.7/67.6, solver spread); `autonomous-run/val/01_start_C1C2` |
+| B2 on C1/C2: running costs from 2025 fuel/CO2 prices of the month before the week | 25.2 | 20.5 | 19.1 | 66.4 | 0 | – | price bias Jan +9.1, Jun −1.1; countertrade Jan 0.48, Jun 1.38 TWh (incl. lead-in days); load shedding unchanged (605 MWh Jan, abroad) |
 
 ## Rules that hold for every step
 

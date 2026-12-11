@@ -31,3 +31,13 @@ onshore option, G7; offshore chain S1 still open) → closing documents.
 
 Open review findings B1 (minor): B1 NOTES should say "grid-caused (grid − market)" and cite
 the M2.3 metrics.csv for load shedding; with B8, call `protect_solar_in_grid_run` last.
+
+## Zusammenführung mit C1/C2 (2026-12-11, ~14:20 UTC)
+
+u14 hat C1 (keine Leitungsverluste), C2 (Netzlauf = Redispatch des Marktlaufs, Solar-Regel B1 darin,
+Wind/Laufwasser/Biomasse +300 EUR/MWh) und den M5-Plan (Handelsgrenzen nur im Marktlauf) gepusht. Die
+lokalen AUTO-Commits sind darauf rebased: `calibration.py` = C2 plus `set_running_costs` (B2) und
+`waste_must_run` (B2a) hinter Schaltern `STEPS`; `protect_solar_in_grid_run` bleibt entfernt. Die
+B2/B2a-Zeilen der Punktetabelle sind als „vor C1/C2 gemessen“ markiert und werden neu gerechnet:
+Start auf C1/C2 (mit Validierung) → B2 → B4 → B2a → B3 → B4b → B5 → B6 → B7 → B8 → Wind.
+B1 und B9 sind durch C2 erledigt bzw. überholt (B9: 300 vs. G5 595 offen für die Gruppe). Register A114–A119.

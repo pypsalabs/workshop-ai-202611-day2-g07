@@ -25,6 +25,11 @@ for week in ("2025-01-06", "2025-06-23"):
               "negative_price_hours_model", "negative_price_hours_observed",
               "load_shedding_grid_mwh", "load_shedding_market_mwh"):
         row[k] = m[k]
+    # countertrade abroad in the grid run (redispatch C2): energy of the countertrade generators
+    import pypsa
+    gn = pypsa.Network(f"results/de-backcast-2025/backcast/weeks/{week}/solved_grid.nc")
+    ct = gn.generators.index[gn.generators.carrier == "countertrade"]
+    row["countertrade_twh"] = (gn.generators_t.p[ct].abs().sum().sum() / 1e6) if len(ct) else 0.0
     rows.append(row)
 df = pd.DataFrame(rows).set_index("week").round(2)
 df.to_csv(out)

@@ -114,7 +114,7 @@ def week_monday(n: pypsa.Network) -> pd.Timestamp:
     return (first + pd.Timedelta(days=2)).normalize().tz_localize(None)
 
 
-def month_prices(n: pypsa.Network) -> dict:
+def month_prices(n: pypsa.Network) -> tuple[dict, str]:
     prices = pd.read_csv(FUEL_PRICES)
     month = str(week_monday(n).to_period("M") - 1)
     rows = prices[(prices.season == month) & prices.group.isin(["fuel", "co2"])].dropna(subset=["value"])
@@ -147,6 +147,11 @@ def waste_must_run(n: pypsa.Network) -> None:
         n.generators_t.p_min_pu[tv] = n.generators_t.p_max_pu[tv]
 
 
+# Switches of the AUTO steps (merge with C1/C2: each step is re-solved in the order
+# start -> B2 -> B4 -> B2a -> B3 ...; a step stays on once its run is done).
+STEPS = {"B2": True, "B2a": False}
+
+
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     Adjust the network before it is solved.
@@ -164,8 +169,10 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     relocate_offshore(n)
     apply_wind_curves(n)
-    set_running_costs(n)
-    waste_must_run(n)
+    if STEPS["B2"]:
+        set_running_costs(n)
+    if STEPS["B2a"]:
+        waste_must_run(n)
 
     # Examples (remove the comment sign to try one):
     #

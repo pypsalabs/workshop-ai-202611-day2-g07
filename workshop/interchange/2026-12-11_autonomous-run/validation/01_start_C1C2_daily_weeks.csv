@@ -1,0 +1,4 @@
+label,week,n_hours,mae_eur_mwh,bias_eur_mwh,model_mean,observed_mean,neg_hours_model,neg_hours_observed
+start_C1C2,2025-03-10,167,18.64,-11.798,98.906,110.704,0,0
+start_C1C2,2025-05-12,166,22.783,-5.468,62.96,68.428,0,41
+start_C1C2,2025-08-18,166,16.962,-4.464,75.743,80.207,0,6
