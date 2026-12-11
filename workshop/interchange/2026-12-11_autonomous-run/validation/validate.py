@@ -16,7 +16,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-MONDAYS = ["2025-03-10", "2025-05-12", "2025-08-18", "2025-10-20"]
+# Group decision G1 (DECISIONS_GROUP.md): the October week is dropped; it would need the September
+# fuel prices, which contain the test week. 3 weeks = 21 days.
+MONDAYS = ["2025-03-10", "2025-05-12", "2025-08-18"]
+N_DAYS = 7 * len(MONDAYS)
 TEST_START, TEST_END = pd.Timestamp("2025-09-13"), pd.Timestamp("2025-09-22")  # incl. lead-in days
 
 
@@ -64,8 +67,8 @@ def compare(a) -> None:
     alts = [pd.read_csv(f) for f in a.order]
     labels = [x.label.iloc[0] for x in alts]
     mae = pd.DataFrame({lab: x.set_index("day_local").mae_eur_mwh for lab, x in zip(labels, alts)})
-    if len(mae.dropna()) != 28:
-        sys.exit("rule not applicable: fewer than 28 valid days")
+    if len(mae.dropna()) != N_DAYS:
+        sys.exit(f"rule not applicable: fewer than {N_DAYS} valid days")
     means = mae.mean()
     best = means.idxmin()
     res, accepted = [], None
