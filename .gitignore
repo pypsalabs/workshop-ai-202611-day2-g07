@@ -102,3 +102,4 @@ doc/img/intro-workflow.svg
 .pixi/*
 !.pixi/config.toml
 workshop/interchange/*/REPORT.html
+workshop/interchange/*/BERICHT_*.html
