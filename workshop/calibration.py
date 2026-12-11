@@ -86,6 +86,54 @@ def apply_wind_curves(n: pypsa.Network) -> None:
 # everything in calibrate() is the same in both runs and grid minus market measures the grid only.
 
 
+# --- B2 (M4.1): running costs from 2025 fuel and CO2 prices of the month before the week -----------
+# marginal_cost = fuel / efficiency + VOM + CO2 price * CO2 intensity / efficiency, for every thermal
+# generator in every country, efficiency per generator as in the network. Prices are those of the
+# month before the week's Monday (known before the auction; test week -> August 2025). Fuel and CO2:
+# workshop/fuel_prices_2025.csv (copy of interchange/2026-12-11_plant-costs, World Bank Pink Sheet +
+# ECB FX, EEX primary auctions, lignite mining cost Fraunhofer ISE 2024). Carriers without a price
+# there keep the fuel price of the cost database. VOM (EUR/MWh_el), CO2 intensity (t/MWh_th) and
+# cost-database fuel (EUR/MWh_th): resources/de-backcast-2025/costs_2025_processed.csv, columns VOM,
+# CO2 intensity, fuel (technology rows CCGT, OCGT, coal, lignite, oil, nuclear, biomass, waste).
+FUEL_PRICES = Path(__file__).with_name("fuel_prices_2025.csv")
+THERMAL_COSTS = {  # carrier: (price item in FUEL_PRICES or None, VOM, CO2 intensity, database fuel)
+    "CCGT": ("gas", 5.744, 0.198, 42.9003),
+    "OCGT": ("gas", 6.0111, 0.198, 42.9003),
+    "coal": ("coal", 4.1005, 0.3361, 7.8202),
+    "lignite": ("lignite", 4.1005, 0.4069, 7.9423),
+    "oil": ("oil", 8.0148, 0.2571, 43.0008),
+    "nuclear": (None, 4.459, 0.0, 7.4536),
+    "biomass": (None, 0.0, 0.0, 9.3506),
+    "waste": (None, 35.9309, 0.2571, 0.0),
+}
+
+
+def week_monday(n: pypsa.Network) -> pd.Timestamp:
+    """Monday (local date) of the solved week: snapshots start two lead-in days before it."""
+    first = n.snapshots[0].tz_localize("UTC").tz_convert("Europe/Berlin")
+    return (first + pd.Timedelta(days=2)).normalize().tz_localize(None)
+
+
+def month_prices(n: pypsa.Network) -> dict:
+    prices = pd.read_csv(FUEL_PRICES)
+    month = str(week_monday(n).to_period("M") - 1)
+    rows = prices[(prices.season == month) & prices.group.isin(["fuel", "co2"])].dropna(subset=["value"])
+    return dict(zip(rows["item"], rows["value"].astype(float))), month
+
+
+def set_running_costs(n: pypsa.Network) -> None:
+    p, month = month_prices(n)
+    if "co2" not in p:
+        raise ValueError(f"no CO2 price for {month} in {FUEL_PRICES}")
+    for carrier, (item, vom, co2_int, db_fuel) in THERMAL_COSTS.items():
+        g = n.generators.index[n.generators.carrier == carrier]
+        if g.empty:
+            continue
+        fuel = p.get(item, db_fuel) if item else db_fuel
+        eff = n.generators.efficiency[g]
+        n.generators.loc[g, "marginal_cost"] = fuel / eff + vom + p["co2"] * co2_int / eff
+
+
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     Adjust the network before it is solved.
@@ -103,6 +151,7 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     relocate_offshore(n)
     apply_wind_curves(n)
+    set_running_costs(n)
 
     # Examples (remove the comment sign to try one):
     #
