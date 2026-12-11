@@ -1,0 +1,16 @@
+carrier,marginal_cost_eur_mwh
+CCGT,119.3
+OCGT,148.8
+biomass,20.1
+coal,89.3
+geothermal,8.9
+lignite,111.8
+offwind-ac,0.0
+offwind-dc,0.0
+offwind-float,0.0
+oil,184.9
+onwind,0.0
+ror,0.0
+solar,0.0
+solar-hsat,0.0
+waste,114.1
