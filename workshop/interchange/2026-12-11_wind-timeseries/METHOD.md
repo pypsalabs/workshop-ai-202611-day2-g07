@@ -427,3 +427,159 @@ W29,Budget,"Max. 10 gefittete Zahlen je Technologie im Endstand; Option, die dar
 - 2026-12-11, Orchestrator: D1 liefert `temperature` in °C, nicht in K (D1-NOTES). Abschnitt 4 und S5
   korrigiert: `T_2m[K] = T_2m[°C] + 273,15`. Reine Einheitenkorrektur, keine Änderung an Formel,
   Parametern oder Regel; gemeldet vom Options-Subagenten S0 vor jeder S5-Rechnung.
+
+## 12. S6d (Gruppenentscheidung G7)
+
+Nachtrag 2026-12-11 vom Methoden-Subagenten, festgelegt **bevor** S6d gerechnet wird. Anlass:
+`DECISIONS_GROUP.md` G7 („Simplified new option – S6d: smoothed fleet power curve (spatial spread);
+method sheet addendum first“). Abschnitte 1–11 bleiben unverändert und gelten weiter, soweit hier nichts
+anderes steht. Grundlage des Befunds (nur Lesart, entscheidet nichts): S6 in `NOTES.md` und
+`cv/S6*_summary.csv` – die Kette S6a (Einzelanlagenkurve V112-Ersatz, 80 m, auf Knotenmitteln) lag in
+allen 11 Monaten über dem Fehler von `f_on` (stündlicher CV-RMSE 3,87 vs 2,36 GW): zu wenig bei
+mittlerem Wind, zu viel in Sturmstunden. α (S6b) und Wake d (S6c) konnten beides nicht zugleich beheben.
+
+### 12.1 Physikalische Idee
+
+Ein Knoten bündelt im Mittel 0,66 GW an hunderten Standorten. Das D1-Knotenmittel `v_b(t)` ist der
+Mittelwert einer **Verteilung** von Nabenhöhen-Geschwindigkeiten im Knoten (räumliche Streuung des
+Windfelds, Gelände, Mix der Nabenhöhen und Anlagentypen). Die Flottenleistung ist der Erwartungswert der
+Einzelanlagenkurve über diese Verteilung, nicht die Einzelanlagenkurve am Mittelwert
+(„multi-turbine power curve“, Nørgaard & Holttinen 2004). Weil die Kurve unterhalb des Nennwinds konvex
+und darüber konkav ist, hebt die Faltung die Leistung bei schwachem/mittlerem Wind und senkt sie nahe
+Nennwind und an der Abschaltgrenze – genau die beiden Fehlerrichtungen von S6a. Ob das reicht, entscheidet
+allein die Regel 12.5.
+
+### 12.2 Formel (1 Parameter σ)
+
+1. Nabenhöhenwind wie S6a: `v_hub,b(t) = v_b(t) · (h_on / 100 m)^{α_s,b(t)}`, `h_on = 80 m` (W08, Ersatz).
+2. Einzelanlagenkurve wie S6a (W07/W08): `p_1(v) = p_ref(min(v · v_r,ref / v_r,on, v_r,ref))` für
+   `v < 25 m/s`, `p_1(v) = 0` für `v ≥ 25 m/s`; `v_r,on = 10,0 · (312/228,7)^{1/3} = 11,09 m/s`
+   (gestreckte NREL-5,5-MW-Form, wie in S6a gerechnet).
+3. Streufaktor: `ε = exp(σ·Z − σ²/2)`, `Z ~ N(0, 1)`, also lognormal mit **E[ε] = 1** (mittelwerttreu:
+   σ beschreibt nur die Streuung um das Knotenmittel, keinen Pegel).
+4. Flottenkurve: `P_fleet(v; σ) = E[p_1(v · ε)] = ∫ p_1(v · e^{σz − σ²/2}) φ(z) dz`.
+   Die Abschaltung bei 25 m/s wirkt **je Anlage innerhalb** der Faltung (Sturmabschaltung wird dadurch
+   über die Flotte verschmiert; keine zusätzliche Sturmrampe, onshore wie M2c).
+5. `cf_b(t) = P_fleet(v_hub,b(t); σ)`; national `ŷ_t = Σ_b P_b · cf_b(t)` (Aggregation wie Abschnitt 4).
+   **Kein** α, **kein** d, **keine** Verfügbarkeit, **kein** Faktor 0,8855, **kein** Jahresgang.
+
+Numerik (fest): Gauß-Hermite-Quadratur (probabilistische Form, 41 Knoten) in z; `P_fleet` für jedes
+geprüfte σ auf dem Gitter `v = 0 … 40 m/s`, Schritt 0,01 m/s tabelliert und linear interpoliert.
+Prüfung im Code: bei `σ = 1e-6` weicht `P_fleet` höchstens 1e-3 von `p_1` ab (S6a wird reproduziert,
+CV-RMSE 3,8729 GW ± 0,0005); sonst Abbruch mit Meldung (Fehler, keine Bewertung).
+
+### 12.3 Parameter, Bereich, Begründung
+
+**σ ∈ [0,05; 0,50]** (dimensionslos, Variationskoeffizient der Geschwindigkeit innerhalb des Knotens).
+
+- **Untergrenze 0,05:** darunter ist die Kurve praktisch S6a (S6a ist bereits geprüft). Läuft σ an diese
+  Grenze, wird die Streuung „nicht gebraucht“ → Option ohne Wirkung → verworfen (Abschnitt 5).
+- **Obergrenze 0,50:** entspricht dem zeitlichen Variationskoeffizienten einer Weibull-Verteilung mit
+  k ≈ 2 an einem Standort (CV = 0,52). Eine räumliche Streuung innerhalb eines Knotens zu einer Stunde,
+  die größer ist als die ganze zeitliche Schwankung an einem Standort, wäre physikalisch nicht mehr
+  „Streuung um ein aussagekräftiges Mittel“.
+- **Plausibilität (nur Einordnung, nicht zum Fit):** Nørgaard & Holttinen (2004, „A multi-turbine power
+  curve approach“, Nordic Wind Power Conference) glätten die Einzelanlagenkurve mit einer Verteilung der
+  Windgeschwindigkeit, deren Breite mit der Fläche wächst; Staffell & Pfenninger (2016, Energy 114,
+  Renewables.ninja) nutzen eine Gauß-Faltung mit `σ_v = 0,6 + 0,2·v` m/s, also σ/v ≈ 0,32 bei 5 m/s und
+  ≈ 0,28 bei 8 m/s; atlite bietet dieselbe Idee als `smooth` an (Andresen et al. 2015), im Modell steht
+  `smooth: false`. Allein der Nabenhöhenmix (≈ 60 m Altbestand bis 143 m Zubau 2024, WindGuard; Scherung
+  ≈ 0,2) ergibt ein Verhältnis (143/60)^0,2 ≈ 1,19, also etwa ±9 %. Der Bereich umschließt diese Werte mit
+  Abstand zu beiden Grenzen.
+- **Lognormal statt Gauß in m/s:** Geschwindigkeiten bleiben positiv; konstanter Variationskoeffizient
+  bildet die mit v wachsende absolute Streuung (Staffell & Pfenninger) mit **einem** Parameter ab.
+
+**Rand-Regel** (Abschnitt 5, unverändert): „am Rand“, wenn σ im Fit auf der ganzen Stichprobe **oder** in
+≥ 6 der 11 Falten näher als 1 % der Bereichsbreite (0,0045) an einer Grenze liegt, also σ ≤ 0,0545 oder
+σ ≥ 0,4955 → verworfen; der Bereich wird nicht erweitert.
+
+**Budget:** 1 gefittete Zahl onshore (Abschnitt 5, Grenze 10): erfüllt.
+
+### 12.4 Feste Werte und Turbinenwahl
+
+| Größe | Wert | Quelle / Grund |
+|---|---|---|
+| `h_on` | 80 m | W08 (Ersatz, Modell-Turbine Vestas V112; D2 onshore `hub_height` = not_found) |
+| `SP_on`, `v_r,on` | 312 W/m², 11,09 m/s | W07/W08, wie S6a |
+| Referenzform | NREL 2020ATB 5,5 MW, gestreckt | W07 |
+| Abschaltung | 25 m/s je Anlage | atlite-Kurve; M2c (keine Sturmrampe onshore) |
+| D1 | `data_weather/onwind_wnd100m.csv.gz`, `onwind_wnd_shear_exp.csv.gz` (Stichprobe); `full_onwind_*` nur für die Übernahme | Abschnitt 4 |
+| Gewichte `P_b` | `p_nom` onwind je Bus aus N | Abschnitt 4 „Aggregation“ |
+
+Turbine bleibt der Ersatz aus S6 (keine neue Zahl ohne Quelle). Begründung der Schranke: WindGuard
+(Status Windenergie an Land 2024, S. 6) gibt für den Zubau 2024 302 W/m² und 143 m; D2 führt sie als
+**untere** Schranke der spezifischen Leistung bzw. **obere** Schranke der Nabenhöhe der Flotte. Der Ersatz
+mit 312 W/m² liegt schon am unteren Rand des zulässigen SP-Bereichs; jede belegbare Flotten-SP wäre höher,
+also später Nennleistung und weniger Leistung bei mittlerem Wind – die Richtung, in der S6a ohnehin zu
+niedrig liegt. Ein Wechsel der Turbine wäre damit keine physikalisch begründete Verbesserung, sondern eine
+weitere Wahl; er unterbleibt. 80 m liegt vermutlich unter dem Flottenmittel (Pegel eher zu niedrig);
+ohne Flottenwert bleibt das eine bekannte Schwäche (Register), kein Parameter.
+
+**Kein Pegel-Faktor:** Ein Geschwindigkeits- oder Leistungsfaktor wurde als S6b (α_on) bereits geprüft
+(innen, 1,02, verworfen). Ihn in S6d mitzufitten hieße, S6b auf anderer Basis erneut zu testen und den
+Pegel an die Prognose anzupassen; G7 verlangt eine vereinfachte Option. S6d bleibt bei σ allein.
+
+### 12.5 Fit, Bewertung, Annahme-Regel
+
+- **Fit nur je Falte auf den Trainingsmonaten** (2.1): in jeder der 11 Falten (gehaltener Monat
+  m ∈ {1,…,8,10,11,12}) wird σ nur auf den 10 übrigen Monaten gefittet und auf m ausgewertet. Kleinste
+  Quadrate auf der stündlichen nationalen Reihe (MW), ungewichtet; Startsuche auf 9 gleichabständigen
+  σ-Werten in [0,05; 0,50] (Ränder eingeschlossen), danach `scipy.optimize.least_squares(method="trf")`
+  mit den Bereichsgrenzen als harte Grenzen vom besten Gitterpunkt. Der Fit auf der ganzen Stichprobe
+  dient **nur** der Rand-Regel und der Übernahme (Abschnitt 8), nie einer Falte.
+- **Referenz R = `f_on` (aktueller Stand onshore)**, eine Kurve auf `p_max_pu` (`CurveModel`, derselbe
+  Code wie S0/S6), mit denselben Falten und Metriken neu gerechnet; erwartet 2,3643 GW (Abweichung
+  > 0,001 GW → Fehler, anhalten).
+- **Kandidat K = S6d.** S6d ist **kein Kettenschritt** (2.4.1 gilt nicht): es wird direkt nach 2.3
+  gegen `f_on` geprüft. **S6a ist nur Bezug für die Lesart** (berichtet: `d̄` und SE gegen S6a, Bias je
+  Monat, windreiche Stunden); dieser Vergleich entscheidet nichts. Kein Vergleich gegen S6b/S6c.
+- Metriken: 2.2 unverändert (`rmse_gw`, `mae_gw`, `abs_bias_gw`, `rmse_windy_gw` mit Q75 der Prognose
+  desselben Monats, `duration_gw`, `corr`; Mittel über 11 Monate, Standardabweichung der Monats-RMSE,
+  August, Oktober, deren Mittel).
+- **Annahme-Regel wörtlich aus dem Auftrag** (0d): „**Wind (Phase A):** Protokoll und Regel aus M2c
+  (Kreuzvalidierung Monat für Monat gegen die Prognose, 11 Falten; angenommen nur bei signifikant
+  kleinerem stündlichem RMSE, windreiche Stunden höchstens 2 % schlechter, August/Oktober nicht
+  schlechter).“ Umsetzung genau wie 2.3 mit `d_m = RMSE_S6d,m − RMSE_f_on,m`:
+  - **(a)** `d̄ < 0` und `|d̄| > 2 · SE`, `SE = sd(d_m, ddof=1)/√11`;
+  - **(b)** `mean_m(rmse_windy_S6d) ≤ 1,02 · mean_m(rmse_windy_f_on)`;
+  - **(c)** `(RMSE_S6d,Aug + RMSE_S6d,Okt)/2 ≤ (RMSE_f_on,Aug + RMSE_f_on,Okt)/2`;
+  - **(d)** σ nicht am Rand (12.3).
+  Angenommen nur bei (a) ∧ (b) ∧ (c) ∧ (d), auf ungerundeten Werten; sonst verworfen, `f_on` bleibt.
+  Kein Nachjustieren (kein anderer Bereich, keine andere Turbine, keine Nabenhöhe, kein Zusatzfaktor),
+  um die Regel zu bestehen. Keine Trainingsscores der Trainingswochen und keine Abregelung als Kriterium;
+  nichts aus der Testwoche 15.–21. September 2025 (`assert`: kein Monat 9 in der Stichprobe).
+- **Bei Annahme:** S6d ersetzt `f_on`; Übernahme nach Abschnitt 8 mit σ aus dem Gesamtfit, berechnet für
+  alle Stunden 2025 aus `full_onwind_*` (September-Wetter, erlaubt). Spätere Onshore-Optionen starten von
+  S6d (2.4.6). **Bei Verwerfen:** keine weiteren S6d-Varianten (z. B. σ + α, andere Turbine) ohne neue
+  Gruppenentscheidung.
+
+### 12.6 Zeitreihen-Merkmale
+
+Keine neuen Fenster: `v_hub` stündlich wie S6a (Potenzgesetz mit `wnd_shear_exp`). Die Streuung in S6d ist
+**räumlich** (innerhalb des Knotens, je Stunde), nicht zeitlich; sie ist unabhängig von S3 (b) (zentriertes
+3-h-Mittel), das hier nicht angewandt wird.
+
+### 12.7 Ausgaben
+
+`cv/S6d_months.csv`, `cv/S6d_summary.csv` (K = S6d, R = `f_on`, Spalten wie Abschnitt 9 inkl. `rule_a …
+rule_d`), `cv/S6d_params.csv` (σ je Falte und Gesamtfit, `edge_sigma`), zusätzlich eine Zeile
+„S6d vs S6a (nur Lesart)“ in der Summary mit Notiz „reading only, not decisive“; eine Grafik
+(stündlicher CV-RMSE je Monat für `f_on`, S6a, S6d; zweites Feld: `p_1(v)` und `P_fleet(v; σ_all)`),
+Workshop-Stil. Keine Entscheidung durch den Options-Subagenten.
+
+### 12.8 Annahmen für das Register (Vorschlag A141–A149)
+
+```csv
+id,schritt,annahme,grund,quelle,wirkung
+A141,S6d (G7),"Flottenkurve onshore als Faltung der S6a-Einzelanlagenkurve mit lognormalem Streufaktor eps = exp(sigma Z - sigma²/2), E[eps] = 1: P_fleet(v) = E[p_1(v eps)]","Räumliche Streuung, Gelände, Nabenhöhen- und Typenmix innerhalb eines Knotens; Kurve am Knotenmittel ist zu spitz (S6)","Nørgaard & Holttinen 2004 (multi-turbine power curve); NOTES.md S6; DECISIONS_GROUP G7","Form der Onshore-Kurve: mehr bei mittlerem, weniger bei starkem Wind"
+A142,S6d (G7),"Einziger Parameter sigma in [0,05; 0,50]; Rand (< 0,0045 von einer Grenze im Gesamtfit oder in >= 6 Falten) -> verworfen","Unten: kein Effekt gegenüber S6a; oben: CV einer Weibull-Verteilung k = 2 (0,52) an einem Standort; Literatur 0,28-0,32 bei 5-8 m/s liegt innen","Staffell & Pfenninger 2016 (sigma_v = 0,6 + 0,2 v); atlite smooth (Andresen et al. 2015); WindGuard Nabenhöhen","1 Parameter onshore"
+A143,S6d (G7),"Mittelwerttreuer Streufaktor (E[eps] = 1), Knotenmittel = Mittel der Verteilung im Knoten","sigma soll nur Streuung, keinen Pegel tragen; D1-Gewichte sind Flächen-/Eignungsgewichte (availability_matrix), nicht Anlagenkapazität","METHOD.md Abschnitt 4; D1-README","Kleiner Pegelfehler möglich, wo Anlagen nicht flächengleich verteilt sind"
+A144,S6d (G7),"Turbine bleibt Ersatz V112 80 m, 312 W/m² (v_r 11,09 m/s); keine Turbine aus dem Zubau","D2 onshore Flottenwerte not_found; Zubau 2024 302 W/m² ist untere SP-Schranke, belegbare Flotten-SP wäre höher und senkte die Leistung bei mittlerem Wind weiter","W08; data_fleet/fleet_parameters.csv (WindGuard an Land 2024 S. 6)","80 m vermutlich unter Flottenmittel: Pegel eher zu niedrig, bekannt, nicht korrigiert"
+A145,S6d (G7),"Kein Pegel-/Geschwindigkeitsfaktor, kein Wake, keine Verfügbarkeit in S6d","alpha_on als S6b geprüft und verworfen; G7 verlangt vereinfachte Option; Pegel nicht an die Prognose anpassen","NOTES.md S6; DECISIONS_GROUP G7","Pegel nur aus Physik"
+A146,S6d (G7),"Abschaltung 25 m/s je Anlage innerhalb der Faltung (verschmierte Sturmabschaltung), keine Sturmrampe","Nicht alle Anlagen eines Knotens schalten bei gleichem Knotenmittel ab","M2c (keine Sturmrampe onshore); atlite-Kurve","Sturmstunden"
+A147,S6d (G7),"Numerik: Gauß-Hermite 41 Knoten, Tabelle 0-40 m/s Schritt 0,01 m/s, linear interpoliert; Prüfung sigma = 1e-6 reproduziert S6a (3,8729 GW ± 0,0005)","Reproduzierbarkeit, Fehlerprüfung","Methoden-Subagent","keine"
+A148,S6d (G7),"S6d direkt gegen f_on nach 2.3 (a)-(d), Referenz neu gerechnet (2,3643 GW); kein Kettenschritt; S6a nur Lesart; sigma je Falte nur auf 10 Trainingsmonaten, Gesamtfit nur für Rand-Regel und Übernahme","Vorab festgelegt; kein Informationsfluss aus dem gehaltenen Monat","D_auftrag 0d; METHOD.md 2.1-2.3; Auftrag Orchestrator","Annahme-Regel"
+A149,S6d (G7),"Bei Annahme Übernahme nach Abschnitt 8 mit sigma aus dem Gesamtfit und full_onwind_* (inkl. September-Wetter); bei Verwerfen keine weiteren S6d-Varianten ohne neue Gruppenentscheidung","Testwoche mit der validierten Methode; kein Nachjustieren","METHOD.md 8; M2c Regel 5","Onshore-Stand"
+```
+
+Hinweis Orchestrator: Die Registerzeilen A141–A149 dieses Abschnitts stehen im Register als A142–A150 (A141 war vergeben).
