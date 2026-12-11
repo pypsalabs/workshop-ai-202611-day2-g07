@@ -60,7 +60,7 @@ def daily(a) -> None:
     w = pd.DataFrame(weeks)
     w.round(3).to_csv(out.with_name(out.stem + "_weeks.csv"), index=False)
     print(w.round(2).to_string(index=False))
-    print(f"mean daily MAE over 28 days: {d.mae_eur_mwh.mean():.2f} EUR/MWh")
+    print(f"mean daily MAE over {len(d)} days: {d.mae_eur_mwh.mean():.2f} EUR/MWh")
 
 
 def compare(a) -> None:

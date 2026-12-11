@@ -134,6 +134,19 @@ def set_running_costs(n: pypsa.Network) -> None:
         n.generators.loc[g, "marginal_cost"] = fuel / eff + vom + p["co2"] * co2_int / eff
 
 
+# --- B2a: waste incineration is must-run (group decision G2) --------------------------------------
+# Waste plants burn what is delivered and sell heat; they do not follow the power price. Every waste
+# generator (all countries, both runs) therefore runs at its availability: p_min_pu = p_max_pu.
+def waste_must_run(n: pypsa.Network) -> None:
+    g = n.generators.index[n.generators.carrier == "waste"]
+    if g.empty:
+        return
+    n.generators.loc[g, "p_min_pu"] = n.generators.loc[g, "p_max_pu"]
+    tv = n.generators_t.p_max_pu.columns.intersection(g)
+    if len(tv):
+        n.generators_t.p_min_pu[tv] = n.generators_t.p_max_pu[tv]
+
+
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     Adjust the network before it is solved.
@@ -152,6 +165,7 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     relocate_offshore(n)
     apply_wind_curves(n)
     set_running_costs(n)
+    waste_must_run(n)
 
     # Examples (remove the comment sign to try one):
     #

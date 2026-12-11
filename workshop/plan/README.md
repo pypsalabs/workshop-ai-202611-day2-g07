@@ -51,7 +51,8 @@ table below. One change at a time, one commit per change.
 | B1 M3b: no grid-caused solar curtailment (grid run, solar −1000 EUR/MWh) | 25.6 | 19.6 | 44.1 | 23.1 | 0 | – | grid solar curtailment Jun 175→0 GWh, wind 207→309 GWh; load shedding unchanged (605 MWh Jan) |
 | C1: no line losses in the backcast solves (`transmission_losses: 0`) | 25.8 | 19.6 | 43.4 | 26.8 | 0 | – | load already contains losses, market run has none inside DE; Jun curtailment 390 GWh (obs 230) |
 | C2: grid run = redispatch of the market run; B1 moved into it (solar +1000, wind/ror/biomass +300 EUR/MWh extra curtailment cost) | 25.8 | 19.6 | 13.7 | 67.6 | 0 | – | Jan 227 vs 322 GWh (corr. 0.91); Jun 701 vs 230 GWh, solar 0; countertrade Jan 0.3, **Jun 1.4 TWh**: market run loads all border lines at once, needs M5 trade limits (market run only, see M5_borders.md) |
-| B2 M4.1: running costs from 2025 fuel/CO2 prices of the month before the week | 25.1 | 20.4 | 42.6 | 23.0 | 0 | – | *scores measured on the B1 state, before C1/C2 were merged;* lignite now below coal (Jan 90 vs 103 EUR/MWh); June gas 118→101; price bias Jan +7.2, Jun −1.1 |
+| B2 M4.1: running costs from 2025 fuel/CO2 prices of the month before the week | 25.1 | 20.4 | 42.6 | 23.0 | 0 | – | *scores measured on the B1 state, before C1/C2 were merged;* lignite now below coal (Jan, mean over all countries' generators: 90 vs 103 EUR/MWh); June CCGT 118→101; price bias Jan +7.2, Jun −1.1 |
+| B2a waste incineration must-run (group decision G2) | 24.6 | 20.9 | 40.7 | 21.4 | 0 | – | *measured before C1/C2;* price bias Jan +5.8, Jun −4.7; load shedding unchanged; validation now 3 weeks (G1), start state 19.7 |
 
 ## Rules that hold for every step
 
