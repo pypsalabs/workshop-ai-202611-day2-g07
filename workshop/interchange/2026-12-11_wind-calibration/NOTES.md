@@ -103,6 +103,42 @@ year curve is +7 % (onshore) and +14 % (offshore) above the forecast. Offshore p
 4.2. Scores almost unchanged against M2.2 (price MAE Jan 25.6 / Jun 19.6, curtailment MAE 43.8 / 29.8;
 January curtailment 16 vs 322 GWh). Full diagnostics: `diag_3_year_seasonal/`.
 
+## Time-series cross-validation of further levers (2026-12-11, no model change)
+
+Group guidance: judge the fit on the hourly **time series**, not on monthly energy, and do not use
+curtailment for the wind fit: it is an output of the market and grid runs, which are not calibrated yet
+(M3–M5). So the target "measured output + curtailment" (lever 4) is dropped, and curtailment is no
+yardstick for the wind.
+
+`cv_timeseries.py`: leave-one-month-out on the hourly series (2025 without September, TSO forecast),
+balanced knots. Mean over the 11 held-out months (spread between months: onshore RMSE ±0.54 GW,
+offshore ±0.13 GW):
+
+| Variant | Onshore RMSE | Onshore windy-hours RMSE | Offshore RMSE | Offshore windy-hours RMSE | Offshore Aug/Oct RMSE | Offshore abs. bias |
+|---|---|---|---|---|---|---|
+| one curve, no seasons | 2.36 | 3.41 | 0.97 | **1.02** | 0.95 | 0.32 |
+| **used: offshore winter/summer (step)** | 2.36 | 3.41 | **0.91** | 1.10 | 0.96 | **0.22** |
+| + capacity trend (Energy-Charts monthly installed capacity) | **2.32** | **3.37** | 0.91 | 1.09 | 0.96 | 0.20 |
+| offshore cosine seasons (smooth, no switch date) | 2.36 | 3.41 | 0.93 | 1.09 | 0.94 | 0.25 |
+| capacity + cosine seasons for both | 2.42 | 3.57 | 0.92 | 1.09 | 0.95 | 0.24 |
+
+Reading:
+- **No variant improves the hourly error by more than the spread between months.** The fleet-growth
+  correction lowers the onshore bias (0.59 → 0.48 GW) but is worse in August/October (2.14 → 2.29 GW).
+  Smooth seasons are no better than the step. Seasons for onshore make it worse.
+- **The offshore seasons are borderline in the hourly view.** They reduce mean RMSE and bias (they fix
+  the monthly level, the 11.5 → 7.7 % in monthly energy) but are worse in the windy hours (1.02 →
+  1.10 GW) and equal near September. Whether to keep them is open for the group.
+- **What remains is timing, not level:** hourly correlation 0.955 onshore, 0.85 offshore, the same for
+  every variant. A curve on `p_max_pu` cannot change timing. For offshore, the saturated profile
+  (50 % of hours at the cap) is the reason. The only lever left that acts on the time series is to fit
+  offshore on the wind speed itself (lever 2): `wnd100m` of the 2025 cutout
+  (`/data/europe/raw/data/cutout/archive/v1.0/europe-2025-sarah3-era5.nc`) and the cell weights per node
+  (`resources/de-backcast-2025/availability_matrix_offwind-ac.nc`) are both in the workspace.
+
+Files: `cv_timeseries.py`, `cv/cv_months.csv`, `cv/cv_summary.csv`, `cv_timeseries.png/.pdf`.
+Capacity data: Energy-Charts `/installed_power?country=de&time_step=monthly` (raw JSON in `raw/installed/`).
+
 ## Reading the January result
 
 The baseline's January curtailment (237 GWh) came from wind that did not exist: 9 GW too much on

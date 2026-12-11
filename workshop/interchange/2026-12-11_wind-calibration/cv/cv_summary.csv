@@ -1,0 +1,13 @@
+technology,variant,rmse_gw,mae_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,rmse_month_std_gw,rmse_aug_oct_gw
+onwind,used now: offshore step seasons,2.364,1.762,0.59,3.407,0.874,0.955,0.542,2.14
+onwind,no seasons,2.364,1.762,0.59,3.407,0.874,0.955,0.542,2.14
+onwind,capacity trend,2.323,1.732,0.475,3.366,0.806,0.955,0.493,2.286
+onwind,offshore cosine seasons,2.364,1.762,0.59,3.407,0.874,0.955,0.542,2.14
+onwind,capacity + offshore cosine,2.323,1.732,0.475,3.366,0.806,0.955,0.493,2.286
+onwind,capacity + cosine both,2.417,1.798,0.697,3.569,0.969,0.956,0.585,2.578
+offwind,used now: offshore step seasons,0.913,0.705,0.217,1.097,0.32,0.849,0.13,0.96
+offwind,no seasons,0.966,0.756,0.317,1.017,0.365,0.85,0.122,0.954
+offwind,capacity trend,0.906,0.7,0.204,1.093,0.311,0.849,0.131,0.956
+offwind,offshore cosine seasons,0.926,0.723,0.249,1.094,0.333,0.85,0.163,0.944
+offwind,capacity + offshore cosine,0.92,0.718,0.242,1.086,0.323,0.85,0.159,0.945
+offwind,capacity + cosine both,0.92,0.718,0.242,1.086,0.323,0.85,0.159,0.945
