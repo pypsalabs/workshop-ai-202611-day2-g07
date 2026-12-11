@@ -1,0 +1,27 @@
+target,carrier,x,y
+forecast,onwind,0.0,0.0
+forecast,onwind,0.1,0.1069
+forecast,onwind,0.25,0.2445
+forecast,onwind,0.45,0.3916
+forecast,onwind,0.7,0.5502
+forecast,onwind,1.0,0.7532
+forecast,offwind,0.0,0.0
+forecast,offwind,0.15,0.0967
+forecast,offwind,0.3,0.1816
+forecast,offwind,0.5,0.2818
+forecast,offwind,0.7,0.357
+forecast,offwind,0.8855,0.4417
+forecast,offwind,1.0,0.4417
+"max(fc, measured)",onwind,0.0,0.0
+"max(fc, measured)",onwind,0.1,0.1203
+"max(fc, measured)",onwind,0.25,0.2683
+"max(fc, measured)",onwind,0.45,0.4119
+"max(fc, measured)",onwind,0.7,0.557
+"max(fc, measured)",onwind,1.0,0.7461
+"max(fc, measured)",offwind,0.0,0.0
+"max(fc, measured)",offwind,0.15,0.1203
+"max(fc, measured)",offwind,0.3,0.2189
+"max(fc, measured)",offwind,0.5,0.3301
+"max(fc, measured)",offwind,0.7,0.4028
+"max(fc, measured)",offwind,0.8855,0.4713
+"max(fc, measured)",offwind,1.0,0.4713

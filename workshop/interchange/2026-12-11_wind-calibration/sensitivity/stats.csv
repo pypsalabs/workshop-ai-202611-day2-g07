@@ -1,0 +1,23 @@
+technology,variant,value,f_at_0.5,f_at_cap,Jan_gwh,Jan_forecast_gwh,Jan_rmse_gw,Jan_in_sample,Jun_gwh,Jun_forecast_gwh,Jun_rmse_gw,Jun_in_sample
+offwind,share of hours with national CF > 0.8 (offshore: at cap),0.503,,,,,,,,,,
+offwind,smooth 0,,0.323,0.444,539.58,548.672,0.906,True,562.269,557.605,1.039,True
+offwind,smooth 0.01,,0.308,0.444,538.519,548.672,0.915,True,562.395,557.605,1.036,True
+offwind,default (smooth 0.03),,0.282,0.442,536.82,548.672,0.919,True,562.268,557.605,1.047,True
+offwind,smooth 0.1,,0.266,0.444,533.81,548.672,0.918,True,560.081,557.605,1.054,True
+offwind,smooth 1,,0.253,0.448,531.327,548.672,0.917,True,558.11,557.605,1.062,True
+offwind,3 knots,,0.277,0.442,535.757,548.672,0.921,True,561.712,557.605,1.046,True
+offwind,dense top,,0.278,0.443,537.004,548.672,0.917,True,562.009,557.605,1.045,True
+offwind,"target max(fc, measured)",,0.33,0.471,585.31,548.672,0.966,True,611.977,557.605,1.088,True
+offwind,fit on Jan only,,0.235,0.454,538.773,548.672,0.9,True,564.718,557.605,1.076,False
+offwind,fit on Jun only,,0.331,0.428,535.333,548.672,0.952,False,560.158,557.605,1.029,True
+onwind,share of hours with national CF > 0.8 (offshore: at cap),0.021,,,,,,,,,,
+onwind,smooth 0,,0.456,0.792,4056.396,3961.41,3.054,True,2658.901,2755.88,2.423,True
+onwind,smooth 0.01,,0.417,0.768,4058.59,3961.41,3.098,True,2646.401,2755.88,2.447,True
+onwind,default (smooth 0.03),,0.423,0.753,4056.478,3961.41,3.078,True,2610.823,2755.88,2.574,True
+onwind,smooth 0.1,,0.418,0.782,4049.87,3961.41,3.0,True,2520.239,2755.88,2.938,True
+onwind,smooth 1,,0.408,0.815,4044.983,3961.41,3.039,True,2447.184,2755.88,3.291,True
+onwind,3 knots,,0.426,0.751,4052.75,3961.41,3.061,True,2587.941,2755.88,2.675,True
+onwind,dense top,,0.424,0.755,4055.655,3961.41,3.073,True,2612.393,2755.88,2.571,True
+onwind,"target max(fc, measured)",,0.441,0.746,4167.663,3961.41,3.334,True,2748.854,2755.88,2.408,True
+onwind,fit on Jan only,,0.406,0.784,3966.596,3961.41,2.952,True,2436.226,2755.88,3.208,False
+onwind,fit on Jun only,,0.437,0.689,4036.657,3961.41,3.457,False,2714.598,2755.88,2.328,True

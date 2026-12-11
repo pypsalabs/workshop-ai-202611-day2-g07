@@ -1,0 +1,13 @@
+target,technology,week,after_gwh,target_gwh,forecast_gwh,measured_gwh,after_peak_gw,f_max,hours_below_measured,gwh_below_measured,corr_residual_vs_obs_curtailment,gwh_above_measured_in_curtailment_hours
+forecast,onwind,2025-01-06,4056.478,3961.41,3961.41,3934.155,42.593,0.753,82,145.162,,
+forecast,onwind,2025-06-23,2610.823,2755.88,2755.88,2770.644,41.121,0.753,116,279.532,,
+forecast,offwind,2025-01-06,536.82,548.672,548.672,518.053,4.196,0.442,71,92.974,,
+forecast,offwind,2025-06-23,562.268,557.605,557.605,538.805,4.196,0.442,78,106.287,,
+forecast,wind total,2025-01-06,,,,,,,69,126.656,-0.495,60.966
+forecast,wind total,2025-06-23,,,,,,,107,346.748,0.417,164.797
+"max(fc, measured)",onwind,2025-01-06,4167.663,4088.985,3961.41,3934.155,42.446,0.746,67,99.237,,
+"max(fc, measured)",onwind,2025-06-23,2748.854,2899.417,2755.88,2770.644,41.219,0.746,96,192.869,,
+"max(fc, measured)",offwind,2025-01-06,585.31,591.493,548.672,518.053,4.477,0.471,64,74.805,,
+"max(fc, measured)",offwind,2025-06-23,611.977,615.88,557.605,538.805,4.477,0.471,73,83.499,,
+"max(fc, measured)",wind total,2025-01-06,,,,,,,45,76.846,-0.543,93.746
+"max(fc, measured)",wind total,2025-06-23,,,,,,,93,231.254,0.43,208.83

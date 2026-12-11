@@ -1,0 +1,130 @@
+technology,variant,x,y
+offwind,smooth 0,0.0,0.0
+offwind,smooth 0,0.15,0.1311
+offwind,smooth 0,0.3,0.1311
+offwind,smooth 0,0.5,0.3228
+offwind,smooth 0,0.7,0.3228
+offwind,smooth 0,0.8855,0.4444
+offwind,smooth 0,1.0,0.4444
+offwind,smooth 0.01,0.0,0.0
+offwind,smooth 0.01,0.15,0.1066
+offwind,smooth 0.01,0.3,0.183
+offwind,smooth 0.01,0.5,0.3079
+offwind,smooth 0.01,0.7,0.3169
+offwind,smooth 0.01,0.8855,0.4435
+offwind,smooth 0.01,1.0,0.4435
+offwind,default (smooth 0.03),0.0,0.0
+offwind,default (smooth 0.03),0.15,0.0967
+offwind,default (smooth 0.03),0.3,0.1816
+offwind,default (smooth 0.03),0.5,0.2818
+offwind,default (smooth 0.03),0.7,0.357
+offwind,default (smooth 0.03),0.8855,0.4417
+offwind,default (smooth 0.03),1.0,0.4417
+offwind,smooth 0.1,0.0,0.0
+offwind,smooth 0.1,0.15,0.0845
+offwind,smooth 0.1,0.3,0.1652
+offwind,smooth 0.1,0.5,0.2662
+offwind,smooth 0.1,0.7,0.3594
+offwind,smooth 0.1,0.8855,0.4445
+offwind,smooth 0.1,1.0,0.4445
+offwind,smooth 1,0.0,0.0
+offwind,smooth 1,0.15,0.076
+offwind,smooth 1,0.3,0.1519
+offwind,smooth 1,0.5,0.253
+offwind,smooth 1,0.7,0.354
+offwind,smooth 1,0.8855,0.4476
+offwind,smooth 1,1.0,0.4476
+offwind,3 knots,0.0,0.0
+offwind,3 knots,0.4,0.2368
+offwind,3 knots,0.7,0.3583
+offwind,3 knots,0.8855,0.4421
+offwind,3 knots,1.0,0.4421
+offwind,dense top,0.0,0.0
+offwind,dense top,0.2,0.1278
+offwind,dense top,0.4,0.237
+offwind,dense top,0.6,0.3191
+offwind,dense top,0.75,0.3725
+offwind,dense top,0.82,0.405
+offwind,dense top,0.8855,0.4427
+offwind,dense top,1.0,0.4427
+offwind,"target max(fc, measured)",0.0,0.0
+offwind,"target max(fc, measured)",0.15,0.1203
+offwind,"target max(fc, measured)",0.3,0.2189
+offwind,"target max(fc, measured)",0.5,0.3301
+offwind,"target max(fc, measured)",0.7,0.4028
+offwind,"target max(fc, measured)",0.8855,0.4713
+offwind,"target max(fc, measured)",1.0,0.4713
+offwind,fit on Jan only,0.0,0.0
+offwind,fit on Jan only,0.15,0.1086
+offwind,fit on Jan only,0.3,0.168
+offwind,fit on Jan only,0.5,0.2349
+offwind,fit on Jan only,0.7,0.3326
+offwind,fit on Jan only,0.8855,0.4541
+offwind,fit on Jan only,1.0,0.4541
+offwind,fit on Jun only,0.0,0.0
+offwind,fit on Jun only,0.15,0.0879
+offwind,fit on Jun only,0.3,0.1976
+offwind,fit on Jun only,0.5,0.3307
+offwind,fit on Jun only,0.7,0.3835
+offwind,fit on Jun only,0.8855,0.4284
+offwind,fit on Jun only,1.0,0.4284
+onwind,smooth 0,0.0,0.0
+onwind,smooth 0,0.1,0.1307
+onwind,smooth 0,0.25,0.2218
+onwind,smooth 0,0.45,0.4556
+onwind,smooth 0,0.7,0.4556
+onwind,smooth 0,1.0,0.7919
+onwind,smooth 0.01,0.0,0.0
+onwind,smooth 0.01,0.1,0.1179
+onwind,smooth 0.01,0.25,0.2573
+onwind,smooth 0.01,0.45,0.3924
+onwind,smooth 0.01,0.7,0.5169
+onwind,smooth 0.01,1.0,0.7683
+onwind,default (smooth 0.03),0.0,0.0
+onwind,default (smooth 0.03),0.1,0.1069
+onwind,default (smooth 0.03),0.25,0.2445
+onwind,default (smooth 0.03),0.45,0.3916
+onwind,default (smooth 0.03),0.7,0.5502
+onwind,default (smooth 0.03),1.0,0.7532
+onwind,smooth 0.1,0.0,0.0
+onwind,smooth 0.1,0.1,0.0912
+onwind,smooth 0.1,0.25,0.2212
+onwind,smooth 0.1,0.45,0.3808
+onwind,smooth 0.1,0.7,0.5659
+onwind,smooth 0.1,1.0,0.7816
+onwind,smooth 1,0.0,0.0
+onwind,smooth 1,0.1,0.0817
+onwind,smooth 1,0.25,0.2041
+onwind,smooth 1,0.45,0.3671
+onwind,smooth 1,0.7,0.5705
+onwind,smooth 1,1.0,0.8145
+onwind,3 knots,0.0,0.0
+onwind,3 knots,0.3,0.2878
+onwind,3 knots,0.6,0.4948
+onwind,3 knots,1.0,0.7513
+onwind,dense top,0.0,0.0
+onwind,dense top,0.15,0.156
+onwind,dense top,0.3,0.2859
+onwind,dense top,0.45,0.3929
+onwind,dense top,0.6,0.4867
+onwind,dense top,0.75,0.5803
+onwind,dense top,0.9,0.6827
+onwind,dense top,1.0,0.7551
+onwind,"target max(fc, measured)",0.0,0.0
+onwind,"target max(fc, measured)",0.1,0.1203
+onwind,"target max(fc, measured)",0.25,0.2683
+onwind,"target max(fc, measured)",0.45,0.4119
+onwind,"target max(fc, measured)",0.7,0.557
+onwind,"target max(fc, measured)",1.0,0.7461
+onwind,fit on Jan only,0.0,0.0
+onwind,fit on Jan only,0.1,0.0839
+onwind,fit on Jan only,0.25,0.2097
+onwind,fit on Jan only,0.45,0.3697
+onwind,fit on Jan only,0.7,0.5524
+onwind,fit on Jan only,1.0,0.7837
+onwind,fit on Jun only,0.0,0.0
+onwind,fit on Jun only,0.1,0.1226
+onwind,fit on Jun only,0.25,0.27
+onwind,fit on Jun only,0.45,0.4108
+onwind,fit on Jun only,0.7,0.5437
+onwind,fit on Jun only,1.0,0.6893

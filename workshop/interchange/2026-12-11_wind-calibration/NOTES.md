@@ -83,6 +83,10 @@ is about as large as measured output on average lies below it in roughly half th
 
 ## Options for the group (not done)
 
+Worked out with logic, decisions, parameters and a sensitivity / leave-one-week-out analysis in
+[OPTIONS.md](OPTIONS.md) (four options A–D; recommended: D, widen the fit sample to 2025 without
+September, then C). Short form:
+
 - **Lower bound from measured output:** fit to `max(forecast, measured)` per hour. Output can never
   exceed availability, so this is physically sound, and the curve still holds for any week. It uses
   measured output of the training weeks only. Raises availability in the hours where real output
@@ -112,6 +116,8 @@ is about as large as measured output on average lies below it in roughly half th
 | `fit_curves`, `fit_hourly`, `fit_residual` (.png, .pdf) | fitted curves; hourly before/after vs forecast and measured; residual vs observed TSO curtailment |
 | `diag_1_relocation/` | M1 diagnostics after M2.1 (CSVs and overview report only) |
 | `diag_2_curves/` | full M1 diagnostics after M2.2 |
+| `OPTIONS.md`, `options_preview.py`, `options_preview/` | follow-up options; fit with target max(forecast, measured) |
+| `sensitivity_offshore.py`, `sensitivity/`, `sensitivity.png/.pdf` | curve sensitivity (smoothing, knots, target) and leave-one-week-out |
 
 Diagnostics with an output folder: `pixi run python workshop/interchange/2026-12-11_diagnostics/diagnostics.py <dir>`,
 then `report.py <dir>`.
