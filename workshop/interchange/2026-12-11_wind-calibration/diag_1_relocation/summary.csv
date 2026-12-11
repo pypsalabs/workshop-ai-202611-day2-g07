@@ -1,0 +1,195 @@
+week,quantity,item,source,gwh
+2025-01-06,curtailment,Onshore wind,model,153.7
+2025-01-06,curtailment,Offshore wind,model,49.2
+2025-01-06,curtailment,Solar,model,17.3
+2025-01-06,curtailment,total,model scored,220.2
+2025-01-06,curtailment,total,observed,321.9
+2025-01-06,generation,Lignite,market,513.3
+2025-01-06,generation,Coal,market,1910.1
+2025-01-06,generation,Gas,market,93.9
+2025-01-06,generation,Oil,market,0.0
+2025-01-06,generation,Biomass,market,1660.1
+2025-01-06,generation,Hydro,market,691.6
+2025-01-06,generation,Offshore wind,market,1050.9
+2025-01-06,generation,Onshore wind,market,4962.3
+2025-01-06,generation,Solar,market,746.3
+2025-01-06,generation,Storage,market,-23.6
+2025-01-06,generation,Other,market,4.5
+2025-01-06,generation,Net import,market,-1598.6
+2025-01-06,generation,Load shedding,market,0.0
+2025-01-06,generation,Grid losses,market,0.0
+2025-01-06,generation,Lignite,grid,357.1
+2025-01-06,generation,Coal,grid,2001.3
+2025-01-06,generation,Gas,grid,210.8
+2025-01-06,generation,Oil,grid,0.0
+2025-01-06,generation,Biomass,grid,1496.7
+2025-01-06,generation,Hydro,grid,690.4
+2025-01-06,generation,Offshore wind,grid,1001.8
+2025-01-06,generation,Onshore wind,grid,4808.6
+2025-01-06,generation,Solar,grid,728.9
+2025-01-06,generation,Storage,grid,-31.1
+2025-01-06,generation,Other,grid,4.5
+2025-01-06,generation,Net import,grid,-1148.7
+2025-01-06,generation,Load shedding,grid,0.0
+2025-01-06,generation,Grid losses,grid,-109.4
+2025-01-06,generation,Lignite,observed,1404.9
+2025-01-06,generation,Coal,observed,794.1
+2025-01-06,generation,Gas,observed,1334.7
+2025-01-06,generation,Oil,observed,63.8
+2025-01-06,generation,Biomass,observed,917.4
+2025-01-06,generation,Hydro,observed,350.5
+2025-01-06,generation,Offshore wind,observed,518.1
+2025-01-06,generation,Onshore wind,observed,3934.2
+2025-01-06,generation,Solar,observed,292.1
+2025-01-06,generation,Storage,observed,-79.6
+2025-01-06,generation,Other,observed,113.4
+2025-01-06,generation,Net import,observed,-393.0
+2025-01-06,load,DE,model,10010.8
+2025-01-06,load,DE,observed,10010.8
+2025-01-06,available,Onshore wind,model,4962.3
+2025-01-06,available,Onshore wind,measured output,3934.2
+2025-01-06,available,Offshore wind,model,1050.9
+2025-01-06,available,Offshore wind,measured output,518.1
+2025-01-06,available,Solar,model,746.3
+2025-01-06,available,Solar,measured output,292.1
+2025-01-06,net import,AT,commercial (observed),-396.3
+2025-01-06,net import,BE,commercial (observed),-84.3
+2025-01-06,net import,CH,commercial (observed),-85.8
+2025-01-06,net import,CZ,commercial (observed),-120.1
+2025-01-06,net import,DK,commercial (observed),233.3
+2025-01-06,net import,FR,commercial (observed),100.5
+2025-01-06,net import,LU,commercial (observed),-74.6
+2025-01-06,net import,NL,commercial (observed),-89.7
+2025-01-06,net import,PL,commercial (observed),-42.6
+2025-01-06,net import,NO,commercial (observed),98.9
+2025-01-06,net import,SE,commercial (observed),67.7
+2025-01-06,net import,AT,market run,-443.3
+2025-01-06,net import,BE,market run,-194.8
+2025-01-06,net import,CH,market run,-177.1
+2025-01-06,net import,CZ,market run,-402.0
+2025-01-06,net import,DK,market run,263.7
+2025-01-06,net import,FR,market run,197.0
+2025-01-06,net import,LU,market run,-119.1
+2025-01-06,net import,NL,market run,-567.9
+2025-01-06,net import,PL,market run,-186.3
+2025-01-06,net import,NO,market run,0.0
+2025-01-06,net import,SE,market run,0.0
+2025-01-06,net import,AT,physical (observed),-247.2
+2025-01-06,net import,BE,physical (observed),-82.4
+2025-01-06,net import,CH,physical (observed),-241.6
+2025-01-06,net import,CZ,physical (observed),-32.6
+2025-01-06,net import,DK,physical (observed),85.1
+2025-01-06,net import,FR,physical (observed),309.5
+2025-01-06,net import,LU,physical (observed),-64.0
+2025-01-06,net import,NL,physical (observed),-176.6
+2025-01-06,net import,PL,physical (observed),-196.1
+2025-01-06,net import,NO,physical (observed),84.3
+2025-01-06,net import,SE,physical (observed),67.6
+2025-01-06,net import,AT,grid run,-266.3
+2025-01-06,net import,BE,grid run,8.3
+2025-01-06,net import,CH,grid run,-39.5
+2025-01-06,net import,CZ,grid run,-337.4
+2025-01-06,net import,DK,grid run,105.7
+2025-01-06,net import,FR,grid run,192.5
+2025-01-06,net import,LU,grid run,-97.3
+2025-01-06,net import,NL,grid run,-514.2
+2025-01-06,net import,PL,grid run,-200.4
+2025-01-06,net import,NO,grid run,0.0
+2025-01-06,net import,SE,grid run,0.0
+2025-06-23,curtailment,Onshore wind,model,274.5
+2025-06-23,curtailment,Offshore wind,model,166.8
+2025-06-23,curtailment,Solar,model,213.3
+2025-06-23,curtailment,total,model scored,650.1
+2025-06-23,curtailment,total,observed,230.1
+2025-06-23,generation,Lignite,market,0.1
+2025-06-23,generation,Coal,market,413.6
+2025-06-23,generation,Gas,market,0.0
+2025-06-23,generation,Oil,market,0.0
+2025-06-23,generation,Biomass,market,1301.1
+2025-06-23,generation,Hydro,market,180.3
+2025-06-23,generation,Offshore wind,market,1096.2
+2025-06-23,generation,Onshore wind,market,2981.6
+2025-06-23,generation,Solar,market,3358.0
+2025-06-23,generation,Storage,market,-124.3
+2025-06-23,generation,Other,market,4.0
+2025-06-23,generation,Net import,market,-588.3
+2025-06-23,generation,Load shedding,market,0.0
+2025-06-23,generation,Grid losses,market,0.0
+2025-06-23,generation,Lignite,grid,33.5
+2025-06-23,generation,Coal,grid,334.4
+2025-06-23,generation,Gas,grid,7.7
+2025-06-23,generation,Oil,grid,0.0
+2025-06-23,generation,Biomass,grid,1122.3
+2025-06-23,generation,Hydro,grid,180.5
+2025-06-23,generation,Offshore wind,grid,929.6
+2025-06-23,generation,Onshore wind,grid,2711.3
+2025-06-23,generation,Solar,grid,3144.7
+2025-06-23,generation,Storage,grid,-84.8
+2025-06-23,generation,Other,grid,4.3
+2025-06-23,generation,Net import,grid,383.4
+2025-06-23,generation,Load shedding,grid,0.0
+2025-06-23,generation,Grid losses,grid,-144.7
+2025-06-23,generation,Lignite,observed,912.0
+2025-06-23,generation,Coal,observed,318.1
+2025-06-23,generation,Gas,observed,350.2
+2025-06-23,generation,Oil,observed,46.5
+2025-06-23,generation,Biomass,observed,777.8
+2025-06-23,generation,Hydro,observed,324.0
+2025-06-23,generation,Offshore wind,observed,538.8
+2025-06-23,generation,Onshore wind,observed,2770.6
+2025-06-23,generation,Solar,observed,2223.9
+2025-06-23,generation,Storage,observed,-90.7
+2025-06-23,generation,Other,observed,98.2
+2025-06-23,generation,Net import,observed,-112.4
+2025-06-23,load,DE,model,8622.3
+2025-06-23,load,DE,observed,8622.3
+2025-06-23,available,Onshore wind,model,3000.6
+2025-06-23,available,Onshore wind,measured output,2770.6
+2025-06-23,available,Offshore wind,model,1103.9
+2025-06-23,available,Offshore wind,measured output,538.8
+2025-06-23,available,Solar,model,3358.0
+2025-06-23,available,Solar,measured output,2223.9
+2025-06-23,net import,AT,commercial (observed),-233.8
+2025-06-23,net import,BE,commercial (observed),-26.6
+2025-06-23,net import,CH,commercial (observed),-45.9
+2025-06-23,net import,CZ,commercial (observed),-114.5
+2025-06-23,net import,DK,commercial (observed),220.5
+2025-06-23,net import,FR,commercial (observed),-5.2
+2025-06-23,net import,LU,commercial (observed),-58.6
+2025-06-23,net import,NL,commercial (observed),45.5
+2025-06-23,net import,PL,commercial (observed),-43.7
+2025-06-23,net import,NO,commercial (observed),83.0
+2025-06-23,net import,SE,commercial (observed),66.9
+2025-06-23,net import,AT,market run,-272.3
+2025-06-23,net import,BE,market run,55.5
+2025-06-23,net import,CH,market run,408.3
+2025-06-23,net import,CZ,market run,-617.3
+2025-06-23,net import,DK,market run,437.7
+2025-06-23,net import,FR,market run,358.7
+2025-06-23,net import,LU,market run,-43.4
+2025-06-23,net import,NL,market run,-165.0
+2025-06-23,net import,PL,market run,-711.1
+2025-06-23,net import,NO,market run,0.0
+2025-06-23,net import,SE,market run,0.0
+2025-06-23,net import,AT,physical (observed),-191.9
+2025-06-23,net import,BE,physical (observed),-26.5
+2025-06-23,net import,CH,physical (observed),-68.3
+2025-06-23,net import,CZ,physical (observed),-207.4
+2025-06-23,net import,DK,physical (observed),59.8
+2025-06-23,net import,FR,physical (observed),193.3
+2025-06-23,net import,LU,physical (observed),-48.9
+2025-06-23,net import,NL,physical (observed),74.2
+2025-06-23,net import,PL,physical (observed),-162.8
+2025-06-23,net import,NO,physical (observed),83.4
+2025-06-23,net import,SE,physical (observed),67.0
+2025-06-23,net import,AT,grid run,25.0
+2025-06-23,net import,BE,grid run,80.4
+2025-06-23,net import,CH,grid run,412.1
+2025-06-23,net import,CZ,grid run,-367.9
+2025-06-23,net import,DK,grid run,178.9
+2025-06-23,net import,FR,grid run,458.5
+2025-06-23,net import,LU,grid run,-34.4
+2025-06-23,net import,NL,grid run,63.0
+2025-06-23,net import,PL,grid run,-432.2
+2025-06-23,net import,NO,grid run,0.0
+2025-06-23,net import,SE,grid run,0.0

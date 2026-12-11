@@ -38,6 +38,7 @@ table below. One change at a time, one commit per change.
 | After | Jan price MAE | Jun price MAE | Jan curt. MAE GWh/d | Jun curt. MAE GWh/d | Jun neg.-price h (obs 32) | Note |
 |---|---|---|---|---|---|---|
 | Baseline | 22.2 | 18.7 | 20.4 | 72.5 | 0 | `workshop/backcast-baseline/` |
+| M2.1 offshore to published sea split | 22.2 | 18.7 | 23.0 | 60.7 | 0 | offshore grid curtailment Jan 102→49, Jun 277→167 GWh |
 
 ## Rules that hold for every step
 

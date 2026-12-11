@@ -1,7 +1,7 @@
 """Overview figures of the M1 report (REPORT.md), from summary.csv and the per-week diagnostics CSVs.
 
 Run from the repo root after diagnostics.py (no networks are loaded, a few seconds):
-    pixi run python workshop/interchange/2026-12-11_diagnostics/report.py
+    pixi run python workshop/interchange/2026-12-11_diagnostics/report.py [OUTDIR]
 
 Writes into report/: inputs_gap, dispatch_gap, curtailment_split, border_gap (.png 300 dpi, .pdf) and
 scores.csv. Model in blue, observed in ink (workshop style); observed also differs by marker shape.
@@ -22,11 +22,13 @@ import studystyle as st  # noqa: E402
 
 st.use()
 HERE = Path(__file__).parent
-OUT = HERE / "report"
-OUT.mkdir(exist_ok=True)
+# Optional first argument: the folder diagnostics.py wrote to (default: this folder, the M1 baseline).
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
+OUT = SRC / "report"
+OUT.mkdir(parents=True, exist_ok=True)
 WEEKS = {"2025-01-06": "6 to 12 January", "2025-06-23": "23 to 29 June"}
 MODEL, INK, LINK = "#0072B2", st.TEXT, "#c4c4c4"
-S = pd.read_csv(HERE / "summary.csv")
+S = pd.read_csv(SRC / "summary.csv")
 
 
 def get(quantity, source):
@@ -138,7 +140,7 @@ TECHS = ["Lignite", "Coal", "Gas", "Biomass", "Net import"]
 rows = []
 fig, axes = plt.subplots(2, len(TECHS), figsize=(7.6, 4.4), sharex=True)
 for r, (week, label) in enumerate(WEEKS.items()):
-    d = pd.read_csv(HERE / week / f"diagnostics_{week}.csv", index_col=0)
+    d = pd.read_csv(SRC / week / f"diagnostics_{week}.csv", index_col=0)
     for src, price, color, marker in (("observed", d.price_observed, INK, "D"),
                                       ("market", d.price_model, MODEL, "o")):
         band = pd.cut(price, BANDS, labels=BLABELS)

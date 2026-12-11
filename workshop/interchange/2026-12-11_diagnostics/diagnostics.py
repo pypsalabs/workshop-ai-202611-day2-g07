@@ -1,7 +1,8 @@
 """Diagnostics of the market and grid runs of each training week against observed data (macro step M1).
 
 Run from the repo root after every `backcast_all`:
-    pixi run python workshop/interchange/2026-12-11_diagnostics/diagnostics.py
+    pixi run python workshop/interchange/2026-12-11_diagnostics/diagnostics.py [OUTDIR]
+(OUTDIR defaults to this folder; later steps pass their own interchange folder so the M1 baseline stays.)
 
 Reads only our own solved networks and the CSVs already fetched (no downloads). Scored hours only
 (Monday 00:00 to Sunday 24:00 Berlin time). Writes per week into `<monday>/`:
@@ -34,6 +35,8 @@ from scripts.backcast.compute_metrics import curtailment, zone_price  # noqa: E4
 
 st.use()
 HERE = Path(__file__).parent
+# Optional first argument: output folder (default: this folder, i.e. the M1 baseline report).
+DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
 RES = Path("results/de-backcast-2025/backcast/weeks")
 OBS = Path("data/backcast/observed")
 MEAS = Path("workshop/interchange/2026-12-11_wind-fit")
@@ -141,8 +144,8 @@ def save(fig, out, name):
 
 # ---------------------------------------------------------------------------------- one week
 def diagnose(week, label):
-    out = HERE / week
-    out.mkdir(exist_ok=True)
+    out = DEST / week
+    out.mkdir(parents=True, exist_ok=True)
     _, score_start, end = week_window(week, LEAD_IN, TZ)
     market = pypsa.Network(RES / week / "solved_market.nc")
     grid = pypsa.Network(RES / week / "solved_grid.nc")
@@ -407,4 +410,4 @@ def diagnose(week, label):
 
 if __name__ == "__main__":
     summaries = [diagnose(w, lbl)[0] for w, lbl in WEEKS.items()]
-    pd.concat(summaries).to_csv(HERE / "summary.csv", index=False)
+    pd.concat(summaries).to_csv(DEST / "summary.csv", index=False)
