@@ -41,12 +41,14 @@ table below. One change at a time, one commit per change.
 
 ## Score table (training weeks)
 
-| After | Jan price MAE | Jun price MAE | Jan curt. MAE GWh/d | Jun curt. MAE GWh/d | Jun neg.-price h (obs 32) | Note |
-|---|---|---|---|---|---|---|
-| Baseline | 22.2 | 18.7 | 20.4 | 72.5 | 0 | `workshop/backcast-baseline/` |
-| M2.1 offshore to published sea split | 22.2 | 18.7 | 23.0 | 60.7 | 0 | offshore grid curtailment Jan 102→49, Jun 277→167 GWh |
-| M2.2 wind curves f(p_max_pu) to TSO forecast | 25.9 | 19.6 | 44.9 | 29.7 | 0 | wind ≈ forecast; Jan curtailment 8 vs 322 GWh (no must-run yet, M4); Jan price bias +8.5 |
-| M2.3 curves fitted on 2025 without Sep, offshore winter/summer | 25.6 | 19.6 | 43.8 | 29.8 | 0 | out-of-sample monthly error onshore 10.9→4.5 %, offshore 15.4→7.7 %; Jan curtailment 16 vs 322 GWh |
+| After | Jan price MAE | Jun price MAE | Jan curt. MAE GWh/d | Jun curt. MAE GWh/d | Jun neg.-price h (obs 32) | Val. price MAE (4 wks, daily) | Note |
+|---|---|---|---|---|---|---|---|
+| Baseline | 22.2 | 18.7 | 20.4 | 72.5 | 0 | – | `workshop/backcast-baseline/` |
+| M2.1 offshore to published sea split | 22.2 | 18.7 | 23.0 | 60.7 | 0 | – | offshore grid curtailment Jan 102→49, Jun 277→167 GWh |
+| M2.2 wind curves f(p_max_pu) to TSO forecast | 25.9 | 19.6 | 44.9 | 29.7 | 0 | – | wind ≈ forecast; Jan curtailment 8 vs 322 GWh (no must-run yet, M4); Jan price bias +8.5 |
+| M2.3 curves fitted on 2025 without Sep, offshore winter/summer | 25.6 | 19.6 | 43.8 | 29.8 | 0 | – | out-of-sample monthly error onshore 10.9→4.5 %, offshore 15.4→7.7 %; Jan curtailment 16 vs 322 GWh |
+| AUTO start (= M2.3), validation weeks solved | 25.6 | 19.6 | 43.8 | 29.8 | 0 | 21.8 | `autonomous-run/val/00_start`; val. neg.-price h model 0 vs obs 59 |
+| B1 M3b: no grid-caused solar curtailment (grid run, solar −1000 EUR/MWh) | 25.6 | 19.6 | 44.1 | 23.1 | 0 | – | grid solar curtailment Jun 175→0 GWh, wind 207→309 GWh; load shedding unchanged (605 MWh Jan) |
 
 ## Rules that hold for every step
 

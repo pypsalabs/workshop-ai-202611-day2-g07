@@ -1,0 +1,2 @@
+week,price_model_mean,curtailment_model_gwh,curtailment_grid_run_gwh,curtailment_market_run_gwh,negative_price_hours_model,load_shedding_grid_mwh,load_shedding_market_mwh
+2025-10-20,73.016,124.851,124.851,0.0,0,0.0,0.0

@@ -1,0 +1,3 @@
+id,schritt,annahme,grund,quelle,wirkung,geprüft_durch,status
+A001,Vorbedingung,"Entscheidung (a) aus M2c: M2c statt Option B; Nachbarn unverändert, kein Neubau der Profile","config/config.m2-wind.yaml existiert nicht; git status sauber (2026-12-11 11:35 UTC)",D_auftrag_autonom.md Umfang + Vorbedingung,Wind nur über calibrate(),Orchestrator,angenommen
+A002,Zeitplan,"B1–B9 laufen mit dem Wind von M2.3; M2c-Ergebnis am Ende als eigener Schritt übernommen. Alternativen in B3/B6 könnten sich mit anderem Wind anders entscheiden","Stränge W und M sollen nicht aufeinander warten",D_auftrag_autonom.md 0f,Reihenfolge,Orchestrator,angenommen

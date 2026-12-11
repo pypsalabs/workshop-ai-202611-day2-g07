@@ -79,6 +79,26 @@ def apply_wind_curves(n: pypsa.Network) -> None:
         n.generators_t.p_max_pu.loc[rows, g] = np.clip(np.interp(p, c.x, c.y), 0.0, 1.0)
 
 
+# --- B1 (M3b): no grid-caused solar curtailment --------------------------------------------------
+# Group decision after M1: transmission system operators curtail wind, not solar; solar is curtailed
+# by distribution grid operators, which the observed series does not contain and the model has no
+# grid for. In the grid run German solar therefore gets a marginal cost of -1000 EUR/MWh, so it is
+# curtailed only as a last resort (plan D_auftrag_autonom.md, B1; fallback -200 if numerically
+# unstable). The market run is unchanged, so market-side solar curtailment stays as before.
+SOLAR_GRID_MARGINAL_COST = -1000.0  # EUR/MWh
+
+
+def protect_solar_in_grid_run(n: pypsa.Network, variant: str) -> None:
+    if variant != "grid":
+        return
+    de = n.generators.bus.map(n.buses.country) == "DE"
+    solar = de & n.generators.carrier.str.startswith("solar")
+    n.generators.loc[solar, "marginal_cost"] = SOLAR_GRID_MARGINAL_COST
+    if not n.generators_t.marginal_cost.empty:
+        cols = n.generators_t.marginal_cost.columns.intersection(n.generators.index[solar])
+        n.generators_t.marginal_cost.drop(columns=cols, inplace=True)
+
+
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     Adjust the network before it is solved.
@@ -95,6 +115,7 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     relocate_offshore(n)
     apply_wind_curves(n)
+    protect_solar_in_grid_run(n, variant)
 
     # Examples (remove the comment sign to try one):
     #
