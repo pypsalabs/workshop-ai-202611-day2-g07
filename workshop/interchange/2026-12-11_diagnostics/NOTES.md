@@ -1,5 +1,7 @@
 # Diagnostics of market and grid runs (macro step M1, `workshop/plan/M1_diagnostics.md`)
 
+**Full report with all figures: [REPORT.md](REPORT.md)** (overview charts made by `report.py` into `report/`).
+
 **Question:** How do inputs, generation mix, curtailment by technology, prices and cross-border
 exchanges of the market and grid runs compare with observed data in the training weeks?
 

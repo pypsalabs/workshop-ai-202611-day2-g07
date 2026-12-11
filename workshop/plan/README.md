@@ -11,7 +11,7 @@ in its interchange folder (convention: `workshop/interchange/README.md`), commit
 
 | Step | File | Content | Status |
 |---|---|---|---|
-| M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, import/export vs observed | **done** 2026-12-11: `workshop/interchange/2026-12-11_diagnostics/diagnostics.py`, findings in its `NOTES.md` |
+| M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, import/export vs observed | **done** 2026-12-11: `workshop/interchange/2026-12-11_diagnostics/diagnostics.py`, findings in its [REPORT.md](../interchange/2026-12-11_diagnostics/REPORT.md) |
 | M2 | [M2_wind.md](M2_wind.md) | Wind availability `p_max_pu_cal = f(p_max_pu)`, onshore and offshore separately | **next**; data fetched, fit open |
 | M3 | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids in the market run (no flexible plant); expensive renewable curtailment in redispatch | open |
 | M4 | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Plant unavailability (announced outages, fallback availability factors); CHP must-run floors from heat demand (public temperature data) | open |
