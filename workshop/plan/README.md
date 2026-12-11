@@ -15,6 +15,7 @@ Steps in the order they are carried out (file names keep their original numbers)
 |---|---|---|---|---|
 | 0 | M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, borders, price response vs observed | **done** 2026-12-11: [REPORT.md](../interchange/2026-12-11_diagnostics/REPORT.md) |
 | 1 | M2 | [M2_wind.md](M2_wind.md) | Offshore capacity to the right sea, then wind availability `f(p_max_pu)` onshore and offshore | **done** 2026-12-11: [NOTES.md](../interchange/2026-12-11_wind-calibration/NOTES.md); open options for the group there |
+| 1b | M2c | [M2c_wind_timeseries.md](M2c_wind_timeseries.md) | Wind availability from the weather time series (wind speed, physical loss chain first, free curve as alternative), options S0–S7 tested in sequence by hourly leave-one-month-out, with subagents; replaces A0.2 or follows A0 (group decision) | **proposed** |
 | 2 | M4.1 | [M4_1_costs.md](M4_1_costs.md) | Running costs: published 2025 fuel and CO2 prices, cost spread within a node (part 4c of M4) | **next, ready to start** (after the M2 follow-up is committed) |
 | 2b | M3b | [M3b_solar_redispatch.md](M3b_solar_redispatch.md) | No grid-caused solar curtailment (grid run only; part of M3, independent of M4/M5) | **ready**; before or after M4.1, one change at a time |
 | 2c | M4 rest | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Availability (incl. biomass), CHP must-run from heat demand, transitional lignite floor | open; needs D4 |
