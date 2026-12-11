@@ -76,6 +76,11 @@ clustering:
 
 solving:
   mem_mb: 8000
+  options:
+    # No line losses: the ENTSO-E load already contains grid losses, and the
+    # market run (copper plate inside DE-LU) has none, so losses in the grid
+    # run would be met twice and show up as redispatch.
+    transmission_losses: 0
   solver:
     name: copt               # floating licence of the workshop, client.ini in ~/copt
     options: copt-backcast

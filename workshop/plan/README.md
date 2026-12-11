@@ -49,6 +49,7 @@ table below. One change at a time, one commit per change.
 | M2.3 curves fitted on 2025 without Sep, offshore winter/summer | 25.6 | 19.6 | 43.8 | 29.8 | 0 | – | out-of-sample monthly error onshore 10.9→4.5 %, offshore 15.4→7.7 %; Jan curtailment 16 vs 322 GWh |
 | AUTO start (= M2.3), validation weeks solved | 25.6 | 19.6 | 43.8 | 29.8 | 0 | 21.8 | `autonomous-run/val/00_start`; val. neg.-price h model 0 vs obs 59 |
 | B1 M3b: no grid-caused solar curtailment (grid run, solar −1000 EUR/MWh) | 25.6 | 19.6 | 44.1 | 23.1 | 0 | – | grid solar curtailment Jun 175→0 GWh, wind 207→309 GWh; load shedding unchanged (605 MWh Jan) |
+| C1: no line losses in the backcast solves (`transmission_losses: 0`) | 25.8 | 19.6 | 43.4 | 26.8 | 0 | – | load already contains losses, market run has none inside DE; Jun curtailment 390 GWh (obs 230) |
 
 ## Rules that hold for every step
 
