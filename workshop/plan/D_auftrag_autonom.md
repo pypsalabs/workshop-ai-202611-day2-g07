@@ -4,7 +4,8 @@
 oder werden nach einer vorab festgelegten Regel getroffen. Greift eine Regel nicht, entscheidet ein
 Entscheidungs-Subagent nach festen Kriterien. Was auch dann nicht geht, wird ausgelassen, begründet
 und dokumentiert. **Ergebnisse werden selbstständig in sinnvollen Schritten committet und gepusht**
-(Abschnitt 0e). Am Ende steht ein Bericht, keine Frage.
+(Abschnitt 0e). **Zeitrahmen: etwa 1,5 Stunden** (Abschnitt 0f); dafür laufen Stränge parallel in
+Subagenten, und die Datendownloads sind eingeschränkt. Am Ende steht ein Bericht, keine Frage.
 
 Startzeile für den Chat:
 
@@ -48,7 +49,7 @@ sie wird höchstens als Vergleich in S6 mitgeführt.
    der geänderten Dateien, Ursache dokumentieren, nächster Schritt.
 7. **Ein Modellschritt = eine Änderung:** umsetzen, `pixi run snakemake backcast_all -c4 --configfile
    config/config.backcast.yaml` (plus jede Konfigurationsdatei, die ein früherer Schritt angelegt hat),
-   Validierungswochen (0d), Diagnose (A″), Review, Dokumentation, eine Zeile in der Punktetabelle in
+   Validierungswochen nur an den Punkten aus 0f, Diagnose (A″), Review (im Fluss, 0f), Dokumentation, eine Zeile in der Punktetabelle in
    `workshop/plan/README.md`, Commit und Push (0e).
 8. **Rohdaten** in `raw/` (git-ignoriert), Auswertung mit `pixi run python -I <skript> <pfade>`;
    höchstens ein Subagent liest gleichzeitig die 7-GB-Wetterdatei (Speichergrenze 15 GB).
@@ -116,6 +117,60 @@ Schlägt ein Push fehl (Konflikt), wird der Konflikt aufgelöst, ohne fremde Än
 das nicht eindeutig möglich, wird lokal committet, weitergearbeitet und der Konflikt im Schlussbericht
 genannt. Nie einen halb fertigen Modellschritt pushen (Lauf gescheitert, Review offen).
 
+
+## 0f. Zeitplan (≈ 90 Minuten), parallele Stränge, eingeschränkte Downloads
+
+Der Orchestrator startet die Subagenten selbst (Agent-Tool, im Hintergrund) und arbeitet parallel
+weiter. Drei Stränge laufen gleichzeitig; nur Strang M ändert `calibration.py` und startet Modellläufe.
+
+| Strang | Wer | Inhalt | Zeitfenster |
+|---|---|---|---|
+| **D – Daten** | bis zu 4 Daten-Subagenten parallel | D1 (Wetter-Auszug), D2-kurz, D3, D4, D5, D6, D7, D8 (gebündelt, siehe unten) | Minute 0–30, harte Grenze 35 |
+| **W – Wind (M2c)** | Methoden-Subagent, dann Options-Subagenten parallel | nur Rechnungen außerhalb des Modells (Anpassung + Kreuzvalidierung); kein `backcast_all` bis zur Übernahme | Minute 5–60 |
+| **M – Modell (Phase B)** | Orchestrator | B1 sofort (braucht keine Daten), dann B2 … B9, sobald die jeweiligen Daten da sind | Minute 5–75 |
+| **Übernahme Wind** | Orchestrator | das angenommene M2c-Ergebnis als **eine** Modelländerung am Ende von Strang M | Minute 60–75 |
+| **Abschluss** | Dokumentations-Subagent + Orchestrator | Register, NOTES, BERICHT.md, Status, letzter Push | Minute 75–90 |
+
+**Zeitregeln:**
+- Jedes Zeitfenster ist hart. Was bis dahin nicht fertig ist, wird mit „nicht erledigt (Zeit)“ und dem
+  erreichten Stand dokumentiert; die Optionen in fester Reihenfolge sorgen dafür, dass das Wichtigste
+  zuerst kommt.
+- Ab Minute 75 startet der Orchestrator keinen neuen Modellschritt mehr.
+- Subagenten bekommen ihr Zeitfenster im Auftrag und liefern bei Ablauf ihren Stand statt weiterzusuchen.
+- Ein Daten-Subagent sucht je Größe höchstens 3 Quellen; danach Ersatzregel oder `not_found`.
+
+**Reihenfolge von Wind und Modellschritten:** Damit W und M nicht aufeinander warten, laufen B1–B9 mit
+dem Wind von M2.3; das M2c-Ergebnis wird am Ende als eigener Schritt übernommen (eigene Score-Zeile,
+eigene Validierung). Das steht als Annahme im Register (B-Schritte sind entschieden und hängen nicht von
+Scores ab; nur die Alternativen in B3/B6 könnten sich mit anderem Wind anders entscheiden — vermerken).
+
+**Review im Fluss:** Nach einem erfolgreichen Lauf committet der Orchestrator lokal und startet den
+Review-Subagenten im Hintergrund; währenddessen geht es mit dem nächsten Schritt weiter. Gepusht wird
+ein Schritt erst, wenn sein Review zurück ist; kritische Befunde werden als eigener Folge-Commit behoben.
+
+**Validierungswochen sparsam:** gelöst nur (1) einmal zu Beginn mit dem Ausgangsstand, (2) bei den
+Alternativen in B3 und B6, (3) einmal nach B9, (4) nach der Wind-Übernahme. Bei allen anderen Schritten
+nur die beiden Trainingswochen. Alle Wochen eines Laufs in einem Snakemake-Aufruf (`-c4`).
+
+**Eingeschränkte Downloads (erlaubt, um den Zeitrahmen zu halten):**
+- *D1 Wetter-Auszug:* nur die Variablen `wnd100m`, `wnd_shear_exp`, `wnd_azimuth`, `temperature`, nur
+  der Ausschnitt um Deutschland und die deutschen Seegebiete (etwa 5,5–15,5 °O, 47–55,8 °N), nur 2025 ohne
+  September, nur Knoten-Mittel (keine Zellreihen); ein Lesedurchgang in Zeitblöcken.
+- *D2-kurz:* Nabenhöhe, Nennwindgeschwindigkeit und spezifische Leistung der Flotte nur aus dem
+  vorhandenen WindGuard-Bericht (`../2026-12-11_wind-fit/raw/`) und höchstens einer weiteren Quelle;
+  Literaturwerte für Verfügbarkeit, elektrische Verluste und Wake-Verluste je eine Quelle. **Kein**
+  Global Wind Atlas, **keine** Prognosen je Regelzone.
+- *D3–D7:* je Größe höchstens 3 Quellen, eine Datei je Quelle (World-Bank-Monatstabelle einmal; Open-Meteo
+  ein Aufruf je Stadt; keine JAO-Massendaten).
+- *D8:* ein Preisaufruf je Validierungswoche.
+
+**Umfang Wind (Strang W) in dieser Reihenfolge, bis das Zeitfenster endet:** S0 → S1a → S1b (nur
+Variante (ii), ein Faktor) → S1c → S1d → S1e → S2 → S5 → S8.4 (Jahresgang) → S8.1 (Schwankung) → S6 onshore
+mit S1a–S1c → Rest (S3, S4, S8.2, S8.3). **Ausgelassen:** S1b (i) (braucht den Global Wind Atlas), S1f
+(nur falls D1 eine Meeresoberflächentemperatur findet und Zeit bleibt), S7 (braucht Prognosen je
+Regelzone). Unabhängige Optionen laufen als parallele Options-Subagenten; höchstens einer liest dabei
+die Wetterdaten neu, alle anderen arbeiten mit dem D1-Auszug.
+
 ## Vorbedingung (prüfen, nicht fragen)
 
 `git status` zeigt keine fremden, nicht committeten Änderungen in `workshop/calibration.py`, `config/`,
@@ -126,7 +181,8 @@ doch), gilt Entscheidung (b) aus M2c: dann mit dieser Datei als Ausgangspunkt.
 ## Phase A – M2-Reparatur nach M2c
 
 Ablauf, Optionen S0–S7, Regeln, Subagenten D1/D2 und Ausgaben **wie in `M2c_wind_timeseries.md`**, mit
-diesen Ergänzungen:
+diesen Ergänzungen. **Umfang, Reihenfolge und eingeschränkte Daten gelten nach 0f** (Strang W; die
+Übernahme ins Modell erst am Ende von Strang M):
 - Der Methoden-Subagent legt vor S0 das Methodenblatt für S0–S8 fest (Formeln, Bereiche, Merkmale).
 - **S8 – Zeitreihen-Merkmale** (nach S5, vor S6; je Merkmal eine Option, Reihenfolge fest; jedes nur mit
   physikalischer Form und höchstens 1–2 Parametern; das Gesamtbudget aus M2c gilt weiter):
@@ -210,8 +266,9 @@ Preisstunden (Training und Validierung), Nutzung der Senke (B8), Erzeugung je Pr
 
 ## Abschluss
 
-1. Reihenfolge des Laufs: Vorbedingung → A (mit A′ parallel) → A″ nach Bedarf → B1 … B9; Commits und
-   Pushes laufend nach 0e.
+1. Ablauf nach dem Zeitplan in 0f: Vorbedingung → Stränge D, W, M parallel → Wind-Übernahme →
+   Abschluss; A″ nach Bedarf; Commits und Pushes laufend nach 0e. Im Bericht: für jeden Schritt
+   „erledigt / zurückgenommen / ausgelassen / nicht erledigt (Zeit)“ mit Grund.
 2. Punktetabelle in `workshop/plan/README.md`: eine Zeile je ausgeführtem Schritt, mit Spalte für den
    mittleren Preisfehler der Validierungswochen; Statusspalten aktualisiert.
 3. Gesamtbericht des Dokumentations-Subagenten in `workshop/interchange/<datum>_autonomous-run/`:
@@ -222,9 +279,11 @@ Preisstunden (Training und Validierung), Nutzung der Senke (B8), Erzeugung je Pr
 4. Letzter Commit und Push; Schlussbericht im Chat mit denselben Punkten, keine Frage.
 
 ## Fertig, wenn
-- A: jede Option S0–S8 hat eine Bewertung und eine Entscheidung nach der Regel; S7 berichtet; Parameter
-  in ihren Bereichen; Budget eingehalten.
-- A′: Datenordner mit Quelle oder `not_found` je Zeile, Wärmeindex 8760 h, Validierungspreise vorhanden.
+- Nach etwa 90 Minuten ist alles Erledigte gepusht und der Rest mit „nicht erledigt (Zeit)“ dokumentiert.
+- A: jede bearbeitete Option hat eine Bewertung und eine Entscheidung nach der Regel; ausgelassene und
+  nicht erreichte Optionen sind benannt; Parameter in ihren Bereichen; Budget eingehalten.
+- A′: Datenordner mit Quelle oder `not_found` je Zeile; Wärmeindex 8760 h und Validierungspreise, sofern
+  im Zeitfenster erreicht.
 - B: jeder Schritt ausgeführt, zurückgenommen oder begründet ausgelassen; jede Änderung mit Score-Zeile,
   Validierungswerten, Diagnose, Review und Commit.
 - Jede fertige Einheit gepusht (0e); Methodenblätter vor den Ergebnissen gepusht; Annahmen-Register
