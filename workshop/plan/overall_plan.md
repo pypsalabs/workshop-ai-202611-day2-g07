@@ -13,7 +13,7 @@ and README carry the details and take precedence over the sections below.
 - **Order:** M1 → M2 → M4 → M5 → M3 → M6 → M7 (borders before renewable bidding).
 - **M2:** offshore capacity first moved to the published sea split (Baltic 1.8, not 4.9 GW), then the
   wind curves. Solar availability not adapted.
-- **M4:** new first sub-step 4c on plant costs (2025 fuel/CO2 prices, missing lignite efficiencies,
+- **M4:** new first sub-step 4c on plant costs (2025 fuel/CO2 prices,
   cost spread within a node); must-run for every CHP carrier; biomass availability; transitional lignite
   floor (4d) until M6.
 - **M3:** no grid-caused solar curtailment (TSO curtailment hits wind).

@@ -15,15 +15,18 @@ Steps in the order they are carried out (file names keep their original numbers)
 |---|---|---|---|---|
 | 0 | M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, borders, price response vs observed | **done** 2026-12-11: [REPORT.md](../interchange/2026-12-11_diagnostics/REPORT.md) |
 | 1 | M2 | [M2_wind.md](M2_wind.md) | Offshore capacity to the right sea, then wind availability `f(p_max_pu)` onshore and offshore | **done** 2026-12-11: [NOTES.md](../interchange/2026-12-11_wind-calibration/NOTES.md); open options for the group there |
-| 2 | M4 | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Plant costs (fuel/CO2, efficiencies, cost spread), availability (incl. biomass), must-run (CHP heat, lignite floor) | **next** |
-| 3 | M5 | [M5_borders.md](M5_borders.md) | Seasonal published NTC per border as `s_max_pu`; export limit at high renewables | open |
-| 4 | M3 | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids; no grid-caused solar curtailment, expensive renewable redispatch | open |
+| 2 | M4.1 | [M4_1_costs.md](M4_1_costs.md) | Running costs: published 2025 fuel and CO2 prices, cost spread within a node (part 4c of M4) | **next, ready to start** (after the M2 follow-up is committed) |
+| 2b | M3b | [M3b_solar_redispatch.md](M3b_solar_redispatch.md) | No grid-caused solar curtailment (grid run only; part of M3, independent of M4/M5) | **ready**; before or after M4.1, one change at a time |
+| 2c | M4 rest | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Availability (incl. biomass), CHP must-run from heat demand, transitional lignite floor | open; needs D4 |
+| 3 | M5 | [M5_borders.md](M5_borders.md) | Seasonal published NTC per border as `s_max_pu`; export limit at high renewables | open; needs D5 |
+| 4 | M3 rest | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids (3a); wind redispatch cost (3b) | open; needs D3 |
 | 5 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment (replaces the transitional lignite floor) | open |
 | 6 | M7 | [M7_handin.md](M7_handin.md) | Final scores, test-week predictions, hand-in | open |
+| ∥ | D | [D_sources_M4_M5_M3.md](D_sources_M4_M5_M3.md) | Collect published inputs: heat demand/CHP/plant parameters (D4), seasonal NTC (D5), renewable marketing (D3); no model change | **ready, can run in parallel now** (second group member, own workspace) |
 
 The plan as a whole (task, approach, decisions, data, risks): [overall_plan.md](overall_plan.md).
 
-Order (adapted after M1, 2026-12-11): M1 → M2 → M4 → M5 → M3 → M6 → M7. Inputs first (wind; plant
+Order (adapted after M1, 2026-12-11; split 2026-12-11 after M2): M1 → M2 → M4.1 → M3b → M4 rest → M5 → M3 rest → M6 → M7, with D in parallel. M3b may also come before M4.1. Inputs first (wind; plant
 costs, availability and must-run), then the borders (published NTC is an input, and with today's
 borders neighbours absorb any surplus at ~0 EUR/MWh, which would hide the effect of M3), then the
 renewable bidding rules, unit commitment last because it is the slowest and interacts with M3/M4 (all
@@ -68,8 +71,9 @@ table below. One change at a time, one commit per change.
   inside the zone (copper links). Energy balances must include them.
 - Thermal plants: `p_min_pu` 0 for every carrier, no start-up cost, no min up/down time, no ramp limits,
   none committable (also nuclear abroad). Each node merges its plants of one carrier into one block.
-  German lignite efficiency mostly 0.33 (20 of 36 plants without a value in `powerplants.csv`); mean
-  marginal cost lignite 112 > coal 89 EUR/MWh, so coal runs first.
+  Mean marginal cost lignite 112 > coal 89 EUR/MWh, so coal runs first; cause: cost data (CO2 intensity
+  0.407 vs 0.336 t/MWh_th, fuel 7.94 vs 7.82 EUR/MWh_th), not efficiencies (plant-specific for 99 % of
+  lignite capacity; corrected 2026-12-11).
 - Observed (M1 report, section 6): thermal output rises gradually with price and never reaches zero; at
   prices ≤ 0 in June ~9 GW thermal still ran (lignite 2.9, hard coal 1.1, gas 1.2, biomass+waste 4.2 GW).
   Context only, not a fit target.

@@ -128,8 +128,10 @@ Im Juni regelt das Modell dreimal zu viel ab, und zwar aus allen drei Technologi
 - **Steinkohle läuft zu viel:** 1,9 statt 0,8 TWh im Januar.
 - **Grund:** Im Modell kostet Braunkohle 112 EUR/MWh und Steinkohle 89. Die Reihenfolge ist also
   vertauscht. Der Juni-Preis erreicht nie mehr als 96 EUR/MWh, deshalb kommt Braunkohle dort nie zum
-  Zug. Die Braunkohle-Wirkungsgrade stehen im Modell meist bei 0,33; für 20 von 36 deutschen
-  Braunkohleanlagen fehlt in der Kraftwerksliste ein Wert.
+  Zug. Die Wirkungsgrade sind dabei anlagengenau (0,33 bis 0,43, Mittel 0,356). Der Abstand kommt aus
+  den Kostendaten: Braunkohle hat eine CO2-Intensität von 0,407 t je MWh Brennstoff, Steinkohle 0,336
+  (bei 74 EUR/t der größte Teil), und der Brennstoffpreis ist für Braunkohle mit 7,9 EUR/MWh höher als für
+  Steinkohle mit 7,8.
 - **Gas läuft zu wenig:** 0,1 statt 1,3 TWh im Januar. Viel davon ist Kraft-Wärme-Kopplung, die an den
   Wärmebedarf gebunden ist; die gibt es im Modell nicht.
 - **Biomasse läuft zu viel:** Bei 20 EUR/MWh läuft sie dauerhaft mit 9 GW, beobachtet sind etwa 5,5 GW.
@@ -197,7 +199,7 @@ Verteilnetzen, und deren Abregelung ist in den beobachteten Daten nicht enthalte
 | Reihenfolge | Schritt | Was angepasst wird | Ursache aus Abschnitt 4 |
 |---|---|---|---|
 | 1 | **M2 Wind** | Offshore-Leistung in die richtige See; je eine Kurve für Wind an Land und auf See, angepasst an die Windprognose der Übertragungsnetzbetreiber | 4.1 |
-| 2 | **M4 Kraftwerke** | Brennstoff- und CO2-Preise 2025, fehlende Wirkungsgrade, Kostenstufen innerhalb eines Knotens; Verfügbarkeit (auch Biomasse); Mindestbetrieb aus dem Wärmebedarf; Übergangs-Mindestlast für Braunkohle | 4.2, 4.3 |
+| 2 | **M4 Kraftwerke** | Brennstoff- und CO2-Preise 2025, Kostenstufen innerhalb eines Knotens; Verfügbarkeit (auch Biomasse); Mindestbetrieb aus dem Wärmebedarf; Übergangs-Mindestlast für Braunkohle | 4.2, 4.3 |
 | 3 | **M5 Grenzen** | veröffentlichte saisonale NTC je Grenze; Exportgrenze bei viel Erneuerbaren | 4.4 |
 | 4 | **M3 Bietverhalten** | ein Teil der Erneuerbaren speist unabhängig vom Preis ein, der andere bietet negativ; Solar wird im Netzlauf nur als letztes Mittel abgeregelt | 4.5, negative Preise |
 | 5 | **M6 Einsatzplanung** | Mindestlast, Anfahrkosten, Mindestlaufzeiten; ersetzt die Übergangs-Mindestlast | 4.3, Abendspitzen |

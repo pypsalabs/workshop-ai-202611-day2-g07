@@ -139,9 +139,12 @@ output by model price. Data: [report/price_response.csv](report/price_response.c
     load lignite 0.5, nuclear 0.5, CCGT 0.45, coal 0.38, OCGT 0.2), but the baseline doesn't use them.
   - Each node merges all its plants of one carrier into one block with one efficiency. Costs differ
     between nodes (efficiency of hard coal 0.33 to 0.45, CCGT 0.38 to 0.59), but each block is large.
-  - Lignite efficiency is mostly 0.33. 20 of 36 German lignite plants in the plant list have no
-    efficiency value, which probably means a low default was filled in. This explains the lignite cost
-    of 112 EUR/MWh, above coal (89).
+  - Lignite costs 112 EUR/MWh, hard coal 89, although lignite efficiencies are plant-specific (0.33 to
+    0.43; values exist for 99 % of lignite capacity, mean 0.356). The gap comes from the cost data:
+    CO2 intensity 0.407 t/MWh fuel for lignite against 0.336 for hard coal (at 74 EUR/t the largest
+    part), and a fuel price of 7.9 EUR/MWh for lignite against only 7.8 for hard coal.
+    *(Corrected 2026-12-11: an earlier version blamed missing lignite efficiencies; the 20 plants
+    without a value are units of a few MW.)*
 - Caveat: price and output are both driven by demand minus wind and solar; this is correlation, not
   cause. **These observed values show which mechanisms are missing. They must not set floors or slopes**
   (that would fit the model to the training weeks). Values come from literature and plant data (M4, M6).

@@ -2,6 +2,8 @@
 
 Run order: 2nd, right after M2. Sub-steps in this order, each its own run and score row:
 **4c costs → 4a availability → 4b CHP must-run → 4d lignite floor.**
+4c is split off as `M4_1_costs.md` (runs first); 4a, 4b, 4d take their inputs from D4
+(`D_sources_M4_M5_M3.md`).
 
 ## Goal
 Thermal plants are always fully available and never forced to run in the baseline. In reality
@@ -53,9 +55,10 @@ plants must run when heat is needed (more surplus, negative prices, curtailment 
   1. *Fuel and CO2 prices of 2025* from published values (monthly fuel prices with
      `conventional: dynamic_fuel_price: true`, ~3 min rebuild, or values set in `calibrate()`; EUA
      price 2025). Allowed for any week.
-  2. *Efficiencies:* 20 of 36 German lignite plants have no efficiency in `powerplants.csv` and the model
-     uses mostly 0.33 (mean marginal cost lignite 112 > coal 89 EUR/MWh). Fill plant-specific values from
-     a published source (plant data, UBA/BNetzA lists, literature by commissioning year), not from prices.
+  2. *Efficiencies:* plant-specific values exist for 99 % of lignite capacity (0.33–0.43); only units of a
+     few MW lack one. No filling needed; check hard coal (68 % of capacity with a value) and gas (54 %).
+     *(Corrected 2026-12-11.)* The lignite/coal cost gap comes from fuel prices and CO2 intensity (see
+     `M4_1_costs.md`).
   3. *Cost spread within a node:* each node merges all plants of a carrier into one block with one
      efficiency, so supply rises in large steps (M1 report, section 6: model coal 0 → 9 → 15 GW, observed
      a gradual slope). Split each German thermal generator into 2–3 efficiency classes from the units at

@@ -1,6 +1,8 @@
 # M3 – How renewables bid in the market and how their curtailment is priced in redispatch
 
-Run order: 4th, after M2, M4 and M5 (see README).
+Run order: 4th, after M2, M4 and M5 (see README). **The solar part of 3b (no grid-caused solar
+curtailment) is split off as `M3b_solar_redispatch.md` and may run early.** Inputs for 3a come from D3
+(`D_sources_M4_M5_M3.md`).
 
 ## Goal
 Two known errors of the baseline:
