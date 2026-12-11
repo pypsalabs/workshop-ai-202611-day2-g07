@@ -26,7 +26,7 @@ then M7. Inputs first (wind, availability), market rules next, unit commitment l
 slowest and interacts with M3/M4 (all three create negative prices and must-run; judge each on its own
 row in the score table, do not tune one to compensate another).
 After each of M2 to M6: rerun `backcast_all`, rerun the M1 diagnostics
-(`pixi run python workshop/interchange/2026-12-11_diagnostics/diagnostics.py`), add one row to the score
+(`pixi run python workshop/interchange/2026-12-11_diagnostics/diagnostics.py`, then `report.py`), add one row to the score
 table below. One change at a time, one commit per change.
 
 ## Score table (training weeks)
@@ -62,3 +62,7 @@ table below. One change at a time, one commit per change.
   inside the zone (copper links). Energy balances must include them.
 - Baseline merit order puts hard coal (89 EUR/MWh) before lignite (112) and runs biomass flat at 9 GW;
   observed: lignite baseload, gas 1.3 TWh/week in January (M1 `NOTES.md`).
+- **Group decision (2026-12-11):** no grid-caused solar curtailment in the model (TSO curtailment hits wind;
+  solar is curtailed by DSOs, not in the observed series). Scored definition unchanged; see M3.
+- Adaptations after M1 are in each step file under "Adaptations after M1". Open choices: solar availability
+  correction (M2), order M3/M5, lignite minimum load in M4 or M6.

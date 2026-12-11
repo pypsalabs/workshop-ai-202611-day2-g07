@@ -43,6 +43,13 @@ high German renewable infeed (flow-based market coupling leaves less room then).
   the published value takes precedence over "only a little". Show the factor per border and season anyway.
   Fallback only if no seasonal value is published for a border: the annual value, noted as such.
 
+## Adaptations after M1 (2026-12-11)
+- Checks in the M1 report (not fit targets): June export to CZ (−619 vs −114 GWh) and PL (−714 vs −44);
+  sign of CH in June (model +406, observed −46); NL in January (−572 vs −90).
+- NO and SE (~150 GWh/week observed import) stay a known limit: feeding in their observed flows would use
+  outcomes, which is forbidden for the test week.
+- Possibly done before M3 (see M3, order open).
+
 ## Tasks
 1. **Import capability (4d):** in `calibrate()`, `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`
    (< 0.7, e.g. 0.5), cross-border = DE/LU on exactly one end. Interior lines stay 0.7. Note: `s_max_pu`

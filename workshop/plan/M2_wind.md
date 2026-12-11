@@ -38,6 +38,17 @@ First comparison (scored hours, GWh per week; model = baseline `p_max_pu·p_nom`
   onshore/offshore split), TSO only, and it is the **scored series**: using it in the fit leaks the
   scoring target into the model. If used, split it pro rata to wind/solar availability and flag it in NOTES.md.
 
+## Adaptations after M1 (2026-12-11)
+- M1 numbers: offshore available ×2.1 measured in both weeks; onshore ×1.3 (Jan), ×1.1 (Jun).
+- **Offshore relocation (task 5) is no longer optional:** move `p_nom` from Baltic to North Sea nodes by
+  installed capacity per sea first, then fit `f_off`.
+- Done-check in the M1 report: offshore curtailment in June (baseline 277 GWh) drops clearly.
+- **Solar is not calibrated for curtailment.** See the group decision in M3 (no grid-caused solar
+  curtailment). Solar availability is still ×1.5 (Jun) to ×2.6 (Jan) of measured output, which affects
+  price and exports. **Open:** whether to correct it at all (likely partly rooftop self-consumption, in
+  neither measured output nor ENTSO-E load); if yes, only from published statistics, not fitted to the
+  two weeks.
+
 ## Tasks
 1. Decide target (option 1 or 2) with the person; record it in NOTES.md.
 2. `fit_wind.py` (same folder): model availability per generator from the **uncalibrated** week networks

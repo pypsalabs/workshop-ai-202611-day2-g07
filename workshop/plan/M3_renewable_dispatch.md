@@ -40,6 +40,22 @@ of 10** for renewables (5 for CHP).
 - Note: the grid run's prices are not scored, so a cost there only changes *which* unit is redispatched,
   not the scored price.
 
+## Adaptations after M1 (2026-12-11)
+**Group decision (2026-12-11, after M1): no solar curtailment by the grid.** TSO-ordered curtailment
+(the observed series) hits wind; solar sits mostly in distribution grids, and DSO curtailment is not in
+the observed data. M1 agrees: observed June curtailment follows the wind, no midday peaks, while the model
+curtails 204 GWh of solar. The scored definition (`compute_metrics.py`, solar in `curtailment_carriers`)
+stays unchanged; the *model* must stop producing grid-caused solar curtailment.
+- **Implementation in 3b (variant `grid` only):** solar gets a much more negative `marginal_cost` than
+  wind (curtailing solar is the very last resort in redispatch), e.g. `C_SOLAR` well above `C_REDISP`.
+  The surplus the market sheds as solar is then shed as wind in the grid run; the scored difference is
+  clipped once over all carriers, so it still counts only grid-caused curtailment. Check in the M1 report:
+  solar share of grid-caused curtailment ≈ 0, total not inflated.
+- If 3a makes solar must-take in both runs, keep the grid-run solar cost anyway (consistency).
+- **Order with M5 (open):** the baseline exports 0.5 to 1.2 TWh/week too much; neighbours absorb surplus at
+  ~0 EUR/MWh, so 3a may produce few negative prices before the borders are limited. Either do M5 before
+  M3 or judge 3a with this in mind.
+
 ## Tasks
 1. Collect shares and premiums with sources (allowed data, any week); constants at the top of
    `calibration.py`.

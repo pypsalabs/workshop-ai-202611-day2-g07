@@ -45,6 +45,19 @@ plants must run when heat is needed (more surplus, negative prices, curtailment 
   for CHP units. Avoid double counting: with M6, the floor applies to the committed CHP part only, or
   use whichever is higher.
 
+## Adaptations after M1 (2026-12-11)
+- **New 4c, do first: running costs of lignite and hard coal.** Baseline mean marginal cost lignite 112,
+  hard coal 89 EUR/MWh, so coal runs before lignite (Jan: coal 1.9 vs 0.8 TWh observed, lignite 0.5 vs
+  1.4). Review fuel prices (`conventional: dynamic_fuel_price: true`, ~3 min rebuild), the 2025 CO2 price
+  and efficiencies, all from published 2025 values (allowed for any week). Not tuned to observed prices.
+- **Biomass availability** into the 4a fallback: runs flat at 9 GW vs ~5.5 GW observed; cap by full-load
+  hours from annual statistics (2024, or 2025 without September).
+- Targets to check in the M1 report: Jan gas towards 1.3 TWh (baseline 0.1), lignite towards 1.4 TWh
+  (0.5); Jun lignite 0.9 TWh (0).
+- **Lignite in summer (open):** a heat-based floor does not explain 0.9 TWh in June. Either defer to M6
+  (minimum stable load) or add a lignite minimum-load floor from literature here.
+- Minor: hydro (run-of-river + reservoir) Jan 0.69 TWh vs 0.35 measured; check the ror profile.
+
 ## Tasks
 1. 4a with the preferred source if available without a key, else the fallback; rerun, score row.
 2. Heat index script + CSV; 4b in `calibrate()`; rerun, score row.
