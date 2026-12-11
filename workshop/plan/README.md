@@ -20,6 +20,7 @@ Steps in the order they are carried out (file names keep their original numbers)
 | 2b | M3b | [M3b_solar_redispatch.md](M3b_solar_redispatch.md) | No grid-caused solar curtailment (grid run only; part of M3, independent of M4/M5) | **ready**; before or after M4.1, one change at a time |
 | 2c | M4 rest | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Availability (incl. biomass), CHP must-run from heat demand, transitional lignite floor | open; needs D4 |
 | 3 | M5 | [M5_borders.md](M5_borders.md) | Seasonal published NTC per border as `s_max_pu`; export limit at high renewables | open; needs D5 |
+| 3b | M5b | [M5b_flowbased.md](M5b_flowbased.md) | Flow-based market coupling: third model with zonal PTDF from the nodal PTDF and GSK from the market results; RAM, minRAM, CNEC; compare with the NTC market on validation weeks, then adopt by group decision | idea, planned (changes the shared workflow) |
 | 4 | M3 rest | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids (3a); wind redispatch cost (3b) | open; needs D3 |
 | 5 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment (replaces the transitional lignite floor) | open |
 | 6 | M7 | [M7_handin.md](M7_handin.md) | Final scores, test-week predictions, hand-in | open |

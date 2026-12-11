@@ -44,6 +44,8 @@ high German renewable infeed (flow-based market coupling leaves less room then).
   Fallback only if no seasonal value is published for a border: the annual value, noted as such.
 
 ## Adaptations after M1 (2026-12-11)
+- **M5b (flow-based market coupling)** follows M5 and supersedes the export limit of task 2 for the
+  Core borders if adopted; the seasonal NTC of task 1 stays for CH and DK and as the base case of M5b.
 - Inputs (seasonal NTC per border) come from D5 (`D_sources_M4_M5_M3.md`).
 - Checks in the M1 report (not fit targets): June export to CZ (−619 vs −114 GWh) and PL (−714 vs −44);
   sign of CH in June (model +406, observed −46); NL in January (−572 vs −90).

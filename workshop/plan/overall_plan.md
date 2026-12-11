@@ -18,6 +18,9 @@ and README carry the details and take precedence over the sections below.
   floor (4d) until M6.
 - **M3:** no grid-caused solar curtailment (TSO curtailment hits wind).
 - **M5:** seasonal published NTC per border as `s_max_pu`; flows are not matched.
+- **M5b (new):** flow-based market coupling as a third model: zonal PTDF = nodal PTDF × GSK from the
+  market results, RAM with minRAM on critical elements; compared with the NTC market on validation
+  weeks, adopted only by group decision.
 - **M6:** replaces the lignite floor; commits per efficiency class if M4 split the generators.
 
 ## 1. Task
