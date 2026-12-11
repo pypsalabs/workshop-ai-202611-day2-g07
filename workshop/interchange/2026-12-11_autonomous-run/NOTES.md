@@ -13,7 +13,8 @@ been exceeded"), and the subagent for the offshore chain S1a–S2 stopped. No BE
 | B2 M4.1 prices | run + diagnostics + score row, **committed locally, review missing, not pushed** |
 | validate.py tie fix (review finding B1, medium) | committed locally |
 | B3 | started (`workshop/powerplants_de_b3.csv`, not committed), no run |
-| M2c S1–S8, S6 onshore | not done (subagent stopped; S6 status unknown, possibly partial files) |
+| M2c S6 onshore | evaluated; rejected by rule (chain = S6a, RMSE 3.87 vs 2.36 GW, fails a,b,c); f_on stays. S6b fails a,b,c; S6c d at bound (d) |
+| M2c S1–S5, S8 offshore | not done (subagent stopped by budget) |
 | B4–B9, wind adoption | not done (budget) |
 
 Open review findings B1 (minor): B1 NOTES should say "grid-caused (grid − market)" and cite

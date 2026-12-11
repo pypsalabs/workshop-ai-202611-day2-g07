@@ -1,0 +1,25 @@
+technology,config,model,fold,alpha,d,v_r_fleet,hub_height_m,specific_power_w_m2,fleet_source,sse_train_gw2,edge_d
+onwind,reference,S6a fleet curve at hub height,without_1,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_2,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_3,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_4,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_5,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_6,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_7,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_8,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_10,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_11,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_12,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,all,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_1,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,115194.79057,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_2,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,126182.30052,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_3,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,126304.77190,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_4,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,125945.31602,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_5,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,123953.32990,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_6,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,119150.65565,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_7,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,126823.41666,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_8,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,125932.43379,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_10,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,100265.97236,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_11,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,118666.53549,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),without_12,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,113576.08362,True
+onwind,candidate,S6c d_on wake deficit (alpha = 1),all,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,132199.56065,True

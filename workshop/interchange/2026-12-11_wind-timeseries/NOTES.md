@@ -66,3 +66,42 @@ higher. The step changes the level, not the timing: correlation is unchanged (0.
 new monthly windy quartile the step is better in the windy hours (0.97 vs 1.03 GW); under the old annual
 quartile it was worse (1.10 vs 1.02), so the M2.3 "windy hours worse" finding came from the definition,
 not from the step. Criterion (c) is not met on the unrounded values; the decision is the orchestrator's.
+
+## S6 – onshore chain S6a → S6b → S6c (= S1a–S1c onshore)
+
+Code `fit_ws_onshore.py` (own file; offshore chain runs in `fit_ws.py`), settings `ws_settings_onshore.yaml`,
+`cvlib.py` unchanged. Reference f_on = `CurveModel` one curve (same code as S0/REPRO, 2.3643 GW reproduced).
+Files: `cv/S6a_*`, `cv/S6b_*`, `cv/S6c_*`, `cv/S6chain_*` (`_months/_summary/_params.csv`), `cv/S6a_offset.csv`,
+`cv/S6.png/.pdf`. Run: `pixi run python workshop/interchange/2026-12-11_wind-timeseries/fit_ws_onshore.py`
+(about 4 min; `--plot-only` redraws the figure from the CSVs).
+
+**Inputs.** D2 onshore hub height and specific power `not_found` → **substitute (W08, "Ersatz")**: model
+turbine Vestas V112, h = 80 m, SP = 312 W/m² → v_r,fleet = 10.0 · (312/228.7)^(1/3) = 11.09 m/s on the stretched
+NREL 5.5 MW shape, hard cut-out 25 m/s. (The atlite V112 file peaks at 3.06 MW, i.e. 310.6 W/m²; METHOD.md
+fixes 312 → v_r differs by 0.05 %, irrelevant.) D1: 100 onshore buses, all with p_nom (65.9 GW), none missing.
+Capacity-weighted mean v_hub 5.02 m/s. S1e onshore not run: METHOD.md S6 makes it optional and S1e needs both
+availability and electrical efficiency from D2; D2 has only onshore availability (0.97, UBA) → "ausgelassen
+(Daten)". S2 onshore is optional at the very end of METHOD.md 3 ("nur wenn danach Zeit bleibt") → not run here.
+
+Offset check (S6a, full sample, reported only): corr −1 h 0.9426, **0 h 0.9451**, +1 h 0.9387 → maximum at 0.
+
+| step (cand vs ref) | RMSE K / R | d̄ (SE) | windy K / R (ratio) | Aug/Oct K / R | corr K / R | params (full fit; folds) | (a) (b) (c) (d) |
+|---|---|---|---|---|---|---|---|
+| S6a vs f_on (info only) | 3.8729 / 2.3643 | +1.5086 (0.2605) | 5.624 / 3.267 (1.72) | 4.727 / 2.140 | 0.9459 / 0.9555 | none | F F F T |
+| S6b vs S6a | 3.8721 / 3.8729 | −0.0008 (0.1465) | 5.822 / 5.624 (1.035) | 5.053 / 4.727 | 0.9471 / 0.9459 | α = 1.0200 (1.011–1.036), interior | F F F T |
+| S6c vs S6a (S6b not kept → α = 1, d only) | 3.8729 / 3.8729 | 0.0000 (0.0000) | 5.624 / 5.624 (1.000) | 4.727 / 4.727 | 0.9459 / 0.9459 | d = 0.0000 in all 12 fits (lower bound) | F T T F |
+| chain = S6a vs f_on | 3.8729 / 2.3643 | +1.5086 (0.2605) | 5.624 / 3.267 (1.72) | 4.727 / 2.140 | 0.9459 / 0.9555 | none | F F F T |
+
+Mechanical chaining by rule_check: S6b fails (a)–(c) → not kept; S6c built on S6a fails (a) and (d) → not
+kept; the finished chain is S6a alone and fails (a)–(c) against f_on. Decision: orchestrator.
+
+Reading: the physical onshore chain from node-mean ERA5 wind is far worse than the curve on p_max_pu
+(+1.51 GW hourly RMSE, worse in all 11 months, correlation 0.946 vs 0.955). The pattern is the known "too
+peaky" onshore problem in stronger form: the fleet curve undershoots in most months (bias −1.6 to −3.8 GW
+Feb–Aug, Nov, Dec) and overshoots in the windy hours of stormy months (windy RMSE Oct 11.1, Jan 7.7 GW). A
+speed factor α cannot fix both at once (fit 1.02, raises the level and worsens Jan/Oct); the wake deficit can
+only lower output at moderate wind, where the chain is already too low, so d goes to 0 in every fold. Likely
+causes, not tested (would be new options, not tuning): node means of wnd100m and shear smooth away the spatial
+spread of a 65.9 GW fleet (a steep single-turbine curve on a mean speed), the substitute 80 m/312 W/m² turbine is
+not the fleet, and ERA5 is slow over complex terrain in the south (D1). The curve on p_max_pu keeps the atlite
+cell-level aggregation and remains the better onshore representation in this test.

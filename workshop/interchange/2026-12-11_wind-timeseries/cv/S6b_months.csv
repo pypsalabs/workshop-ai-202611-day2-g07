@@ -1,0 +1,23 @@
+technology,config,option,model,month,rmse_gw,mae_gw,bias_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,hours,windy_hours
+onwind,reference,S6b,S6a fleet curve at hub height,1,4.78078,3.37521,1.04141,1.04141,7.73614,2.52774,0.96857,744,186
+onwind,reference,S6b,S6a fleet curve at hub height,2,2.99237,2.46445,-2.23470,2.23470,3.86966,2.28847,0.96276,672,168
+onwind,reference,S6b,S6a fleet curve at hub height,3,2.81480,2.22103,-1.55822,1.55822,4.26839,1.93983,0.95792,744,186
+onwind,reference,S6b,S6a fleet curve at hub height,4,2.94728,2.34467,-1.90305,1.90305,4.59454,2.00657,0.93275,720,180
+onwind,reference,S6b,S6a fleet curve at hub height,5,3.32921,2.78817,-2.40796,2.40796,4.39002,2.42965,0.93030,744,186
+onwind,reference,S6b,S6a fleet curve at hub height,6,4.25717,3.26550,-1.78849,1.78849,6.54951,2.92963,0.92132,720,180
+onwind,reference,S6b,S6a fleet curve at hub height,7,2.68812,2.17695,-1.94528,1.94528,3.54955,1.97517,0.92275,744,186
+onwind,reference,S6b,S6a fleet curve at hub height,8,2.90234,2.46509,-2.46216,2.46216,4.30491,2.46216,0.95937,744,186
+onwind,reference,S6b,S6a fleet curve at hub height,10,6.55145,4.77645,0.57200,0.57200,11.14624,4.50840,0.96489,744,186
+onwind,reference,S6b,S6a fleet curve at hub height,11,4.33542,3.69486,-3.63502,3.63502,5.51900,3.64928,0.95417,720,180
+onwind,reference,S6b,S6a fleet curve at hub height,12,5.00315,4.39266,-3.80008,3.80008,5.93896,4.05513,0.93011,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,1,5.73886,3.95051,2.55697,2.55697,9.43799,3.17993,0.97136,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,2,2.68562,2.19882,-1.78662,1.78662,3.43361,1.98027,0.96317,672,168
+onwind,candidate,S6b,S6b alpha_on x v_hub,3,2.78999,2.06610,-1.10560,1.10560,4.46236,1.69229,0.95853,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,4,2.75988,2.14819,-1.50908,1.50908,4.35891,1.69968,0.93335,720,180
+onwind,candidate,S6b,S6b alpha_on x v_hub,5,3.05023,2.52567,-1.94916,1.94916,3.98815,2.01994,0.93002,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,6,4.29713,3.01988,-1.08347,1.08347,7.10708,2.59232,0.92369,720,180
+onwind,candidate,S6b,S6b alpha_on x v_hub,7,2.44990,1.95604,-1.56206,1.56206,3.20555,1.61307,0.92319,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,8,2.60854,2.17738,-2.16692,2.16692,3.80277,2.16692,0.95952,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,10,7.49713,5.06359,2.12360,2.12360,13.52688,4.78783,0.96925,744,186
+onwind,candidate,S6b,S6b alpha_on x v_hub,11,3.99858,3.37269,-3.26082,3.26082,5.00445,3.28706,0.95448,720,180
+onwind,candidate,S6b,S6b alpha_on x v_hub,12,4.71732,4.08810,-3.35476,3.35476,5.71488,3.75710,0.93116,744,186

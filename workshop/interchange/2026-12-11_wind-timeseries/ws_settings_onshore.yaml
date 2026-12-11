@@ -1,0 +1,25 @@
+# Settings of fit_ws_onshore.py (M2c onshore chain S6a-S6c, METHOD.md 6 "S6" and S1a-S1c).
+# Own file so the offshore chain in fit_ws.py / ws_settings.yaml is not touched. Values fixed by METHOD.md;
+# do not change them to make a step pass (M2c rule 5). Reference curve = `curve` in ws_settings.yaml.
+
+on_reference_turbine:     # METHOD.md S1a: generic fleet curve = atlite NREL 2020ATB 5.5 MW stretched on the speed axis
+  file: NREL_ReferenceTurbine_2020ATB_5.5MW.yaml
+  p_rated_mw: 5.5
+  rotor_m: 175.0          # from the file's source link (2020ATB_NREL_Reference_5.5MW_175)
+  v_rated_ref: 10.0       # first speed with POW = 5.5 in the file
+  cut_out: 25.0           # hard cut-out onshore (no storm ramp onshore, METHOD.md S6)
+
+on_fleet:                 # D2 onshore hub_height and specific_power are not_found -> substitute rule W08
+  source: substitute      # "Ersatz": model turbine Vestas V112 3 MW (atlite), METHOD.md S1a / W08
+  hub_height_m: 80.0
+  specific_power_w_m2: 312.0   # METHOD.md: 3.075e6 / (pi * 56^2); atlite file max POW is 3.06 MW (310.6 W/m2), see NOTES
+
+on_options:
+  S6a: {fit_alpha: false, fit_d: false}                 # S1a onshore, 0 parameters, reported only
+  S6b: {fit_alpha: true,  fit_d: false}                 # S1b (ii) onshore
+  S6c: {fit_alpha: inherit, fit_d: true}                # S1c onshore; alpha fitted jointly if S6b kept
+  ranges:
+    alpha: [0.85, 1.10]
+    d: [0.0, 0.20]
+  wake_fade_ms: 3.0       # w(v) fades linearly from v_r to v_r + 3 m/s
+  grid_points: 9          # >= 9 start points per parameter (9 x 9 for two)

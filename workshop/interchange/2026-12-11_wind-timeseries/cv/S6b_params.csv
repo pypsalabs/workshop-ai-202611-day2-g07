@@ -1,0 +1,25 @@
+technology,config,model,fold,alpha,d,v_r_fleet,hub_height_m,specific_power_w_m2,fleet_source,sse_train_gw2,edge_alpha
+onwind,reference,S6a fleet curve at hub height,without_1,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_2,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_3,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_4,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_5,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_6,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_7,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_8,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_10,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_11,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,without_12,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,reference,S6a fleet curve at hub height,all,1.00000,0.00000,11.09139,80.00000,312.00000,substitute,,
+onwind,candidate,S6b alpha_on x v_hub,without_1,1.03430,0.00000,11.09139,80.00000,312.00000,substitute,105817.64548,False
+onwind,candidate,S6b alpha_on x v_hub,without_2,1.01709,0.00000,11.09139,80.00000,312.00000,substitute,123562.65329,False
+onwind,candidate,S6b alpha_on x v_hub,without_3,1.02048,0.00000,11.09139,80.00000,312.00000,substitute,122535.57600,False
+onwind,candidate,S6b alpha_on x v_hub,without_4,1.01835,0.00000,11.09139,80.00000,312.00000,substitute,122869.07879,False
+onwind,candidate,S6b alpha_on x v_hub,without_5,1.01652,0.00000,11.09139,80.00000,312.00000,substitute,121523.12757,False
+onwind,candidate,S6b alpha_on x v_hub,without_6,1.02169,0.00000,11.09139,80.00000,312.00000,substitute,115056.30271,False
+onwind,candidate,S6b alpha_on x v_hub,without_7,1.01779,0.00000,11.09139,80.00000,312.00000,substitute,123908.91731,False
+onwind,candidate,S6b alpha_on x v_hub,without_8,1.01648,0.00000,11.09139,80.00000,312.00000,substitute,123385.00075,False
+onwind,candidate,S6b alpha_on x v_hub,without_10,1.03605,0.00000,11.09139,80.00000,312.00000,substitute,89027.07564,False
+onwind,candidate,S6b alpha_on x v_hub,without_11,1.01146,0.00000,11.09139,80.00000,312.00000,substitute,117525.71942,False
+onwind,candidate,S6b alpha_on x v_hub,without_12,1.01146,0.00000,11.09139,80.00000,312.00000,substitute,112480.68385,False
+onwind,candidate,S6b alpha_on x v_hub,all,1.02004,0.00000,11.09139,80.00000,312.00000,substitute,128325.14868,False
