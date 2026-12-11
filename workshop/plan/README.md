@@ -24,7 +24,7 @@ Steps in the order they are carried out (file names keep their original numbers)
 | 5 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment (replaces the transitional lignite floor) | open |
 | 6 | M7 | [M7_handin.md](M7_handin.md) | Final scores, test-week predictions, hand-in | open |
 | ∥ | D | [D_sources_M4_M5_M3.md](D_sources_M4_M5_M3.md) | Collect published inputs: heat demand/CHP/plant parameters (D4), seasonal NTC (D5), renewable marketing (D3); no model change | **ready, can run in parallel now** (second group member, own workspace) |
-| ⚙ | Auto | [D_auftrag_autonom.md](D_auftrag_autonom.md) | **Autonomer Makro-Auftrag ohne Rückfragen**, mit Subagenten für Entscheidungen, Review und parallele Datensuche: A0 M2-Reparatur (Option B: Onshore-Glättung, Offshore-Anlage), A0b M1-Reparatur falls nötig, A Daten (D), B M3b, M4.1, M5 (ohne Exportgrenze), Rest von M4, M3a/3b; nicht M6, M7 | ready |
+| ⚙ | Auto | [D_auftrag_autonom.md](D_auftrag_autonom.md) | **Autonomer Makro-Auftrag ohne Rückfragen:** A = M2-Reparatur nach M2c (statt Option B) + Zeitreihen-Merkmale; A′ Daten parallel; A″ M1-Reparatur falls nötig; B = M3b, M4.1, M5 (ohne Exportgrenze), Rest von M4, M3a/3b. Subagenten für Daten, Methode, Optionen, Entscheidung, Dokumentation, Review; Annahmen-Register; Validierungswochen | ready |
 
 The plan as a whole (task, approach, decisions, data, risks): [overall_plan.md](overall_plan.md).
 

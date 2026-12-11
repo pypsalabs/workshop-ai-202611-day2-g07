@@ -23,7 +23,9 @@ accepted only if it lowers the *hourly* out-of-sample error. Offshore first, ons
 A0.2 changes the offshore turbine in the workflow (option B). M2c solves the same problem from the data,
 keeps the neighbours unchanged (D8) and needs no 15-minute rebuild. **The two must not run at the same
 time** (both change German offshore availability).
-- **Group decision needed before the start:** (a) M2c instead of A0.2 (recommended; A0.1 onshore
+- **In the autonomous task (`D_auftrag_autonom.md`, 2026-12-11): decision (a)**, M2c instead of A0.2;
+  extended there by time-series features (S8). If run on its own, the same decision applies.
+- *Originally:* group decision needed before the start: (a) M2c instead of A0.2 (recommended; A0.1 onshore
   smoothing stays possible and is then simply the baseline of option S6), or (b) M2c after A0, with the
   A0 profiles as its baseline.
 - Precondition check at the start (do not ask, check): `git log` / `git status` show no uncommitted
