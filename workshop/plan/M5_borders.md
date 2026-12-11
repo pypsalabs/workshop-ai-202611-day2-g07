@@ -14,6 +14,23 @@ high German renewable infeed (flow-based market coupling leaves less room then).
 - Observed exchanges of the training weeks for checking: `workshop/interchange/2026-12-11_diagnostics/crossborder_*.csv`
   (positive = import into DE). M1 plots model vs observed per border.
 
+## Group input (2026-12-11, after M1)
+- **Do not match the observed flows per border.** Reduce transfer capability instead, with a rule based
+  on how coarsely each neighbour is resolved: fewer buses → less transfer capacity. Reason: with few
+  buses, the neighbour's internal grid has no limits, so the sum of interconnector ratings is fully usable,
+  which overestimates exchange. Avoids overfitting to the training-week flows.
+- Facts checked in the baseline network: buses per neighbour FR 4; AT, CH, CZ, DK, NL, PL 3; BE 2; LU 1
+  (DE 100). Usable capacity (`s_nom·s_max_pu`) DE borders, GW: CH 14.0, NL 9.5, AT 7.0, DK 5.6, PL 4.9,
+  CZ 4.8, FR 4.4, LU 2.8, BE 1.0 (DC).
+- **Open, to decide at the start of M5:** the bus count varies only between 2 and 4 across the
+  neighbours that matter, so a rule in bus count alone acts almost like one uniform `X_BORDER`. It
+  would not separate CH (14 GW in the model, a few GW of real transfer capacity) from FR. Whatever the
+  form, the slope of the rule must come from data other than the observed flows. Candidates:
+  (a) `s_max_pu = f(buses of the neighbour)`, `f` fitted to published NTC / flow-based capacities across
+      borders (pre-auction data, allowed for every week);
+  (b) per-border scaling to published NTC directly (also not overfitting, since NTCs are not outcomes);
+  (c) rule in bus count combined with interconnector rating per bus.
+
 ## Tasks
 1. **Import capability (4d):** in `calibrate()`, `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`
    (< 0.7, e.g. 0.5), cross-border = DE/LU on exactly one end. Interior lines stay 0.7. Note: `s_max_pu`
