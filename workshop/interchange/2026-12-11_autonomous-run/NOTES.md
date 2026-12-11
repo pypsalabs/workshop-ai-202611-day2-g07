@@ -13,7 +13,7 @@ been exceeded"), and the subagent for the offshore chain S1a–S2 stopped. No BE
 | B2 M4.1 prices | run + diagnostics + score row, committed locally; review done (critical: October weeks fail -> resolved by group decision G1, October not needed; waste CO2 -> G2); not pushed |
 | Group decisions G1–G7 | `DECISIONS_GROUP.md`, register A105–A112 (not committed: shell blocked by permission mode) |
 | validate.py | 3 validation weeks / 21 days (G1); start state must be recomputed |
-| B2a waste must-run (G2) | code in `calibration.py`, **not run** |
+| B2a waste must-run (G2) | re-solved on B4 (`B2a_on_B4/`), reviewed; waste 3.1 GW constant, utilisation factor open (A141) |
 | validate.py tie fix (review finding B1, medium) | committed locally |
 | B3 | started (`workshop/powerplants_de_b3.csv`, not committed), no run |
 | M2c S6 onshore | evaluated; rejected by rule (chain = S6a, RMSE 3.87 vs 2.36 GW, fails a,b,c); f_on stays. S6b fails a,b,c; S6c d at bound (d) |
