@@ -36,9 +36,12 @@ high German renewable infeed (flow-based market coupling leaves less room then).
   lines of a border, interior lines unchanged. Source of `NTC_published`: published pre-auction
   capacities (ENTSO-E / TSO NTC, or JAO flow-based limits); note the source and the period in
   `calibration.py`. Fixed values for all weeks (no sweep against training scores).
-- **Check first in M5:** if a published value would push `s_max_pu` far below 0.7 (CH is the likely case,
-  14 GW usable in the model), show the group the factor per border before applying. A large cut there
-  conflicts with "only a little", and that conflict is the group's call.
+- **Priority (2026-12-11): the published seasonal values win.** Use the published NTC for **winter** and
+  **summer** separately and pick the season by the week's date: January week → winter, June week → summer,
+  test week 15–21 Sep → the season its publication assigns September to (usually summer, Apr–Sep; check
+  the source's definition). Where the published value requires a large cut (likely CH), it still applies:
+  the published value takes precedence over "only a little". Show the factor per border and season anyway.
+  Fallback only if no seasonal value is published for a border: the annual value, noted as such.
 
 ## Tasks
 1. **Import capability (4d):** in `calibrate()`, `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`
