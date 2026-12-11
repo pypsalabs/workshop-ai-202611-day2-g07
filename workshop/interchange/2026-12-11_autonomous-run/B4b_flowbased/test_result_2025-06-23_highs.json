@@ -1,0 +1,259 @@
+{
+ "week": "2025-06-23",
+ "solver": "highs",
+ "t_prepare_s": 1.07,
+ "checks": {
+  "kcl_max_err": 1.8318679906315083e-14,
+  "ptdf_bus0_to_bus1_min": 0.08077993761395116,
+  "ptdf_bus0_to_bus1_max": 1.0000000000000009,
+  "ptdf_abs_max": 1.0,
+  "ptdf_equal_to_prepare": true,
+  "ptdf_row_sum_range": [
+   -66.1609126029274,
+   36.62344429329514
+  ],
+  "gsk_sum_max_dev": 6.661338147750939e-16,
+  "ram_pos_over_minram_min": 1.0,
+  "ram_neg_over_minram_min": 1.0,
+  "share_ram_at_minram_pos": 0.18450767841011745,
+  "share_ram_at_minram_neg": 0.20203816621499548,
+  "f0_abs_over_fmax_max": 1.2923646829809177,
+  "de_to_fr_on_de_fr_lines_min_max": {
+   "214": [
+    0.027940927443964807,
+    0.028876336772311273
+   ],
+   "43": [
+    0.22693778189823816,
+    0.23292870980416175
+   ],
+   "99": [
+    0.1444331772398411,
+    0.14846269626217345
+   ]
+  }
+ },
+ "n_cne_a": 24,
+ "n_cne_b": 140,
+ "meta_b4b": {
+  "n_cne_a": 24,
+  "n_cne_b": 140,
+  "frm": 0.1,
+  "min_ram": 0.7,
+  "cne_threshold": 0.05,
+  "fmax_pu": 0.7,
+  "ac_sub_networks": [
+   {
+    "name": "0",
+    "n_buses": 124,
+    "zones": [
+     "AT",
+     "BE",
+     "CH",
+     "CZ",
+     "DE-LU",
+     "DK",
+     "FR",
+     "NL",
+     "PL"
+    ]
+   },
+   {
+    "name": "1",
+    "n_buses": 1,
+    "zones": [
+     "DK"
+    ]
+   }
+  ],
+  "slack_buses": [
+   "AT0 0AC"
+  ],
+  "gsk_fallback_hours": 0,
+  "exchange_links": {
+   "fb_AT_CZ": [
+    "AT",
+    "CZ",
+    [
+     "1"
+    ]
+   ],
+   "fb_BE_FR": [
+    "BE",
+    "FR",
+    [
+     "10",
+     "11",
+     "14"
+    ]
+   ],
+   "fb_BE_DE-LU": [
+    "BE",
+    "DE-LU",
+    [
+     "12"
+    ]
+   ],
+   "fb_BE_NL": [
+    "BE",
+    "NL",
+    [
+     "13",
+     "15"
+    ]
+   ],
+   "fb_CH_FR": [
+    "CH",
+    "FR",
+    [
+     "17",
+     "18",
+     "22"
+    ]
+   ],
+   "fb_DE-LU_NL": [
+    "DE-LU",
+    "NL",
+    [
+     "175",
+     "196",
+     "92",
+     "95"
+    ]
+   ],
+   "fb_CH_DE-LU": [
+    "CH",
+    "DE-LU",
+    [
+     "20",
+     "21"
+    ]
+   ],
+   "fb_DE-LU_PL": [
+    "DE-LU",
+    "PL",
+    [
+     "206",
+     "86"
+    ]
+   ],
+   "fb_DE-LU_DK": [
+    "DE-LU",
+    "DK",
+    [
+     "207"
+    ]
+   ],
+   "fb_FR_DE-LU": [
+    "FR",
+    "DE-LU",
+    [
+     "214",
+     "43",
+     "99"
+    ]
+   ],
+   "fb_CZ_DE-LU": [
+    "CZ",
+    "DE-LU",
+    [
+     "24",
+     "25"
+    ]
+   ],
+   "fb_CZ_PL": [
+    "CZ",
+    "PL",
+    [
+     "27"
+    ]
+   ],
+   "fb_AT_CH": [
+    "AT",
+    "CH",
+    [
+     "3"
+    ]
+   ],
+   "fb_AT_DE-LU": [
+    "AT",
+    "DE-LU",
+    [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   ]
+  },
+  "dc_links": [
+   "relation/2505320-400-DC",
+   "relation/8185420-320-DC",
+   "relation/8193755-320-DC"
+  ],
+  "dc_links_removed_inside_zone": [
+   "relation/5487095-400-DC"
+  ]
+ },
+ "meta_b4_ntc": {
+  "season": "summer",
+  "borders": {
+   "CH": {
+    "export_mw": 1146.0,
+    "import_mw": 3867.0,
+    "lines": {},
+    "links": {
+     "fb_CH_DE-LU": -1
+    }
+   },
+   "DK": {
+    "export_mw": 3500.0,
+    "import_mw": 3500.0,
+    "lines": {},
+    "links": {
+     "relation/2505320-400-DC": -1,
+     "fb_DE-LU_DK": 1
+    }
+   }
+  }
+ },
+ "lines_left_in_market_run": 0,
+ "rows_model": 1191024,
+ "rows_moved_to_bounds": 1146096,
+ "rows_fb": 70848,
+ "rows_total": 116640,
+ "nnz_fb_upper": 600696,
+ "vars_total": 583416,
+ "t_build_s": 0.97,
+ "t_solve_s": 23.95,
+ "status": "ok",
+ "condition": "optimal",
+ "fb_max_violation_mw": 8.185452315956354e-12,
+ "fb_binding_share": 0.027495483288166214,
+ "fb_top10_binding_cne_hours": {
+  "214": 152,
+  "99": 144,
+  "86": 128,
+  "134": 124,
+  "25": 79,
+  "147": 65,
+  "15": 54,
+  "14": 45,
+  "7": 44,
+  "43": 41
+ },
+ "fb_hours_with_nonzero_dual": 209,
+ "np_sum_abs_max": 3.637978807091713e-12,
+ "np_de_lu_mw": {
+  "min": -12078.494175181953,
+  "mean": 1992.856643194912,
+  "max": 22998.06966294301
+ },
+ "ntc_CH_max_violation_mw": 0.0,
+ "ntc_DK_max_violation_mw": 0.0,
+ "load_shedding_mwh": 0.0,
+ "objective": 559808581.1029646,
+ "t_total_s": 31.6,
+ "max_rss_gb": 1.5
+}

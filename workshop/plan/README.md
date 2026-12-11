@@ -55,9 +55,9 @@ table below. One change at a time, one commit per change.
 | B2a waste incineration must-run (group decision G2) | 24.6 | 20.9 | 40.7 | 21.4 | 0 | – | *measured before C1/C2;* price bias Jan +5.8, Jun −4.7; load shedding unchanged; validation now 3 weeks (G1), start state 19.7 |
 | Start on C1/C2 (M2.3 wind + C1 + C2, no B2/B2a), validation weeks solved | 25.8 | 19.6 | 15.0 | 66.9 | 0 | 19.5 | re-solve of C2 state (C2 row: 13.7/67.6, solver spread); `autonomous-run/val/01_start_C1C2` |
 | B2 on C1/C2: running costs from 2025 fuel/CO2 prices of the month before the week | 25.2 | 20.5 | 19.1 | 66.4 | 0 | – | price bias Jan +9.1, Jun −1.1; countertrade Jan 0.48, Jun 1.38 TWh (incl. lead-in days); load shedding unchanged (605 MWh Jan, abroad) |
-| B4 M5: published NTC as net-exchange limit per direction, CH (1146 out / 3867 in) and DK (3500), market run only | 25.2 | 19.0 | 22.4 | 49.9 | 0 | – | `autonomous-run/B4_ntc/`; Jun curtailment 693→577 GWh, countertrade Jun 1.38→0.87 TWh, Jan 0.48; price bias Jan +9.1, Jun −2.7; Jan market run CH flips from 111 GWh export to 227 GWh import (obs. 86 export): DE→CH limit binds, check direction (A127) |
 | B4 (M5): published NTC per direction as net-exchange limit, market run only (CH 1146/3867, DK 3500 MW; other borders 0.7) | 25.2 | 19.0 | 22.4 | 49.9 | 0 | – | countertrade Jun 1.38→0.87 TWh, Jan 0.48 unchanged (limits bind: CH 158 h, DK 76 h; price unchanged); Jun curtailment 693→577 GWh (obs 230) |
 | B2a on B4: waste incineration must-run, all countries (G2) | 24.3 | 19.8 | 17.9 | 56.2 | 0 | – | price bias Jan +7.7, Jun −7.3; waste at p_max_pu 1.0 = 3.1 GW constant in DE (review: likely too high, utilisation factor open); countertrade Jun 0.94 TWh |
+| **B3 classes (final state for the hand-in)**: cost steps (efficiency terciles) for DE lignite/coal/CCGT; accepted by rule 0d over units (d 0.01, SE 0.035) | 24.2 | 19.9 | 18.1 | 58.0 | 0 | 22.9 | countertrade Jun 0.93 TWh; validation bias −4 / −16 / −15 EUR/MWh (Mar/May/Aug), likely waste must-run; test week submitted: mean price 34.9 EUR/MWh, curtailment 647 GWh |
 
 ## Rules that hold for every step
 

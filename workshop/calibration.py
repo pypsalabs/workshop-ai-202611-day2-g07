@@ -134,6 +134,77 @@ def set_running_costs(n: pypsa.Network) -> None:
         n.generators.loc[g, "marginal_cost"] = fuel / eff + vom + p["co2"] * co2_int / eff
 
 
+# --- B3 (M4.1): cost steps within a node -------------------------------------------------------------
+# Each German lignite, coal and CCGT generator is one block per node with one efficiency. B3 splits it
+# into parts with their own efficiency (and thus marginal cost via set_running_costs), keeping the
+# node total p_nom (shares of the plant list, so the fleet scaling stays). Method fixed in
+# interchange/2026-12-11_autonomous-run/method_B3_B6/METHOD.md section 1. Plant list: DE rows of
+# resources/de-backcast-2025/powerplants.csv for the three carriers, copied to powerplants_de_b3.csv.
+# Alternatives in fixed order: "classes" (national efficiency terciles of plants >= 50 MW, one part
+# per non-empty class and node) and "units" (one part per plant >= 50 MW); both plus a "rest" part.
+B3_VARIANT = "classes"  # "classes" | "units" | None (off)
+B3_PLANTS = Path(__file__).with_name("powerplants_de_b3.csv")
+B3_MIN_UNIT_MW = 50.0
+B3_EFF_RANGE = (0.25, 0.65)
+B3_FALLBACK_EFF = {"lignite": 0.33, "coal": 0.356, "CCGT": 0.57}  # costs_2025_processed.csv
+B3_FUELTYPE = {"Lignite": "lignite", "Hard Coal": "coal", "Natural Gas": "CCGT"}
+
+
+def split_cost_steps(n: pypsa.Network, variant: str | None = B3_VARIANT) -> None:
+    if variant is None:
+        return
+    pp = pd.read_csv(B3_PLANTS, index_col=0)
+    pp["carrier"] = pp.Fueltype.map(B3_FUELTYPE)
+    pp = pp[pp.carrier.notna() & ((pp.carrier != "CCGT") | (pp.Technology == "CCGT"))]
+    pp["gen"] = pp.bus + " " + pp.carrier
+    lo, hi = B3_EFF_RANGE
+    pp["valid"] = pp.Efficiency.between(lo, hi)
+    pp["big"] = (pp.Capacity >= B3_MIN_UNIT_MW) & pp.valid
+    pp["eff"] = pp.Efficiency.where(pp.valid, pp.carrier.map(B3_FALLBACK_EFF))
+    if variant == "classes":
+        q = {c: np.quantile(s.Efficiency, [1 / 3, 2 / 3]) for c, s in pp[pp.big].groupby("carrier")}
+        def part(r):
+            if not r.big:
+                return "rest"
+            q1, q2 = q[r.carrier]
+            return "K1" if r.Efficiency <= q1 else ("K2" if r.Efficiency <= q2 else "K3")
+    elif variant == "units":
+        def part(r):
+            return f"u{r.name}" if r.big else "rest"
+    else:
+        raise ValueError(f"unknown B3 variant {variant}")
+    pp["part"] = pp.apply(part, axis=1)
+
+    de = n.generators.bus.map(n.buses.country) == "DE"
+    gens = n.generators.index[de & n.generators.carrier.isin(B3_FUELTYPE.values())]
+    new_tv: dict[str, dict[str, np.ndarray]] = {}
+    for gen in gens.intersection(pp.gen.unique()):
+        plants = pp[pp.gen == gen]
+        if not plants.big.any():
+            continue  # only small or unknown plants: unchanged
+        static = n.generators.loc[gen]
+        share = plants.groupby("part").Capacity.sum() / plants.Capacity.sum()
+        eff = plants.groupby("part").apply(lambda s: np.average(s.eff, weights=s.Capacity))
+        tv = {a: df[gen] for a, df in n.generators_t.items()
+              if isinstance(df, pd.DataFrame) and gen in df.columns}
+        for p, sh in share.items():
+            name = f"{gen} {p}"
+            attrs = static.to_dict()
+            for a in ("p_nom", "p_nom_min", "p_nom_max"):
+                if np.isfinite(attrs.get(a, np.nan)):
+                    attrs[a] = attrs[a] * sh
+            attrs["efficiency"] = eff[p]
+            n.add("Generator", name, **{k: v for k, v in attrs.items() if k in n.generators.columns
+                                        and k not in ("sub_network",)})
+            for a, s in tv.items():
+                new_tv.setdefault(a, {})[name] = s.values
+        n.remove("Generator", gen)
+    for a, cols in new_tv.items():
+        df = pd.DataFrame(cols, index=n.snapshots)
+        n.generators_t[a] = pd.concat([n.generators_t[a].drop(columns=df.columns, errors="ignore"), df],
+                                      axis=1)
+
+
 # --- B2a: waste incineration is must-run (group decision G2) --------------------------------------
 # Waste plants burn what is delivered and sell heat; they do not follow the power price. Every waste
 # generator (all countries, both runs) therefore runs at its availability: p_min_pu = p_max_pu.
@@ -182,7 +253,7 @@ def ntc_border_limits(n: pypsa.Network) -> None:
 
 # Switches of the AUTO steps (merge with C1/C2: each step is re-solved in the order
 # start -> B2 -> B4 -> B2a -> B3 ...; a step stays on once its run is done).
-STEPS = {"B2": True, "B2a": True, "B4": True}
+STEPS = {"B2": True, "B2a": True, "B4": True, "B3": True}
 
 
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
@@ -202,6 +273,8 @@ def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:
     """
     relocate_offshore(n)
     apply_wind_curves(n)
+    if STEPS["B3"]:
+        split_cost_steps(n)  # before the costs: parts get their own efficiency
     if STEPS["B2"]:
         set_running_costs(n)
     if STEPS["B2a"]:

@@ -1,0 +1,4 @@
+label,week,n_hours,mae_eur_mwh,bias_eur_mwh,model_mean,observed_mean,neg_hours_model,neg_hours_observed
+units,2025-03-10,167,18.597,-4.053,106.651,110.704,0,0
+units,2025-05-12,166,28.664,-16.247,52.18,68.428,0,41
+units,2025-08-18,166,21.311,-14.753,65.453,80.207,0,6

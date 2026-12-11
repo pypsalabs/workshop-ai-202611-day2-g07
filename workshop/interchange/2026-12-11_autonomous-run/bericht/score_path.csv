@@ -1,0 +1,17 @@
+step,week,price_mae,price_bias,curt_mae,curt_model_gwh,curt_observed_gwh,source
+Baseline,Januar,22.24,3.03,20.44,237.3,321.9,workshop/interchange/2026-12-11_diagnostics/report/scores.csv
+Baseline,Juni,18.73,-4.31,72.47,736.0,230.1,workshop/interchange/2026-12-11_diagnostics/report/scores.csv
+M2.1,Januar,22.23,3.13,22.99,220.2,321.9,workshop/interchange/2026-12-11_wind-calibration/diag_1_relocation/report/scores.csv
+M2.1,Juni,18.68,-4.2,60.71,650.1,230.1,workshop/interchange/2026-12-11_wind-calibration/diag_1_relocation/report/scores.csv
+M2.2,Januar,25.9,8.51,44.85,8.0,321.9,workshop/interchange/2026-12-11_wind-calibration/diag_2_curves/report/scores.csv
+M2.2,Juni,19.61,2.9,29.71,351.7,230.1,workshop/interchange/2026-12-11_wind-calibration/diag_2_curves/report/scores.csv
+M2.3,Januar,25.64,7.86,43.76,15.6,321.9,workshop/interchange/2026-12-11_wind-calibration/diag_3_year_seasonal/report/scores.csv
+M2.3,Juni,19.63,1.14,29.79,380.2,230.1,workshop/interchange/2026-12-11_wind-calibration/diag_3_year_seasonal/report/scores.csv
+B1,Januar,25.64,7.86,44.12,13.1,321.9,workshop/interchange/2026-12-11_autonomous-run/B1_M3b/diag/report/scores.csv
+B1,Juni,19.63,1.14,23.13,309.4,230.1,workshop/interchange/2026-12-11_autonomous-run/B1_M3b/diag/report/scores.csv
+C1+C2,Januar,25.84,8.12,14.99,224.0,321.9,workshop/interchange/2026-12-11_autonomous-run/val/01_start_C1C2
+C1+C2,Juni,19.65,2.72,66.88,697.3,230.1,workshop/interchange/2026-12-11_autonomous-run/val/01_start_C1C2
+B2,Januar,25.15,9.07,19.09,188.3,321.9,workshop/interchange/2026-12-11_autonomous-run/B2_on_C1C2/diag/report/scores.csv
+B2,Juni,20.49,-1.08,66.37,693.0,230.1,workshop/interchange/2026-12-11_autonomous-run/B2_on_C1C2/diag/report/scores.csv
+B4,Januar,25.15,9.07,22.38,165.3,321.9,workshop/interchange/2026-12-11_autonomous-run/B4_ntc/diag/report/scores.csv
+B4,Juni,18.98,-2.65,49.92,577.0,230.1,workshop/interchange/2026-12-11_autonomous-run/B4_ntc/diag/report/scores.csv
