@@ -1,0 +1,25 @@
+technology,config,model,fold,all_y@0,all_y@0.15,all_y@0.3,all_y@0.5,all_y@0.7,all_y@0.8855,all_sum_rises_raw,edge_sum_rises_all,g@0,g@3,g@5,g@7,g@9,g@11,g@13,g@15,g@25,sum_rises_raw,storm_ramp,n_fitted,edge_sum_rises
+offwind,reference,"f_off, one curve on p_max_pu",without_1,0.00000,0.10824,0.19689,0.30793,0.43129,0.56072,0.56072,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_2,0.00000,0.10801,0.19751,0.30636,0.42364,0.54458,0.54458,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_3,0.00000,0.10938,0.19764,0.30659,0.42753,0.55179,0.55179,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_4,0.00000,0.11396,0.20497,0.31420,0.43357,0.55422,0.55422,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_5,0.00000,0.10939,0.19971,0.31174,0.43220,0.55632,0.55632,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_6,0.00000,0.10912,0.19884,0.31108,0.43604,0.56464,0.56464,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_7,0.00000,0.11296,0.20413,0.31456,0.43433,0.55723,0.55723,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_8,0.00000,0.10746,0.19797,0.31091,0.43247,0.55560,0.55560,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_10,0.00000,0.10657,0.19418,0.30376,0.42607,0.55569,0.55569,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_11,0.00000,0.10770,0.19694,0.30622,0.42366,0.54455,0.54455,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_12,0.00000,0.10963,0.19662,0.30097,0.41769,0.53998,0.53998,False,,,,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",all,0.00000,0.10924,0.19858,0.30855,0.42902,0.55332,0.55332,False,,,,,,,,,,,,,
+offwind,candidate,S2 free curve g(v_hub),without_1,,,,,,,,,0.00000,0.05029,0.09007,0.22215,0.44887,0.58111,0.58111,0.58111,0.58111,0.58111,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_2,,,,,,,,,0.00000,0.04739,0.08905,0.22441,0.44329,0.55915,0.55915,0.55915,0.55915,0.55915,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_3,,,,,,,,,0.00000,0.04887,0.09496,0.21831,0.45194,0.56570,0.56570,0.56570,0.56570,0.56570,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_4,,,,,,,,,0.00000,0.05310,0.10000,0.22498,0.45927,0.56644,0.56644,0.56644,0.56644,0.56644,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_5,,,,,,,,,0.00000,0.05221,0.08840,0.22647,0.45390,0.57049,0.57049,0.57049,0.57049,0.57049,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_6,,,,,,,,,0.00000,0.04876,0.09201,0.22079,0.46300,0.57753,0.57753,0.57753,0.57753,0.57753,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_7,,,,,,,,,0.00000,0.04984,0.09601,0.22887,0.45609,0.57122,0.57122,0.57122,0.57122,0.57122,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_8,,,,,,,,,0.00000,0.05224,0.08522,0.22330,0.45875,0.56721,0.56721,0.56721,0.56721,0.56721,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_10,,,,,,,,,0.00000,0.04795,0.08811,0.22066,0.44313,0.57441,0.57441,0.57441,0.57441,0.57441,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_11,,,,,,,,,0.00000,0.05022,0.08655,0.22416,0.44357,0.55901,0.55901,0.55901,0.55901,0.55901,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),without_12,,,,,,,,,0.00000,0.04813,0.09471,0.21986,0.43357,0.55624,0.55624,0.55624,0.55624,0.55624,False,8.00000,False
+offwind,candidate,S2 free curve g(v_hub),all,,,,,,,,,0.00000,0.04989,0.09122,0.22298,0.45074,0.56798,0.56798,0.56798,0.56798,0.56798,False,8.00000,False

@@ -1,0 +1,25 @@
+technology,config,model,fold,all_y@0,all_y@0.15,all_y@0.3,all_y@0.5,all_y@0.7,all_y@0.8855,all_sum_rises_raw,edge_sum_rises_all,alpha,d,storm_ramp,losses,eta_losses,v_r_fleet,hub_height_m,specific_power_w_m2,n_fitted,sse_train_gw2
+offwind,reference,"f_off, one curve on p_max_pu",without_1,0.00000,0.10824,0.19689,0.30793,0.43129,0.56072,0.56072,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_2,0.00000,0.10801,0.19751,0.30636,0.42364,0.54458,0.54458,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_3,0.00000,0.10938,0.19764,0.30659,0.42753,0.55179,0.55179,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_4,0.00000,0.11396,0.20497,0.31420,0.43357,0.55422,0.55422,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_5,0.00000,0.10939,0.19971,0.31174,0.43220,0.55632,0.55632,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_6,0.00000,0.10912,0.19884,0.31108,0.43604,0.56464,0.56464,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_7,0.00000,0.11296,0.20413,0.31456,0.43433,0.55723,0.55723,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_8,0.00000,0.10746,0.19797,0.31091,0.43247,0.55560,0.55560,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_10,0.00000,0.10657,0.19418,0.30376,0.42607,0.55569,0.55569,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_11,0.00000,0.10770,0.19694,0.30622,0.42366,0.54455,0.54455,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",without_12,0.00000,0.10963,0.19662,0.30097,0.41769,0.53998,0.53998,False,,,,,,,,,,
+offwind,reference,"f_off, one curve on p_max_pu",all,0.00000,0.10924,0.19858,0.30855,0.42902,0.55332,0.55332,False,,,,,,,,,,
+offwind,candidate,S1a fleet curve at 96 m,without_1,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,20686.48863
+offwind,candidate,S1a fleet curve at 96 m,without_2,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24802.27456
+offwind,candidate,S1a fleet curve at 96 m,without_3,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24354.77722
+offwind,candidate,S1a fleet curve at 96 m,without_4,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,25288.03528
+offwind,candidate,S1a fleet curve at 96 m,without_5,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24293.64471
+offwind,candidate,S1a fleet curve at 96 m,without_6,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,22671.28818
+offwind,candidate,S1a fleet curve at 96 m,without_7,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24625.50033
+offwind,candidate,S1a fleet curve at 96 m,without_8,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24961.34746
+offwind,candidate,S1a fleet curve at 96 m,without_10,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,21286.68428
+offwind,candidate,S1a fleet curve at 96 m,without_11,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24001.12823
+offwind,candidate,S1a fleet curve at 96 m,without_12,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,24325.71682
+offwind,candidate,S1a fleet curve at 96 m,all,,,,,,,,,1.00000,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,0.00000,26129.68857

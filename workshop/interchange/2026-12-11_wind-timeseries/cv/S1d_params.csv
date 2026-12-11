@@ -1,0 +1,25 @@
+technology,config,model,fold,alpha,d,storm_ramp,losses,eta_losses,v_r_fleet,hub_height_m,specific_power_w_m2,n_fitted,sse_train_gw2,edge_alpha
+offwind,reference,S1b chain: fitted alpha,without_1,0.88723,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,15144.67426,False
+offwind,reference,S1b chain: fitted alpha,without_2,0.87008,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17874.60608,False
+offwind,reference,S1b chain: fitted alpha,without_3,0.87626,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17659.99175,False
+offwind,reference,S1b chain: fitted alpha,without_4,0.87751,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,18717.75533,False
+offwind,reference,S1b chain: fitted alpha,without_5,0.87566,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17957.81318,False
+offwind,reference,S1b chain: fitted alpha,without_6,0.88474,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17203.47186,False
+offwind,reference,S1b chain: fitted alpha,without_7,0.87864,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,18336.70442,False
+offwind,reference,S1b chain: fitted alpha,without_8,0.87296,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,18123.51840,False
+offwind,reference,S1b chain: fitted alpha,without_10,0.88176,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,15370.69309,False
+offwind,reference,S1b chain: fitted alpha,without_11,0.87322,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17594.45347,False
+offwind,reference,S1b chain: fitted alpha,without_12,0.86686,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17405.92502,False
+offwind,reference,S1b chain: fitted alpha,all,0.87686,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,19155.45205,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_1,0.88723,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,15144.67426,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_2,0.87008,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,17874.60608,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_3,0.87627,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,17659.99174,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_4,0.87751,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,18717.75532,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_5,0.87566,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,17957.81318,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_6,0.88474,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,17203.47186,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_7,0.87864,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,18336.70442,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_8,0.87296,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,18123.51840,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_10,0.88176,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,15370.69309,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_11,0.87322,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,17594.45347,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",without_12,0.86686,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,17405.92502,False
+offwind,candidate,"S1d chain: fitted alpha, storm ramp",all,0.87686,0.00000,True,False,1.00000,11.82402,96.00000,378.00000,1,19155.45205,False

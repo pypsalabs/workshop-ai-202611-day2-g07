@@ -1,0 +1,23 @@
+technology,config,option,model,month,rmse_gw,mae_gw,bias_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,hours,windy_hours
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",1,1.06597,0.81590,0.16882,0.16882,0.76923,0.24558,0.81951,744,186
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",2,0.98960,0.75324,-0.51353,0.51353,1.13621,0.52723,0.92752,672,168
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",3,0.73882,0.58760,-0.12852,0.12852,0.85203,0.19019,0.92199,744,186
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",4,0.78866,0.59620,0.32402,0.32402,1.03502,0.33809,0.86646,720,180
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",5,0.93379,0.72213,0.16338,0.16338,1.04983,0.20579,0.82095,744,186
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",6,1.14688,0.92046,0.44431,0.44431,1.05630,0.46567,0.75609,720,180
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",7,0.92875,0.68275,0.37500,0.37500,1.03472,0.37528,0.81549,744,186
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",8,0.96736,0.74914,0.04838,0.04838,1.11929,0.13092,0.78338,744,186
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",10,0.93971,0.77448,-0.17878,0.17878,0.82536,0.35716,0.84567,744,186
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",11,1.08734,0.87343,-0.46892,0.46892,1.07398,0.50038,0.88087,720,180
+offwind,reference,S1chain,"f_off, one curve on p_max_pu",12,1.03692,0.84011,-0.67417,0.67417,1.43008,0.67436,0.91367,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",1,2.07536,1.59008,0.65838,0.65838,2.02206,0.98806,0.74703,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",2,1.23701,0.97123,-0.56148,0.56148,1.40495,0.80467,0.89068,672,168
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",3,1.25829,0.90534,-0.27022,0.27022,1.92143,0.75172,0.87001,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",4,0.76353,0.50059,-0.08868,0.08868,1.30043,0.22680,0.88001,720,180
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",5,1.21300,0.88172,-0.20178,0.20178,1.80109,0.49647,0.77408,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",6,1.61025,1.15242,0.30353,0.30353,1.94298,0.53831,0.70839,720,180
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",7,1.05942,0.72239,-0.06640,0.06640,1.67022,0.25473,0.76126,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",8,1.11493,0.85273,-0.45554,0.45554,1.52300,0.50611,0.77388,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",10,1.96266,1.53788,0.32456,0.32456,1.78093,1.10756,0.74707,744,186
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",11,1.36296,1.04402,-0.34053,0.34053,1.31535,0.75059,0.84122,720,180
+offwind,candidate,S1chain,"S1e chain: fitted alpha, losses",12,1.37392,1.13531,-0.60959,0.60959,1.55153,0.94986,0.83922,744,186

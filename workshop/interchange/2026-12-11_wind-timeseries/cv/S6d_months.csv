@@ -1,0 +1,34 @@
+technology,config,option,model,month,rmse_gw,mae_gw,bias_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,hours,windy_hours
+onwind,reference,S6d,"f_on, one curve on p_max_pu",1,3.14840,2.30360,1.25869,1.25869,3.41647,1.44372,0.97079,744,186
+onwind,reference,S6d,"f_on, one curve on p_max_pu",2,1.83818,1.40717,-0.23839,0.23839,2.52024,0.57022,0.96888,672,168
+onwind,reference,S6d,"f_on, one curve on p_max_pu",3,1.98883,1.45089,0.17920,0.17920,2.86373,0.40534,0.96356,744,186
+onwind,reference,S6d,"f_on, one curve on p_max_pu",4,2.04091,1.45157,0.06177,0.06177,3.28973,0.49418,0.95066,720,180
+onwind,reference,S6d,"f_on, one curve on p_max_pu",5,2.32182,1.73573,-0.25588,0.25588,3.31217,0.42319,0.93003,744,186
+onwind,reference,S6d,"f_on, one curve on p_max_pu",6,2.53518,1.77488,-0.14706,0.14706,3.99838,0.79126,0.95287,720,180
+onwind,reference,S6d,"f_on, one curve on p_max_pu",7,1.91796,1.42926,0.14811,0.14811,2.47783,0.30858,0.92786,744,186
+onwind,reference,S6d,"f_on, one curve on p_max_pu",8,1.58724,1.18320,-0.53066,0.53066,2.19039,0.53066,0.95041,744,186
+onwind,reference,S6d,"f_on, one curve on p_max_pu",10,2.69191,2.03439,-0.20582,0.20582,3.71665,1.14036,0.98340,744,186
+onwind,reference,S6d,"f_on, one curve on p_max_pu",11,2.71428,2.10873,-1.50898,1.50898,3.82670,1.54828,0.95840,720,180
+onwind,reference,S6d,"f_on, one curve on p_max_pu",12,3.22280,2.50657,-1.95725,1.95725,4.32523,1.96292,0.95331,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),1,2.74055,2.09094,0.41711,0.41711,3.45692,0.94057,0.97416,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),2,1.95682,1.49046,-0.36961,0.36961,2.79913,0.73925,0.96732,672,168
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),3,2.07097,1.49111,0.09819,0.09819,3.02356,0.40185,0.95652,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),4,2.02633,1.42695,0.13152,0.13152,3.21262,0.43804,0.94680,720,180
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),5,2.37198,1.75157,-0.07554,0.07554,3.22422,0.39991,0.92521,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),6,2.39186,1.70761,-0.14674,0.14674,3.77667,0.67714,0.95233,720,180
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),7,2.01505,1.46813,0.40146,0.40146,2.60672,0.40604,0.92159,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),8,1.45621,1.09842,-0.26101,0.26101,2.03103,0.35427,0.95577,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),10,2.60693,1.98657,-0.77545,0.77545,3.30316,1.03393,0.98311,744,186
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),11,2.95465,2.28401,-1.68577,1.68577,4.43040,1.76761,0.95556,720,180
+onwind,candidate,S6d,S6d smoothed fleet curve (lognormal spread sigma),12,3.41561,2.66050,-2.21002,2.21002,4.79431,2.23716,0.95361,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),1,4.78078,3.37521,1.04141,1.04141,7.73614,2.52774,0.96857,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),2,2.99237,2.46445,-2.23470,2.23470,3.86966,2.28847,0.96276,672,168
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),3,2.81480,2.22103,-1.55822,1.55822,4.26839,1.93983,0.95792,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),4,2.94728,2.34467,-1.90305,1.90305,4.59454,2.00657,0.93275,720,180
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),5,3.32921,2.78817,-2.40796,2.40796,4.39002,2.42965,0.93030,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),6,4.25717,3.26550,-1.78849,1.78849,6.54951,2.92963,0.92132,720,180
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),7,2.68812,2.17695,-1.94528,1.94528,3.54955,1.97517,0.92275,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),8,2.90234,2.46509,-2.46216,2.46216,4.30491,2.46216,0.95937,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),10,6.55145,4.77645,0.57200,0.57200,11.14624,4.50840,0.96489,744,186
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),11,4.33542,3.69486,-3.63502,3.63502,5.51900,3.64928,0.95417,720,180
+onwind,reading_S6a,S6d,S6a fleet curve at hub height (reading only),12,5.00315,4.39266,-3.80008,3.80008,5.93896,4.05513,0.93011,744,186

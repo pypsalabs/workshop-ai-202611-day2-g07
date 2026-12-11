@@ -1,0 +1,23 @@
+technology,config,option,model,month,rmse_gw,mae_gw,bias_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,hours,windy_hours
+offwind,reference,S2,"f_off, one curve on p_max_pu",1,1.06597,0.81590,0.16882,0.16882,0.76923,0.24558,0.81951,744,186
+offwind,reference,S2,"f_off, one curve on p_max_pu",2,0.98960,0.75324,-0.51353,0.51353,1.13621,0.52723,0.92752,672,168
+offwind,reference,S2,"f_off, one curve on p_max_pu",3,0.73882,0.58760,-0.12852,0.12852,0.85203,0.19019,0.92199,744,186
+offwind,reference,S2,"f_off, one curve on p_max_pu",4,0.78866,0.59620,0.32402,0.32402,1.03502,0.33809,0.86646,720,180
+offwind,reference,S2,"f_off, one curve on p_max_pu",5,0.93379,0.72213,0.16338,0.16338,1.04983,0.20579,0.82095,744,186
+offwind,reference,S2,"f_off, one curve on p_max_pu",6,1.14688,0.92046,0.44431,0.44431,1.05630,0.46567,0.75609,720,180
+offwind,reference,S2,"f_off, one curve on p_max_pu",7,0.92875,0.68275,0.37500,0.37500,1.03472,0.37528,0.81549,744,186
+offwind,reference,S2,"f_off, one curve on p_max_pu",8,0.96736,0.74914,0.04838,0.04838,1.11929,0.13092,0.78338,744,186
+offwind,reference,S2,"f_off, one curve on p_max_pu",10,0.93971,0.77448,-0.17878,0.17878,0.82536,0.35716,0.84567,744,186
+offwind,reference,S2,"f_off, one curve on p_max_pu",11,1.08734,0.87343,-0.46892,0.46892,1.07398,0.50038,0.88087,720,180
+offwind,reference,S2,"f_off, one curve on p_max_pu",12,1.03692,0.84011,-0.67417,0.67417,1.43008,0.67436,0.91367,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),1,1.11100,0.86045,0.24195,0.24195,0.78232,0.27260,0.80871,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),2,0.97351,0.73507,-0.45969,0.45969,1.12884,0.52434,0.92971,672,168
+offwind,candidate,S2,S2 free curve g(v_hub),3,0.73770,0.58701,-0.08474,0.08474,0.85514,0.24682,0.92177,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),4,0.78347,0.63667,0.40462,0.40462,0.97728,0.41503,0.87514,720,180
+offwind,candidate,S2,S2 free curve g(v_hub),5,0.93363,0.73447,0.18784,0.18784,1.05977,0.23922,0.81783,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),6,1.12888,0.90416,0.45645,0.45645,1.05383,0.46252,0.75824,720,180
+offwind,candidate,S2,S2 free curve g(v_hub),7,0.92244,0.69611,0.42250,0.42250,1.03461,0.42250,0.81603,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),8,0.93440,0.72937,0.07522,0.07522,1.10096,0.15013,0.78947,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),10,0.94179,0.75366,-0.14018,0.14018,0.79916,0.27080,0.84168,744,186
+offwind,candidate,S2,S2 free curve g(v_hub),11,1.08255,0.88292,-0.43640,0.43640,1.07428,0.52376,0.88085,720,180
+offwind,candidate,S2,S2 free curve g(v_hub),12,1.05144,0.84122,-0.68275,0.68275,1.45073,0.69935,0.91384,744,186

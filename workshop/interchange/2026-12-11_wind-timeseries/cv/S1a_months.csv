@@ -1,0 +1,23 @@
+technology,config,option,model,month,rmse_gw,mae_gw,bias_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,hours,windy_hours
+offwind,reference,S1a,"f_off, one curve on p_max_pu",1,1.06597,0.81590,0.16882,0.16882,0.76923,0.24558,0.81951,744,186
+offwind,reference,S1a,"f_off, one curve on p_max_pu",2,0.98960,0.75324,-0.51353,0.51353,1.13621,0.52723,0.92752,672,168
+offwind,reference,S1a,"f_off, one curve on p_max_pu",3,0.73882,0.58760,-0.12852,0.12852,0.85203,0.19019,0.92199,744,186
+offwind,reference,S1a,"f_off, one curve on p_max_pu",4,0.78866,0.59620,0.32402,0.32402,1.03502,0.33809,0.86646,720,180
+offwind,reference,S1a,"f_off, one curve on p_max_pu",5,0.93379,0.72213,0.16338,0.16338,1.04983,0.20579,0.82095,744,186
+offwind,reference,S1a,"f_off, one curve on p_max_pu",6,1.14688,0.92046,0.44431,0.44431,1.05630,0.46567,0.75609,720,180
+offwind,reference,S1a,"f_off, one curve on p_max_pu",7,0.92875,0.68275,0.37500,0.37500,1.03472,0.37528,0.81549,744,186
+offwind,reference,S1a,"f_off, one curve on p_max_pu",8,0.96736,0.74914,0.04838,0.04838,1.11929,0.13092,0.78338,744,186
+offwind,reference,S1a,"f_off, one curve on p_max_pu",10,0.93971,0.77448,-0.17878,0.17878,0.82536,0.35716,0.84567,744,186
+offwind,reference,S1a,"f_off, one curve on p_max_pu",11,1.08734,0.87343,-0.46892,0.46892,1.07398,0.50038,0.88087,720,180
+offwind,reference,S1a,"f_off, one curve on p_max_pu",12,1.03692,0.84011,-0.67417,0.67417,1.43008,0.67436,0.91367,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,1,2.70483,2.02017,1.53452,1.53452,2.97458,1.55385,0.77363,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,2,1.40546,1.01394,0.28740,0.28740,2.16125,0.76099,0.90889,672,168
+offwind,candidate,S1a,S1a fleet curve at 96 m,3,1.54455,1.06571,0.42400,0.42400,2.58980,0.71397,0.89379,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,4,1.08119,0.70175,0.38805,0.38805,1.87808,0.40790,0.88715,720,180
+offwind,candidate,S1a,S1a fleet curve at 96 m,5,1.57092,1.08063,0.54607,0.54607,2.36350,0.56596,0.79044,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,6,2.19165,1.59557,1.11549,1.11549,2.63412,1.18231,0.72679,720,180
+offwind,candidate,S1a,S1a fleet curve at 96 m,7,1.42189,0.90508,0.53879,0.53879,2.13161,0.57791,0.77874,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,8,1.25314,0.86533,0.18242,0.18242,1.59495,0.29069,0.78331,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,10,2.55136,1.90947,1.33708,1.33708,2.76193,1.66045,0.78873,744,186
+offwind,candidate,S1a,S1a fleet curve at 96 m,11,1.71940,1.29671,0.63920,0.63920,2.22082,0.77352,0.85943,720,180
+offwind,candidate,S1a,S1a fleet curve at 96 m,12,1.55714,1.14293,0.54385,0.54385,1.90537,0.77379,0.87021,744,186

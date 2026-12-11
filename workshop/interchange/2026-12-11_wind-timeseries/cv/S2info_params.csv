@@ -1,0 +1,25 @@
+technology,config,model,fold,alpha,d,storm_ramp,losses,eta_losses,v_r_fleet,hub_height_m,specific_power_w_m2,n_fitted,sse_train_gw2,edge_alpha,g@0,g@3,g@5,g@7,g@9,g@11,g@13,g@15,g@25,sum_rises_raw,edge_sum_rises
+offwind,reference,"S1e chain: fitted alpha, losses",without_1,0.94502,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,12757.80383,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_2,0.93208,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14925.00325,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_3,0.93554,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14764.34322,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_4,0.93883,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15521.30538,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_5,0.93858,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14846.16341,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_6,0.94633,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14103.76996,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_7,0.94037,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15108.30407,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_8,0.93514,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15018.24336,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_10,0.93932,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,13075.63319,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_11,0.93488,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14606.15069,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",without_12,0.92779,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14575.68762,False,,,,,,,,,,,
+offwind,reference,"S1e chain: fitted alpha, losses",all,0.93767,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15940.54834,False,,,,,,,,,,,
+offwind,candidate,S2 free curve g(v_hub),without_1,,,False,,,,,,8,,,0.00000,0.05029,0.09007,0.22215,0.44887,0.58111,0.58111,0.58111,0.58111,0.58111,False
+offwind,candidate,S2 free curve g(v_hub),without_2,,,False,,,,,,8,,,0.00000,0.04739,0.08905,0.22441,0.44329,0.55915,0.55915,0.55915,0.55915,0.55915,False
+offwind,candidate,S2 free curve g(v_hub),without_3,,,False,,,,,,8,,,0.00000,0.04887,0.09496,0.21831,0.45194,0.56570,0.56570,0.56570,0.56570,0.56570,False
+offwind,candidate,S2 free curve g(v_hub),without_4,,,False,,,,,,8,,,0.00000,0.05310,0.10000,0.22498,0.45927,0.56644,0.56644,0.56644,0.56644,0.56644,False
+offwind,candidate,S2 free curve g(v_hub),without_5,,,False,,,,,,8,,,0.00000,0.05221,0.08840,0.22647,0.45390,0.57049,0.57049,0.57049,0.57049,0.57049,False
+offwind,candidate,S2 free curve g(v_hub),without_6,,,False,,,,,,8,,,0.00000,0.04876,0.09201,0.22079,0.46300,0.57753,0.57753,0.57753,0.57753,0.57753,False
+offwind,candidate,S2 free curve g(v_hub),without_7,,,False,,,,,,8,,,0.00000,0.04984,0.09601,0.22887,0.45609,0.57122,0.57122,0.57122,0.57122,0.57122,False
+offwind,candidate,S2 free curve g(v_hub),without_8,,,False,,,,,,8,,,0.00000,0.05224,0.08522,0.22330,0.45875,0.56721,0.56721,0.56721,0.56721,0.56721,False
+offwind,candidate,S2 free curve g(v_hub),without_10,,,False,,,,,,8,,,0.00000,0.04795,0.08811,0.22066,0.44313,0.57441,0.57441,0.57441,0.57441,0.57441,False
+offwind,candidate,S2 free curve g(v_hub),without_11,,,False,,,,,,8,,,0.00000,0.05022,0.08655,0.22416,0.44357,0.55901,0.55901,0.55901,0.55901,0.55901,False
+offwind,candidate,S2 free curve g(v_hub),without_12,,,False,,,,,,8,,,0.00000,0.04813,0.09471,0.21986,0.43357,0.55624,0.55624,0.55624,0.55624,0.55624,False
+offwind,candidate,S2 free curve g(v_hub),all,,,False,,,,,,8,,,0.00000,0.04989,0.09122,0.22298,0.45074,0.56798,0.56798,0.56798,0.56798,0.56798,False

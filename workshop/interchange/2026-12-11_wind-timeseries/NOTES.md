@@ -105,3 +105,58 @@ causes, not tested (would be new options, not tuning): node means of wnd100m and
 spread of a 65.9 GW fleet (a steep single-turbine curve on a mean speed), the substitute 80 m/312 W/m² turbine is
 not the fleet, and ERA5 is slow over complex terrain in the south (D1). The curve on p_max_pu keeps the atlite
 cell-level aggregation and remains the better onshore representation in this test.
+
+## S1 – offshore chain S1a → S1b(ii) → S1c → S1d → S1e, then S2
+
+Code `fit_ws_offshore.py` (own file, prefix `off_`/`Off`; imports `cvlib` and `fit_ws.CurveModel`), settings
+`ws_settings_offshore.yaml` (rest of the aborted attempt, checked against METHOD.md and kept; plot/S2 notes added).
+Run: `pixi run python workshop/interchange/2026-12-11_wind-timeseries/fit_ws_offshore.py` (about 20 s).
+Files: `cv/S1a_*`, `cv/S1b_*`, `cv/S1c_*`, `cv/S1d_*`, `cv/S1e_*`, `cv/S1chain_*`, `cv/S2_*`, `cv/S2info_*`
+(`_months/_summary/_params.csv`), `cv/S1a_offset.csv`, `cv/S1a_offset_diagnosis.csv` (`off_lag_diagnosis.py`),
+`cv/S1.png/.pdf` (monthly CV RMSE), `cv/S1_curves.png/.pdf` (fleet curves with data). Reference f_off = one
+curve on p_max_pu (S0 reference, 0.9658 GW reproduced).
+
+**Inputs.** D1 offshore files without September; 10 (bus, carrier) with p_nom > 0, all `offwind-ac`, 9.5 GW
+(none missing in D1). D2: h = 96 m, SP = 378 W/m² (both per-turbine fleet means, status ok; capacity-weighted
+values not_found) → SP_ref 228.66 W/m², v_r,fleet = 10.0·(378/228.66)^(1/3) = **11.82 m/s** (D2 derived generic
+v_r 11.91 m/s reported only; sourced v_r not_found). S1e: η_avail 0.9265 (midpoint, status range) × η_el 0.965
+= 0.8941. Wake 0.868 reported only. Capacity-weighted mean v_hub 7.70 m/s.
+
+**Offset check (S1a, full sample):** corr −1 h **0.8424**, 0 h 0.8383, +1 h 0.8284 → **maximum not at 0**.
+METHOD.md 1 calls this an alignment error ("Methode anhalten, Ursache klären, Register"). Diagnosis (reported
+only): the model's own offshore p_max_pu (f_off, atlite on the same ERA5 time stamps) shows the same
+(−1 h 0.8711, 0 h 0.8651), as does S2; winter and summer alike; onshore (S6a) peaks at 0. So it is not a D1 or
+join error of this chain but a timing offset between ERA5/model offshore and the TSO offshore forecast. Nothing
+was shifted; results below are with the fixed alignment of METHOD.md. Decision on halting/clarifying: orchestrator.
+
+| step (cand vs ref) | RMSE K / R | d̄ (SE) | windy K / R (ratio) | Aug / Oct K | Aug/Oct K / R | corr K / R | params (full fit; folds) | (a)(b)(c)(d) |
+|---|---|---|---|---|---|---|---|---|
+| S1a vs f_off (info) | 1.7274 / 0.9658 | +0.7616 (0.1447) | 2.292 / 1.035 (2.215) | 1.253 / 2.551 | 1.902 / 0.954 | 0.8237 / 0.8501 | none | F F F T |
+| S1b vs S1a | 1.4888 / 1.7274 | −0.2387 (0.0504) | 1.830 / 2.292 (0.798) | 1.182 / 2.259 | 1.720 / 1.902 | 0.7811 / 0.8237 | α = 0.8769 (0.867–0.887) | T T T T |
+| S1c vs S1b | 1.4888 / 1.4888 | −0.0000 (0.0000) | 1.830 / 1.830 (1.000) | 1.182 / 2.259 | 1.720 / 1.720 | 0.7811 / 0.7811 | α 0.8769, d = 0.0001 (0–0.0007, lower bound in 12/12) | F T T F |
+| S1d vs S1b | 1.4888 / 1.4888 | −0.0000 (0.0000) | 1.830 / 1.830 (1.000) | 1.182 / 2.259 | 1.720 / 1.720 | 0.7811 / 0.7811 | α 0.8769 (no hour with α·v_hub ≥ 25 m/s; max v_hub 24.96) | F T F* T |
+| S1e vs S1b | 1.3665 / 1.4888 | −0.1223 (0.0297) | 1.658 / 1.830 (0.906) | 1.115 / 1.963 | 1.539 / 1.720 | 0.8030 / 0.7811 | α = 0.9377 (0.928–0.946) | T T T T |
+| chain S1a-S1b-S1e vs f_off | 1.3665 / 0.9658 | +0.4007 (0.1023) | 1.658 / 1.035 (1.602) | 1.115 / 1.963 | 1.539 / 0.954 | 0.8030 / 0.8501 | α = 0.9377 (1 fitted) | F F F T |
+| S2 vs f_off (reference by 2.4.4) | 0.9637 / 0.9658 | −0.0021 (0.0060) | 1.029 / 1.035 (0.994) | 0.934 / 0.942 | 0.938 / 0.954 | 0.8503 / 0.8501 | 8 rises, g(25) = 0.568 (0.556–0.581), sum not binding | F T T T |
+| S2 vs chain (info) | 0.9637 / 1.3665 | −0.4028 (0.0987) | 1.029 / 1.658 (0.621) | – | 0.938 / 1.539 | 0.8503 / 0.8030 | – | T T T T |
+
+\* S1d: identical predictions up to the refit of α at optimiser precision (no storm hour exists); (c) is False
+only by a difference far below the 5th decimal (unrounded comparison, METHOD.md 2.3). Not relevant: (a) fails.
+
+Mechanical chaining (cvlib.rule_check, computation only): S1b passes → kept; S1c fails (a), (d) → dropped;
+S1d fails (a), (c) → dropped; S1e (on S1b) passes → kept. Finished chain S1a-S1b-S1e (1 fitted number, α) fails
+(a)–(c) against f_off. S2 is checked against f_off and fails (a). By the rule nothing replaces f_off; next per
+METHOD.md 2.4.5 would be S5, S8.1, … as further chain steps on S1a-S1b-S1e (not run here). Decision: orchestrator.
+
+Reading: the physical chain improves step by step (S1b and S1e each clearly significant), but stays 0.40 GW
+worse than the curve on p_max_pu, and its hourly correlation (0.80) is below f_off (0.85). The fleet curve
+reaches 0.89 p.u. at rated wind, while the TSO forecast saturates near 0.55–0.57 of 9.5 GW above ~11 m/s (bin
+means even fall slightly above 13 m/s); α < 1 (0.88 without losses) only lowers the speed, not the ceiling, so
+the chain overshoots strongly in windy months (Jan, Oct) and undershoots at moderate wind. The wake deficit
+cannot help, because it acts only below rated and lowers output there, where the chain is already too low
+(d → 0 in every fold). The storm ramp never acts (node-mean ERA5 at 96 m stays below 25 m/s). S2, which can set
+the ceiling freely, ends at g(25) = 0.57 and is practically the same as f_off (−0.002 ± 0.006 GW): with node
+means, the speed input carries no more timing information than atlite's p_max_pu. The low ceiling (≈ 5.4 GW of
+9.5 GW) is a level issue of the target or the capacity (e.g. 9.5 GW annual mean vs. farms not yet feeding in,
+grid-connection limits, forecast conventions) that no physically bounded chain parameter covers; finding its
+cause would be a new option, not tuning.

@@ -1,0 +1,25 @@
+technology,config,model,fold,alpha,d,storm_ramp,losses,eta_losses,v_r_fleet,hub_height_m,specific_power_w_m2,n_fitted,sse_train_gw2,edge_alpha
+offwind,reference,S1b chain: fitted alpha,without_1,0.88723,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,15144.67426,False
+offwind,reference,S1b chain: fitted alpha,without_2,0.87008,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17874.60608,False
+offwind,reference,S1b chain: fitted alpha,without_3,0.87626,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17659.99175,False
+offwind,reference,S1b chain: fitted alpha,without_4,0.87751,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,18717.75533,False
+offwind,reference,S1b chain: fitted alpha,without_5,0.87566,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17957.81318,False
+offwind,reference,S1b chain: fitted alpha,without_6,0.88474,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17203.47186,False
+offwind,reference,S1b chain: fitted alpha,without_7,0.87864,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,18336.70442,False
+offwind,reference,S1b chain: fitted alpha,without_8,0.87296,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,18123.51840,False
+offwind,reference,S1b chain: fitted alpha,without_10,0.88176,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,15370.69309,False
+offwind,reference,S1b chain: fitted alpha,without_11,0.87322,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17594.45347,False
+offwind,reference,S1b chain: fitted alpha,without_12,0.86686,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,17405.92502,False
+offwind,reference,S1b chain: fitted alpha,all,0.87686,0.00000,False,False,1.00000,11.82402,96.00000,378.00000,1,19155.45205,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_1,0.94502,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,12757.80383,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_2,0.93208,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14925.00325,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_3,0.93554,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14764.34322,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_4,0.93883,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15521.30538,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_5,0.93858,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14846.16341,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_6,0.94633,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14103.76996,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_7,0.94037,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15108.30407,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_8,0.93514,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15018.24336,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_10,0.93932,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,13075.63319,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_11,0.93488,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14606.15069,False
+offwind,candidate,"S1e chain: fitted alpha, losses",without_12,0.92779,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,14575.68762,False
+offwind,candidate,"S1e chain: fitted alpha, losses",all,0.93767,0.00000,False,True,0.89407,11.82402,96.00000,378.00000,1,15940.54834,False

@@ -1,0 +1,41 @@
+# Settings of fit_ws_offshore.py (M2c offshore chain S1a-S1e and S2), fixed by METHOD.md 6.
+# Separate from ws_settings.yaml so that the onshore subagent (S6) and this one never write the same file.
+# Do not change values to make an option pass (M2c rule 5). Reference f_off = `curve` in ws_settings.yaml,
+# one curve (S0 rejected by the rule, criterion c).
+
+fleet:                       # D2 data_fleet/fleet_parameters.csv, group offwind (values read from the file)
+  group: offwind
+  hub_height_item: hub_height          # 96 m, status ok (per-turbine mean; capacity-weighted value not_found)
+  specific_power_item: specific_power  # 378 W/m2, status ok (per-turbine mean)
+  rated_speed_items: [rated_wind_speed, rated_wind_speed_generic]   # reported only (priority SP, METHOD S1a)
+  availability_item: availability_factor   # value = midpoint of the range (0.9265), status range
+  electrical_item: electrical_factor       # 0.965, status ok
+  wake_item: wake_factor                   # reported only (METHOD.md S1c)
+
+reference_turbine:           # METHOD.md S1a, atlite NREL_ReferenceTurbine_2020ATB_5.5MW
+  file: NREL_ReferenceTurbine_2020ATB_5.5MW.yaml
+  rated_mw: 5.5
+  rotor_diameter_m: 175.0
+  v_rated_ref: 10.0
+  ref_height_m: 100.0        # wnd100m
+  cut_out: 25.0
+
+ranges:                      # METHOD.md 6, hard bounds, never widened
+  alpha: [0.85, 1.10]        # S1b (ii)
+  d: [0.0, 0.20]             # S1c
+grid_points: 9               # start search, METHOD.md 2.1
+storm_ramp: [25.0, 30.0]     # S1d
+wake_fade_ms: 3.0            # S1c, w falls from 1 at v_r to 0 at v_r + 3
+
+# switches of the chain steps; each step adds one switch to the last kept step (METHOD.md 2.4)
+steps:
+  S1a: {}
+  S1b: {off_alpha: true}
+  S1c: {off_wake: true}      # alpha fitted jointly only if S1b kept
+  S1d: {off_storm: true}
+  S1e: {off_losses: true}
+
+S2:                          # free fleet curve g(v_hub), input v_hub of S1a without alpha
+  knots: [0, 3, 5, 7, 9, 11, 13, 15, 25]
+  smooth: 0.03               # penalty smooth * P_tot * sqrt(N_train), as fit_wind.solve
+  above_25: storm_if_kept    # 0 above 25 m/s, or the S1d ramp if S1d was kept (METHOD.md S2)

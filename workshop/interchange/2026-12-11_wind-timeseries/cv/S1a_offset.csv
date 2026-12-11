@@ -1,0 +1,4 @@
+lag_h,meaning,corr,hours
+-1,model(t-lag) vs forecast(t),0.84245,8038
+0,model(t-lag) vs forecast(t),0.83830,8040
+1,model(t-lag) vs forecast(t),0.82837,8038
