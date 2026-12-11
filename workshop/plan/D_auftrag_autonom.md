@@ -4,7 +4,7 @@
 oder werden nach einer vorab festgelegten Regel getroffen. Greift eine Regel nicht, entscheidet ein
 Entscheidungs-Subagent nach festen Kriterien. Was auch dann nicht geht, wird ausgelassen, begründet
 und dokumentiert. **Ergebnisse werden selbstständig in sinnvollen Schritten committet und gepusht**
-(Abschnitt 0e). **Zeitrahmen: etwa 1,5 Stunden** (Abschnitt 0f); dafür laufen Stränge parallel in
+(Abschnitt 0e). **Zielgröße: etwa 1,5 Stunden** (weiche Vorgabe, Abschnitt 0f); dafür laufen Stränge parallel in
 Subagenten, und die Datendownloads sind eingeschränkt. Am Ende steht ein Bericht, keine Frage.
 
 Startzeile für den Chat:
@@ -118,26 +118,32 @@ das nicht eindeutig möglich, wird lokal committet, weitergearbeitet und der Kon
 genannt. Nie einen halb fertigen Modellschritt pushen (Lauf gescheitert, Review offen).
 
 
-## 0f. Zeitplan (≈ 90 Minuten), parallele Stränge, eingeschränkte Downloads
+## 0f. Zeitplan (Ziel ≈ 90 Minuten, weich), parallele Stränge, eingeschränkte Downloads
 
 Der Orchestrator startet die Subagenten selbst (Agent-Tool, im Hintergrund) und arbeitet parallel
 weiter. Drei Stränge laufen gleichzeitig; nur Strang M ändert `calibration.py` und startet Modellläufe.
 
 | Strang | Wer | Inhalt | Zeitfenster |
 |---|---|---|---|
-| **D – Daten** | bis zu 4 Daten-Subagenten parallel | D1 (Wetter-Auszug), D2-kurz, D3, D4, D5, D6, D7, D8 (gebündelt, siehe unten) | Minute 0–30, harte Grenze 35 |
+| **D – Daten** | bis zu 4 Daten-Subagenten parallel | D1 (Wetter-Auszug), D2-kurz, D3, D4, D5, D6, D7, D8 (gebündelt, siehe unten) | Ziel Minute 0–30 |
 | **W – Wind (M2c)** | Methoden-Subagent, dann Options-Subagenten parallel | nur Rechnungen außerhalb des Modells (Anpassung + Kreuzvalidierung); kein `backcast_all` bis zur Übernahme | Minute 5–60 |
 | **M – Modell (Phase B)** | Orchestrator | B1 sofort (braucht keine Daten), dann B2 … B9, sobald die jeweiligen Daten da sind | Minute 5–75 |
 | **Übernahme Wind** | Orchestrator | das angenommene M2c-Ergebnis als **eine** Modelländerung am Ende von Strang M | Minute 60–75 |
 | **Abschluss** | Dokumentations-Subagent + Orchestrator | Register, NOTES, BERICHT.md, Status, letzter Push | Minute 75–90 |
 
-**Zeitregeln:**
-- Jedes Zeitfenster ist hart. Was bis dahin nicht fertig ist, wird mit „nicht erledigt (Zeit)“ und dem
-  erreichten Stand dokumentiert; die Optionen in fester Reihenfolge sorgen dafür, dass das Wichtigste
-  zuerst kommt.
-- Ab Minute 75 startet der Orchestrator keinen neuen Modellschritt mehr.
-- Subagenten bekommen ihr Zeitfenster im Auftrag und liefern bei Ablauf ihren Stand statt weiterzusuchen.
+**Zeitregeln (weich):**
+- Die 90 Minuten und die Zeitfenster sind **Zielgrößen**, keine harten Grenzen. Sie dienen der Planung:
+  Umfang und Parallelität sind so gewählt, dass das Ziel erreichbar ist.
+- Wird ein Zielfenster überschritten, wird nichts abgebrochen. Der Orchestrator priorisiert dann:
+  (1) begonnene Einheiten sauber abschließen (Lauf, Review, Commit, Push), (2) die weiteren Schritte in
+  der festen Reihenfolge, wichtigste zuerst, (3) den Abschluss (Register, NOTES, BERICHT.md) **immer**
+  ausführen.
+- Läuft der Auftrag deutlich über das Ziel, darf der Orchestrator Optionen am Ende der Reihenfolge
+  (Wind: S3, S4, S8.2, S8.3; Modell: B9) auslassen; jede Auslassung mit „ausgelassen (Zeit)“ und Grund.
+- Subagenten bekommen ihr Zielfenster mit. Sie liefern zum Zielzeitpunkt einen Zwischenstand und
+  arbeiten nur weiter, wenn der Orchestrator es für den Fortschritt braucht.
 - Ein Daten-Subagent sucht je Größe höchstens 3 Quellen; danach Ersatzregel oder `not_found`.
+- Im Schlussbericht steht die tatsächliche Dauer je Strang neben dem Ziel.
 
 **Reihenfolge von Wind und Modellschritten:** Damit W und M nicht aufeinander warten, laufen B1–B9 mit
 dem Wind von M2.3; das M2c-Ergebnis wird am Ende als eigener Schritt übernommen (eigene Score-Zeile,
@@ -268,7 +274,7 @@ Preisstunden (Training und Validierung), Nutzung der Senke (B8), Erzeugung je Pr
 
 1. Ablauf nach dem Zeitplan in 0f: Vorbedingung → Stränge D, W, M parallel → Wind-Übernahme →
    Abschluss; A″ nach Bedarf; Commits und Pushes laufend nach 0e. Im Bericht: für jeden Schritt
-   „erledigt / zurückgenommen / ausgelassen / nicht erledigt (Zeit)“ mit Grund.
+   „erledigt / zurückgenommen / ausgelassen / ausgelassen (Zeit)“ mit Grund.
 2. Punktetabelle in `workshop/plan/README.md`: eine Zeile je ausgeführtem Schritt, mit Spalte für den
    mittleren Preisfehler der Validierungswochen; Statusspalten aktualisiert.
 3. Gesamtbericht des Dokumentations-Subagenten in `workshop/interchange/<datum>_autonomous-run/`:
@@ -279,7 +285,8 @@ Preisstunden (Training und Validierung), Nutzung der Senke (B8), Erzeugung je Pr
 4. Letzter Commit und Push; Schlussbericht im Chat mit denselben Punkten, keine Frage.
 
 ## Fertig, wenn
-- Nach etwa 90 Minuten ist alles Erledigte gepusht und der Rest mit „nicht erledigt (Zeit)“ dokumentiert.
+- Alles Erledigte ist gepusht; Ausgelassenes ist mit Grund dokumentiert; tatsächliche Dauer gegen das
+  Ziel von etwa 90 Minuten berichtet.
 - A: jede bearbeitete Option hat eine Bewertung und eine Entscheidung nach der Regel; ausgelassene und
   nicht erreichte Optionen sind benannt; Parameter in ihren Bereichen; Budget eingehalten.
 - A′: Datenordner mit Quelle oder `not_found` je Zeile; Wärmeindex 8760 h und Validierungspreise, sofern
