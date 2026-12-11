@@ -1,0 +1,14 @@
+carrier,x,y
+onwind,0.0,0.0
+onwind,0.1,0.1307
+onwind,0.25,0.2218
+onwind,0.45,0.4556
+onwind,0.7,0.4556
+onwind,1.0,0.7919
+offwind,0.0,0.0
+offwind,0.15,0.1311
+offwind,0.3,0.1311
+offwind,0.5,0.3228
+offwind,0.7,0.3228
+offwind,0.8855,0.4444
+offwind,1.0,0.4444
