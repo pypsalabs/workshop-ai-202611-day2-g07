@@ -9,5 +9,6 @@
 | G5 | C_REDISP = 595 EUR/MWh | Fits, corresponds to Redispatch 2.0 | B9 as planned. |
 | G6 | CHP share for the must-run floor (B6) | Use the lower bound | `KWK_c` = column `low` of plant_parameters.csv. |
 | G7 | Onshore wind after the S6 rejection | Simplified new option | S6d: smoothed fleet power curve (spatial spread); method sheet addendum first. |
+| G8 | How to model redispatch (B9) | Use the PyPSA example "scigrid-redispatch" (https://docs.pypsa.org/latest/examples/scigrid-redispatch/) | Grid run as a redispatch of the market result: market dispatch per generator fixed (`p_min_pu = p_max_pu = p_market / p_nom`), plus a "ramp up" copy (`p_max_pu` = unused availability) and a "ramp down" copy (`p_min_pu = −p_market / p_nom`, `p_max_pu = 0`); costs per Redispatch 2.0: ramp-down of wind/solar at −C_REDISP-equivalent priority (minimum factor 10), conventional ramp-down compensated, ramp-up at marginal cost. Needs the market solve as input of the grid solve (change in `rules/backcast.smk` / `solve_week.py`, shared workflow) – method sheet first, at B9. |
 
-Register: A105–A112 (to be appended; shell access was blocked by the permission mode when this was written).
+Register: A105–A113 (to be appended; shell access was blocked by the permission mode when this was written).
