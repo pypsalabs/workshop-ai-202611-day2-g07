@@ -52,9 +52,11 @@ stays unchanged; the *model* must stop producing grid-caused solar curtailment.
   clipped once over all carriers, so it still counts only grid-caused curtailment. Check in the M1 report:
   solar share of grid-caused curtailment ≈ 0, total not inflated.
 - If 3a makes solar must-take in both runs, keep the grid-run solar cost anyway (consistency).
-- **Order with M5 (open):** the baseline exports 0.5 to 1.2 TWh/week too much; neighbours absorb surplus at
-  ~0 EUR/MWh, so 3a may produce few negative prices before the borders are limited. Either do M5 before
-  M3 or judge 3a with this in mind.
+- **Order with M5: recommendation M5 before M3** (group to confirm). In the June market run Germany
+  exports up to 34.8 GW at midday (observed max 15.1 GW): neighbours absorb the surplus at ~0 EUR/MWh, so
+  negative bids (3a) would mostly raise exports instead of lowering the price. Judging 3a on that model
+  invites larger shares or premiums than the sources support (tuning one step to compensate another).
+  Transfer capacity is an input (published NTC), and the plan's rule is inputs first, market rules next.
 
 ## Tasks
 1. Collect shares and premiums with sources (allowed data, any week); constants at the top of

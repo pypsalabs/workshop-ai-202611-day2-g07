@@ -54,8 +54,28 @@ plants must run when heat is needed (more surplus, negative prices, curtailment 
   hours from annual statistics (2024, or 2025 without September).
 - Targets to check in the M1 report: Jan gas towards 1.3 TWh (baseline 0.1), lignite towards 1.4 TWh
   (0.5); Jun lignite 0.9 TWh (0).
-- **Lignite in summer (open):** a heat-based floor does not explain 0.9 TWh in June. Either defer to M6
-  (minimum stable load) or add a lignite minimum-load floor from literature here.
+- **Lignite minimum operation: options (group to decide).** Context, not a fit target: observed lignite
+  (scored hours) Jan 3.1 / 8.3 / 12.6 GW min / mean / max, Jun 2.5 / 5.4 / 9.9 GW; in June hours with price
+  ≤ 0 still 2.9 GW. Model: 0 in June. Capacity 15.0 GW.
+  - **A. Leave to M6 (unit commitment).** + The real mechanism (minimum stable load ~35–50 %, start-up
+    cost, minimum up/down times of 6–10 h) from `data/unit_commitment.csv`; also creates evening peaks; no
+    extra parameter, no double counting. − M6 is the slowest and riskiest step (may fall back to linearised
+    UC); M3 and M5 are judged with lignite still wrong; summer shutdown may persist if prices stay low for
+    longer than the minimum down time.
+  - **B. LP floor in M4:** `p_min_pu = MIN_LIG × p_max_pu` for DE lignite, `MIN_LIG` from literature
+    (technical minimum load, conventional must-run studies, e.g. BNetzA/Consentec), applied after 4a.
+    + Seconds per solve; produces the residual must-run behind negative prices; easy to explain.
+    − Per node all units are aggregated, so a floor forces every unit online (overstates in maintenance
+    periods); a range in the literature tempts tuning; must be removed or reduced when M6 adds UC.
+  - **C. Fix the cost first (4c) and look again.** + Needed anyway; may move lignite ahead of coal and
+    restore winter baseload. − With CO2 at ~74 EUR/t lignite stays near gas cost; unlikely to explain
+    2.5 to 2.9 GW at negative prices in June.
+  - **D. Reserve requirement** (published FCR/aFRR volumes, regelleistung.net, allowed): online thermal
+    units must hold up/down reserve, as a constraint in `custom_extra_functionality`. + Physical, sourced,
+    any week. − More work; in an LP it acts as a floor on all thermal plants, not specifically lignite.
+  - **Recommendation:** C first (part of 4c), then B as a transitional floor with a documented value,
+    replaced by UC in M6. Reason: M5 and M3 should be judged with a realistic thermal base; A leaves
+    two steps on a wrong base.
 - Minor: hydro (run-of-river + reservoir) Jan 0.69 TWh vs 0.35 measured; check the ror profile.
 
 ## Tasks

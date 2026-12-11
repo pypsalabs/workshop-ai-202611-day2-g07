@@ -64,5 +64,5 @@ table below. One change at a time, one commit per change.
   observed: lignite baseload, gas 1.3 TWh/week in January (M1 `NOTES.md`).
 - **Group decision (2026-12-11):** no grid-caused solar curtailment in the model (TSO curtailment hits wind;
   solar is curtailed by DSOs, not in the observed series). Scored definition unchanged; see M3.
-- Adaptations after M1 are in each step file under "Adaptations after M1". Open choices: solar availability
-  correction (M2), order M3/M5, lignite minimum load in M4 or M6.
+- Adaptations after M1 are in each step file under "Adaptations after M1". Decided: solar availability not adapted
+  (M2). Open: order M3/M5 (recommendation M5 first, see M3), lignite minimum operation (options A-D in M4).

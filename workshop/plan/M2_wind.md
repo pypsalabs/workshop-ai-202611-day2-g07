@@ -44,10 +44,8 @@ First comparison (scored hours, GWh per week; model = baseline `p_max_pu·p_nom`
   installed capacity per sea first, then fit `f_off`.
 - Done-check in the M1 report: offshore curtailment in June (baseline 277 GWh) drops clearly.
 - **Solar is not calibrated for curtailment.** See the group decision in M3 (no grid-caused solar
-  curtailment). Solar availability is still ×1.5 (Jun) to ×2.6 (Jan) of measured output, which affects
-  price and exports. **Open:** whether to correct it at all (likely partly rooftop self-consumption, in
-  neither measured output nor ENTSO-E load); if yes, only from published statistics, not fitted to the
-  two weeks.
+  curtailment). **Decided (2026-12-11): solar availability is not adapted** (stays ×1.5 Jun, ×2.6 Jan
+  of measured output; known limit, partly rooftop self-consumption).
 
 ## Tasks
 1. Decide target (option 1 or 2) with the person; record it in NOTES.md.
