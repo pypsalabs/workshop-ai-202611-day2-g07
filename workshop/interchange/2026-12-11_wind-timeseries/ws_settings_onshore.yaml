@@ -23,3 +23,14 @@ on_options:
     d: [0.0, 0.20]
   wake_fade_ms: 3.0       # w(v) fades linearly from v_r to v_r + 3 m/s
   grid_points: 9          # >= 9 start points per parameter (9 x 9 for two)
+
+on_S6d:                   # METHOD.md 12 (group decision G7), run by fit_ws_s6d.py only; S6a-S6c above unchanged
+  enabled: true           # switch: false -> fit_ws_s6d.py stops without computing
+  sigma_range: [0.05, 0.50]   # lognormal spread eps = exp(sigma Z - sigma^2/2), E[eps] = 1 (METHOD.md 12.3)
+  grid_points: 9          # equally spaced start values in the range, bounds included (12.5)
+  gauss_hermite_nodes: 41 # probabilists' Gauss-Hermite in z (12.2)
+  v_table_max: 40.0       # P_fleet tabulated on 0 ... 40 m/s
+  v_table_step: 0.01      # step 0.01 m/s, linear interpolation
+  check_sigma: 1.0e-6     # sigma ~ 0 must reproduce p_1 (max dev 1e-3) and S6a CV RMSE 3.8729 +- 0.0005 GW
+  check_s6a_rmse_gw: 3.8729
+  check_ref_rmse_gw: 2.3643   # f_on reference recomputed, tolerance 0.001 GW
