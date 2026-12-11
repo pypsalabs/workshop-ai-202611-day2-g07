@@ -55,23 +55,28 @@ def relocate_offshore(n: pypsa.Network) -> None:
         n.generators.loc[g[finite], attr] = col[finite] * scale[finite]
 
 
-# --- M2.2: one availability curve per wind technology -------------------------------------------
+# --- M2: availability curves per wind technology (and season) -------------------------------------
 # p_max_pu_cal = f(p_max_pu), element-wise for every German onwind and offwind generator. f is
-# monotone piecewise-linear, fitted to the TSO day-ahead wind forecast (before curtailment) of the
-# two training weeks by workshop/interchange/2026-12-11_wind-calibration/fit_wind.py.
+# monotone piecewise-linear, fitted to the TSO day-ahead wind forecast (before curtailment) of 2025
+# without September by workshop/interchange/2026-12-11_wind-calibration/fit_wind.py, with the
+# settings in workshop/wind_fit.yaml. A curve applies to the hours whose month (UTC) is listed in
+# its `months` column (one curve for the year, or a winter and a summer curve).
 WIND_CURVES = Path(__file__).with_name("wind_calibration.csv")
 
 
 def apply_wind_curves(n: pypsa.Network) -> None:
     curves = pd.read_csv(WIND_CURVES)
+    if "months" not in curves:  # older file: one curve per technology
+        curves["months"] = " ".join(str(m) for m in range(1, 13))
     de = n.generators.bus.map(n.buses.country) == "DE"
-    for carrier, c in curves.groupby("carrier"):
+    for (carrier, months), c in curves.groupby(["carrier", "months"]):
         g = n.generators.index[de & n.generators.carrier.str.startswith(carrier)]
         g = g.intersection(n.generators_t.p_max_pu.columns)
-        if g.empty:
+        rows = n.snapshots[n.snapshots.month.isin([int(m) for m in str(months).split()])]
+        if g.empty or rows.empty:
             continue
-        p = n.generators_t.p_max_pu[g].to_numpy()
-        n.generators_t.p_max_pu[g] = np.clip(np.interp(p, c.x, c.y), 0.0, 1.0)
+        p = n.generators_t.p_max_pu.loc[rows, g].to_numpy()
+        n.generators_t.p_max_pu.loc[rows, g] = np.clip(np.interp(p, c.x, c.y), 0.0, 1.0)
 
 
 def calibrate(n: pypsa.Network, variant: str, config: dict) -> None:

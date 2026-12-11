@@ -1,5 +1,9 @@
 # M2 follow-up: four options, their logic, decisions and parameters
 
+**Decision 2026-12-11:** the group accepted the recommendation: **D done** (M2.3, see NOTES.md, with
+fit modes in `workshop/wind_fit.yaml`), **then C** (January curtailment judged again after M4/M5),
+B only if January is still off then. A not taken.
+
 Starting point (after M2.2, commit `e72c58c`): wind energy matches the TSO forecast. January grid
 curtailment fell to 8 GWh (observed 322). Calibrated wind lies below measured output in about half of
 the hours, and offshore is capped at 4.2 GW. Numbers below come from `fit_hourly.csv` and

@@ -56,6 +56,8 @@ rule solve_week:
     input:
         network=resources(f"networks/backcast_{BACKCAST_HORIZON}.nc"),
         calibration=config_provider("backcast", "calibration", default=[]),
+        # data files read by calibrate(): listed here so that a change reruns the solves
+        calibration_data=config_provider("backcast", "calibration_data", default=[]),
         custom_extra_functionality=input_custom_extra_functionality,
     output:
         network=BACKCAST_DIR + "weeks/{week}/solved_{variant}.nc",

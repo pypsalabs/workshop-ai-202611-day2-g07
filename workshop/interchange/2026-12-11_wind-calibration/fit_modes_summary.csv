@@ -1,0 +1,7 @@
+mode,technology,mean_abs_error_pct,max_abs_error_pct,mean_rmse_gw,in_sample_mean_abs_error_pct,in_sample_mean_rmse_gw
+robust,onwind,11.76,20.18,2.89,10.99,2.77
+robust,offwind,10.96,18.11,0.97,9.93,0.95
+balanced,onwind,4.46,11.99,2.36,4.11,2.32
+balanced,offwind,7.65,14.38,0.91,6.05,0.89
+resolution,onwind,4.66,10.11,2.39,4.01,2.27
+resolution,offwind,7.95,14.61,0.91,6.22,0.89

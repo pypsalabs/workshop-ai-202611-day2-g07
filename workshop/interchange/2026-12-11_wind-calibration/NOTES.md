@@ -58,6 +58,51 @@ hour. June curtailment drops from 3× to 1.5× observed. January grid curtailmen
 and the January price rises (bias +8.5 EUR/MWh) although it follows the observed price more closely
 (correlation 0.83 → 0.90).
 
+## M2.3: fit on 2025 without September, fit modes (group decision 2026-12-11, option D)
+
+**Why:** the curves are used for an unknown week. Fitted on two weeks, the curve was biased low for the
+rest of the year: out of sample, onshore −6 to −18 % and offshore down to −29 % in most months.
+
+**What changed:**
+- Target: TSO day-ahead forecast for all of 2025 except September (`fetch_forecast_2025.py`, forecast
+  only, guard refuses September; 8,040 h, no gaps; agrees with the training-week files).
+- Settings in `workshop/wind_fit.yaml`: `mode` trades resolution against robustness (robust: 3
+  segments, smoothing 0.1; balanced: 5 segments, 0.03; resolution: 8–9 segments, 0.01), `seasonal`
+  per technology (one curve, or winter Oct–Mar / summer Apr–Sep), `sample` (year / weeks).
+  `fit_wind.py --compare` evaluates every mode by leave-one-month-out.
+- `calibrate()` applies a curve to the hours whose month is in its `months` column.
+- `workshop/wind_calibration.csv` is now an input of `solve_week` (config key
+  `backcast: calibration_data`). Before, a new curve did **not** rerun the solves: Snakemake only
+  tracked `calibration.py`.
+
+**Choice of the mode, by the leave-one-month-out error** (mean / max |error| of monthly energy vs
+forecast, mean hourly RMSE), not by the training scores:
+
+| Mode | Onshore | Offshore |
+|---|---|---|
+| robust (3 segments, one curve) | 11.8 / 20.2 %, 2.89 GW | 11.0 / 18.1 %, 0.97 GW |
+| balanced, one curve | 4.5 / 12.0 %, 2.36 GW | 11.5 / 21.4 %, 0.97 GW |
+| **balanced, offshore seasonal (used)** | **4.5 / 12.0 %, 2.36 GW** | **7.7 / 14.4 %, 0.91 GW** |
+| resolution (seasonal both) | 4.7 / 10.1 %, 2.39 GW | 8.0 / 14.6 %, 0.91 GW |
+| two-week curve (M2.2), for reference | 10.9 / 18.1 % | 15.4 / 29.2 % |
+
+- Robust underfits: 3 segments cannot follow the onshore curve. More knots (resolution) add nothing out
+  of sample. Seasons cut the offshore error by a third (offshore yields less per unit of model
+  availability in summer: summer curve 0.47 at the cap, winter 0.58). They do not help onshore, so
+  onshore keeps one curve.
+- Near the test week, out of sample: onshore August −7 %, October −1 %; offshore August −11 %, October
+  +3 % (`fit_months.csv`). The test week (13–21 Sep) gets the summer offshore curve.
+
+**Curves used:** onshore 0.1 → 0.122, 0.25 → 0.276, 0.45 → 0.431, 0.7 → 0.571, 1 → 0.714; offshore
+winter 0.15 → 0.124, 0.5 → 0.347, ≥ 0.8855 → 0.579; summer 0.15 → 0.104, 0.5 → 0.280,
+≥ 0.8855 → 0.469.
+
+**Training weeks** (now out of the fit focus, the curve is for the year): onshore Jan 4193 / Jun 2808
+GWh (forecast 3961 / 2756), offshore Jan 698 / Jun 594 (549 / 558). January 2025 was a month where the
+year curve is +7 % (onshore) and +14 % (offshore) above the forecast. Offshore peak 5.5 GW (Jan) instead of
+4.2. Scores almost unchanged against M2.2 (price MAE Jan 25.6 / Jun 19.6, curtailment MAE 43.8 / 29.8;
+January curtailment 16 vs 322 GWh). Full diagnostics: `diag_3_year_seasonal/`.
+
 ## Reading the January result
 
 The baseline's January curtailment (237 GWh) came from wind that did not exist: 9 GW too much on
@@ -98,8 +143,10 @@ September, then C). Short form:
 
 ## Caveats
 
-- In-sample fit on 336 hours of winter and summer wind. After M2 the training scores are no longer an
-  independent check of the wind input.
+- Since M2.3 the fit uses 2025 without September (8,040 h); the training weeks are part of it, so
+  their scores are still not an independent check of the wind. Leave-one-month-out is the check.
+- The offshore error still swings between months (−11 to +14 % out of sample): one curve per season
+  cannot fix the saturated profile (option B).
 - The forecast has its own errors (it is below measured output on 6 January offshore). Measured output
   is after curtailment and was not fitted.
 - Published sea split at 31.12.2024; 936 MW North Sea without feed-in at that date came online in
@@ -110,12 +157,17 @@ September, then C). Short form:
 
 | File | Content |
 |---|---|
-| `fit_wind.py` | the fit and its figures (`pixi run python .../fit_wind.py [SMOOTH]`) |
+| `fit_wind.py` | the fit and its figures (`pixi run python .../fit_wind.py [--mode M] [--compare]`) |
 | `../../wind_calibration.csv` | knots `carrier, x, y`, read by `calibrate()` |
 | `fit_stats.csv`, `fit_hourly.csv` | weekly energy, peaks, RMSE; hourly national series |
 | `fit_curves`, `fit_hourly`, `fit_residual` (.png, .pdf) | fitted curves; hourly before/after vs forecast and measured; residual vs observed TSO curtailment |
 | `diag_1_relocation/` | M1 diagnostics after M2.1 (CSVs and overview report only) |
 | `diag_2_curves/` | full M1 diagnostics after M2.2 |
+| `diag_3_year_seasonal/` | full M1 diagnostics after M2.3 (current model) |
+| `fetch_forecast_2025.py`, `forecast_wind_2025_without_september.csv` | TSO forecast 2025 without September |
+| `../../wind_fit.yaml` | fit settings: mode (robust / balanced / resolution), seasons, sample |
+| `fit_months.csv`, `fit_months` (.png/.pdf) | monthly error: leave-one-month-out vs two-week curve |
+| `fit_modes.csv`, `fit_modes_summary.csv`, `fit_modes` (.png/.pdf) | out-of-sample error per fit mode (`fit_wind.py --compare`) |
 | `OPTIONS.md`, `options_preview.py`, `options_preview/` | follow-up options; fit with target max(forecast, measured) |
 | `sensitivity_offshore.py`, `sensitivity/`, `sensitivity.png/.pdf` | curve sensitivity (smoothing, knots, target) and leave-one-week-out |
 

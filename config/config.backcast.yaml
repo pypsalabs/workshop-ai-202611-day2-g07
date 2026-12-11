@@ -103,6 +103,8 @@ backcast:
   curtailment_carriers: [onwind, offwind-ac, offwind-dc, offwind-float, solar, solar-hsat]
   load_shedding_cost: 4000   # EUR/MWh; keeps every hour feasible
   calibration: workshop/calibration.py # calibrate(n, variant, config), applied before each solve
+  calibration_data: # files calibrate() reads; a change reruns the solves
+  - workshop/wind_calibration.csv
   observed_dir: data/backcast/observed
   fleet_reference: data/backcast/fleet_2025_reference.csv
   # GW per country and technology group (groups: scripts/backcast/common.py).

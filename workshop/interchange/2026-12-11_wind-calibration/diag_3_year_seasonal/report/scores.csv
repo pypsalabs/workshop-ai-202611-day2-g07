@@ -1,0 +1,3 @@
+week,price_mae,price_bias,price_correlation,price_model_mean,price_observed_mean,negative_price_hours_model,negative_price_hours_observed,curtailment_daily_mae_gwh,curtailment_model_gwh,curtailment_observed_gwh,curtailment_daily_correlation
+2025-01-06,25.64,7.86,0.91,98.42,90.56,0,0,43.76,15.57,321.91,0.5
+2025-06-23,19.63,1.14,0.9,64.75,63.61,0,32,29.79,380.22,230.06,0.28

@@ -43,6 +43,7 @@ table below. One change at a time, one commit per change.
 | Baseline | 22.2 | 18.7 | 20.4 | 72.5 | 0 | `workshop/backcast-baseline/` |
 | M2.1 offshore to published sea split | 22.2 | 18.7 | 23.0 | 60.7 | 0 | offshore grid curtailment Jan 102→49, Jun 277→167 GWh |
 | M2.2 wind curves f(p_max_pu) to TSO forecast | 25.9 | 19.6 | 44.9 | 29.7 | 0 | wind ≈ forecast; Jan curtailment 8 vs 322 GWh (no must-run yet, M4); Jan price bias +8.5 |
+| M2.3 curves fitted on 2025 without Sep, offshore winter/summer | 25.6 | 19.6 | 43.8 | 29.8 | 0 | out-of-sample monthly error onshore 10.9→4.5 %, offshore 15.4→7.7 %; Jan curtailment 16 vs 322 GWh |
 
 ## Rules that hold for every step
 
@@ -100,3 +101,10 @@ table below. One change at a time, one commit per change.
   that did not exist. Expected to come back with must-run (M4) and borders (M5); do not raise the wind to
   recover it. Open options (lower bound from measured output; offshore turbine/smoothing in the workflow)
   in the M2 NOTES.md.
+- Follow-up options A–D (`workshop/interchange/2026-12-11_wind-calibration/OPTIONS.md`): **D done**
+  (M2.3: fit sample 2025 without September instead of the two training weeks, decision D2 changed), then
+  C (recheck January after M4/M5), B only if needed, A not taken.
+- Fit settings in `workshop/wind_fit.yaml` (mode robust / balanced / resolution, seasonal per
+  technology); chosen by leave-one-month-out error: balanced, offshore winter/summer.
+- `workshop/wind_calibration.csv` is a Snakemake input of the solves (`backcast: calibration_data`).
+  Any data file `calibrate()` reads must be listed there, or a change will not rerun the solves.
