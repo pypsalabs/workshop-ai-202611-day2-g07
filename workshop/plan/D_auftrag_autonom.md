@@ -1,4 +1,4 @@
-# Autonomer Makro-Auftrag: M2-Reparatur (M2c), Daten und die entschiedenen Modellschritte
+# Makro-Schritt AUTO: M2-Reparatur (M2c), Daten und die entschiedenen Modellschritte, autonom
 
 **Dieser Auftrag läuft ohne Rückfragen und ohne Abstimmung.** Alle Entscheidungen sind vorab getroffen
 oder werden nach einer vorab festgelegten Regel getroffen. Greift eine Regel nicht, entscheidet ein
@@ -7,10 +7,7 @@ und dokumentiert. **Ergebnisse werden selbstständig in sinnvollen Schritten com
 (Abschnitt 0e). **Zielgröße: etwa 1,5 Stunden** (weiche Vorgabe, Abschnitt 0f); dafür laufen Stränge parallel in
 Subagenten, und die Datendownloads sind eingeschränkt. Am Ende steht ein Bericht, keine Frage.
 
-Startzeile für den Chat:
-
-> Lies `AGENTS.md`, `workshop/BACKCAST.md`, `workshop/plan/README.md`, `workshop/plan/M2c_wind_timeseries.md`
-> und `workshop/plan/D_auftrag_autonom.md` und führe den autonomen Auftrag vollständig aus, ohne Rückfragen.
+Startzeile für den Chat: siehe Abschnitt „Startprompt“ am Ende dieser Datei.
 
 ## Umfang
 
@@ -57,18 +54,25 @@ sie wird höchstens als Vergleich in S6 mitgeführt.
 
 ## 0b. Subagenten
 
+Die Rollen sind als Claude-Code-Subagenten unter `.claude/agents/` definiert (im Repository, mit den
+festen Regeln im eigenen Systemprompt); der Orchestrator ruft sie über das Agent-Tool mit
+`subagent_type` = `daten-recherche`, `methode`, `option-bewertung`, `entscheidung`, `dokumentation`,
+`review` auf, im Hintergrund, wo parallel gearbeitet wird. `AGENTS.md` („ein Agent zur Zeit in diesem
+Arbeitsbereich“) gilt für Chats: Es läuft **ein** Orchestrator-Chat; seine Subagenten sind Teil davon.
+Kein zweiter Chat in diesem Arbeitsbereich, solange AUTO läuft.
+
 Der Orchestrator (Hauptchat) hält Plan, Regeln, Git und `calibrate()`. Subagenten bekommen genau ihren
 Teil, Abschnitt 0 und ihren Zielordner; sie schreiben nur dort und **committen nie**. Frische Agenten
 (kein Fork) für Methode, Entscheidung und Review, damit sie nicht die Sicht des Orchestrators übernehmen.
 
 | Rolle | Wann | Aufgabe | Liefert |
 |---|---|---|---|
-| **Daten** | Start von A (D1, D2 aus M2c) und A′ (D3–D8), parallel | Quellen suchen, abrufen, prüfen, im Parameter-Schema ablegen | Dateien, Quellen, Lücken |
-| **Methode** | vor jeder Optionsgruppe (M2c S0–S8, B3, B6) | Formeln, Parameter mit plausiblen Bereichen, Reihenfolge der Optionen, Annahme-Regel, Merkmale; als `METHOD.md` im Zielordner | Methodenblatt |
-| **Option** | je Option oder Variante, parallel wo unabhängig | Option hinter ihrem Schalter umsetzen, nach Protokoll bewerten; **entscheidet nichts** | Tabelle, Grafik, ein Absatz Lesart |
-| **Entscheidung** | nur wenn die Regel nicht entscheidet | Wahl nach Kriterien: 1. AGENTS.md, 2. Quelle/Physik, 3. Fehler außerhalb der Stichprobe bzw. Validierungswochen, 4. weniger Parameter; nie Trainingsscores | Wahl + 3–5 Sätze (wörtlich ins Register) |
-| **Dokumentation** | nach jedem Schritt und am Ende | NOTES.md des Schritts, Annahmen-Register, Punktetabelle, Gesamtbericht; nur aus den Dateien, keine Zahl ohne Datei | Texte |
-| **Review** | nach jedem angenommenen Schritt, vor dem Commit | bekommt `git diff`, NOTES.md, Methodenblatt und Abschnitt 0, nicht die Einschätzung des Orchestrators; prüft: September-Daten? Scores oder Abregelung für Entscheidungen genutzt? jede Woche 2025, nur Deutschland wo gemeint, beide Läufe? Einheiten, UTC, Vorzeichen? `calibration_data` vollständig? Zahlen in NOTES = Dateien? Annahmen im Register? | Befunde mit Schwere; kritische werden behoben (eine Runde) |
+| **Daten** (`daten-recherche`) | Start von A (D1, D2 aus M2c) und A′ (D3–D8), parallel | Quellen suchen, abrufen, prüfen, im Parameter-Schema ablegen | Dateien, Quellen, Lücken |
+| **Methode** (`methode`) | vor jeder Optionsgruppe (M2c S0–S8, B3, B6) | Formeln, Parameter mit plausiblen Bereichen, Reihenfolge der Optionen, Annahme-Regel, Merkmale; als `METHOD.md` im Zielordner | Methodenblatt |
+| **Option** (`option-bewertung`) | je Option oder Variante, parallel wo unabhängig | Option hinter ihrem Schalter umsetzen, nach Protokoll bewerten; **entscheidet nichts** | Tabelle, Grafik, ein Absatz Lesart |
+| **Entscheidung** (`entscheidung`) | nur wenn die Regel nicht entscheidet | Wahl nach Kriterien: 1. AGENTS.md, 2. Quelle/Physik, 3. Fehler außerhalb der Stichprobe bzw. Validierungswochen, 4. weniger Parameter; nie Trainingsscores | Wahl + 3–5 Sätze (wörtlich ins Register) |
+| **Dokumentation** (`dokumentation`) | nach jedem Schritt und am Ende | NOTES.md des Schritts, Annahmen-Register, Punktetabelle, Gesamtbericht; nur aus den Dateien, keine Zahl ohne Datei | Texte |
+| **Review** (`review`) | nach jedem angenommenen Schritt, vor dem Commit | bekommt `git diff`, NOTES.md, Methodenblatt und Abschnitt 0, nicht die Einschätzung des Orchestrators; prüft: September-Daten? Scores oder Abregelung für Entscheidungen genutzt? jede Woche 2025, nur Deutschland wo gemeint, beide Läufe? Einheiten, UTC, Vorzeichen? `calibration_data` vollständig? Zahlen in NOTES = Dateien? Annahmen im Register? | Befunde mit Schwere; kritische werden behoben (eine Runde) |
 
 ## 0c. Annahmen-Register
 
@@ -295,3 +299,31 @@ Preisstunden (Training und Validierung), Nutzung der Senke (B8), Erzeugung je Pr
   Validierungswerten, Diagnose, Review und Commit.
 - Jede fertige Einheit gepusht (0e); Methodenblätter vor den Ergebnissen gepusht; Annahmen-Register
   vollständig; M1-Baseline unverändert.
+
+## Startprompt
+
+Für einen neuen Chat in diesem Arbeitsbereich (kein anderer Chat aktiv):
+
+```
+Führe den Makro-Schritt AUTO aus. Lies zuerst AGENTS.md, workshop/BACKCAST.md,
+workshop/plan/README.md, workshop/plan/M2c_wind_timeseries.md und
+workshop/plan/D_auftrag_autonom.md vollständig. Du bist der Orchestrator: Du hältst Plan, Regeln,
+Git und workshop/calibration.py; nur du committest und pushst.
+
+Arbeite autonom und ohne Rückfragen nach D_auftrag_autonom.md:
+- Prüfe die Vorbedingung, lege workshop/interchange/<heutiges Datum>_autonomous-run/ mit
+  assumptions.csv an und notiere die Startzeit.
+- Starte die Stränge parallel mit den Subagenten aus .claude/agents (Agent-Tool, subagent_type
+  daten-recherche, methode, option-bewertung, entscheidung, dokumentation, review), im Hintergrund wo
+  möglich: Strang D (Daten D1–D8, eingeschränkt nach 0f), Strang W (Wind nach M2c, zuerst Methodenblatt,
+  dann Optionen in fester Reihenfolge, nur offline), Strang M (Modellschritte B1–B9, B1 sofort).
+- Entscheide jede Option nur nach der vorab festgelegten Regel (0d); Trainingsscores und Abregelung
+  entscheiden nie. Nichts aus der Testwoche 15.–21. September 2025.
+- Nach jedem Modellschritt: Lauf, Diagnose in eigenen Ordner, Review-Subagent, Dokumentation,
+  Score-Zeile, Commit; Push nach dem Review (0e, 0f). Methodenblätter vor den Ergebnissen pushen.
+- Ziel etwa 90 Minuten (weich, 0f): begonnene Einheiten abschließen, dann in fester Reihenfolge weiter,
+  Abschluss immer.
+- Am Ende: Gesamt-NOTES, BERICHT.md (Deutsch), vollständiges Annahmen-Register, Status in README, Push,
+  und ein Schlussbericht hier im Chat (je Schritt erledigt / zurückgenommen / ausgelassen mit Grund,
+  Scores Training und Validierung, tatsächliche Dauer je Strang, offene Punkte für M5b, M6, M7).
+```

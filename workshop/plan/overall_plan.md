@@ -23,6 +23,25 @@ and README carry the details and take precedence over the sections below.
   weeks, adopted only by group decision.
 - **M6:** replaces the lignite floor; commits per efficiency class if M4 split the generators.
 
+## 0b. The autonomous macro step AUTO (2026-12-11)
+
+After M2.3 the group bundled the decided steps into one autonomous run, `D_auftrag_autonom.md`
+(start prompt at its end), with a soft target of about 90 minutes:
+
+| Strand | Content | Who |
+|---|---|---|
+| D – data | weather extract (D1), fleet data (D2), fuel/CO2 prices, heat index, plant parameters, seasonal NTC, renewable marketing, validation prices (D3–D8); downloads restricted | `daten-recherche` subagents, parallel |
+| W – wind | M2c: wind availability from the weather time series, options S0–S8 in fixed order, out-of-sample rule, offline | `methode`, `option-bewertung` subagents |
+| M – model | B1 M3b, B2/B3 M4.1, B4 M5 (NTC), B5–B7 rest of M4, B8/B9 M3; then adoption of the M2c result | orchestrator |
+| Close | assumption register, NOTES, German report | `dokumentation` subagent |
+
+Principles: no questions (pre-decided rules, a decision subagent where a rule is indeterminate); method
+sheets pushed before results; options decided by out-of-sample error (wind) or four validation weeks
+(10 Mar, 12 May, 18 Aug, 20 Oct 2025), never by training scores or curtailment; every assumption in one
+register; independent review before every push; autonomous commits and pushes per finished unit.
+The subagents are defined in `.claude/agents/` (checked in with `git add -f`, since `.claude/` is
+git-ignored). Not in AUTO: M5b (flow-based, changes the shared workflow), M6, M7.
+
 ## 1. Task
 
 Calibrate the PyPSA-Eur model of the German power system of 2025 (100 German nodes, nine neighbours)

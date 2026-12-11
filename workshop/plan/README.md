@@ -25,11 +25,11 @@ Steps in the order they are carried out (file names keep their original numbers)
 | 5 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment (replaces the transitional lignite floor) | open |
 | 6 | M7 | [M7_handin.md](M7_handin.md) | Final scores, test-week predictions, hand-in | open |
 | ∥ | D | [D_sources_M4_M5_M3.md](D_sources_M4_M5_M3.md) | Collect published inputs: heat demand/CHP/plant parameters (D4), seasonal NTC (D5), renewable marketing (D3); no model change | **ready, can run in parallel now** (second group member, own workspace) |
-| ⚙ | Auto | [D_auftrag_autonom.md](D_auftrag_autonom.md) | **Autonomer Makro-Auftrag ohne Rückfragen:** A = M2-Reparatur nach M2c (statt Option B) + Zeitreihen-Merkmale; A′ Daten parallel; A″ M1-Reparatur falls nötig; B = M3b, M4.1, M5 (ohne Exportgrenze), Rest von M4, M3a/3b. Subagenten für Daten, Methode, Optionen, Entscheidung, Dokumentation, Review; Annahmen-Register; Validierungswochen | ready |
+| ⚙ | **AUTO** | [D_auftrag_autonom.md](D_auftrag_autonom.md) | **Makro-Schritt AUTO, autonom, Ziel ≈ 90 min:** M2-Reparatur nach M2c (+ Zeitreihen-Merkmale), Daten D1–D8, M3b, M4.1, M5 (NTC), Rest von M4, M3a/3b; Subagenten in `.claude/agents/`; Annahmen-Register; Validierungswochen. Startprompt am Ende der Datei | **ready to start** |
 
 The plan as a whole (task, approach, decisions, data, risks): [overall_plan.md](overall_plan.md).
 
-Order (adapted after M1, 2026-12-11; split 2026-12-11 after M2): M1 → M2 → M4.1 → M3b → M4 rest → M5 → M3 rest → M6 → M7, with D in parallel. M3b may also come before M4.1. Inputs first (wind; plant
+Order since 2026-12-11 (after M2.3): **AUTO** covers M2c, M4.1, M3b, M4 rest, M5 (NTC) and M3 rest in one autonomous run (see `D_auftrag_autonom.md`); then M5b (flow-based), M6, M7, and option C of M2 (January rechecked). The single steps below remain the reference for each part. Earlier order (adapted after M1; split after M2): M1 → M2 → M4.1 → M3b → M4 rest → M5 → M3 rest → M6 → M7, with D in parallel. M3b may also come before M4.1. Inputs first (wind; plant
 costs, availability and must-run), then the borders (published NTC is an input, and with today's
 borders neighbours absorb any surplus at ~0 EUR/MWh, which would hide the effect of M3), then the
 renewable bidding rules, unit commitment last because it is the slowest and interacts with M3/M4 (all
