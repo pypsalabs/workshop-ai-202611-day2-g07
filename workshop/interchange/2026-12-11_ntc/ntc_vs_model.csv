@@ -1,0 +1,19 @@
+group,item,quantity,value,low,high,unit,season,source,retrieved,status,ntc_min_gw,model_gw,flag
+ntc,DE-CH,s_max_pu,0.0573,,,p.u.,winter,ntc_seasonal.csv; model usable capacity from M5_borders.md,2026-12-11,derived,1.146,14.0,far below 0.7
+ntc,DE-NL,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,9.5,
+ntc,DE-AT,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,7.0,
+ntc,DE-DK,s_max_pu,0.4375,,,p.u.,winter,ntc_seasonal.csv; model usable capacity from M5_borders.md,2026-12-11,derived,3.5,5.6,
+ntc,DE-PL,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,4.9,
+ntc,DE-CZ,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,4.8,
+ntc,DE-FR,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,4.4,
+ntc,DE-LU,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,2.8,
+ntc,DE-BE,s_max_pu,0.7,,,p.u.,winter,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,1.0,
+ntc,DE-CH,s_max_pu,0.0573,,,p.u.,summer,ntc_seasonal.csv; model usable capacity from M5_borders.md,2026-12-11,derived,1.146,14.0,far below 0.7
+ntc,DE-NL,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,9.5,
+ntc,DE-AT,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,7.0,
+ntc,DE-DK,s_max_pu,0.4375,,,p.u.,summer,ntc_seasonal.csv; model usable capacity from M5_borders.md,2026-12-11,derived,3.5,5.6,
+ntc,DE-PL,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,4.9,
+ntc,DE-CZ,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,4.8,
+ntc,DE-FR,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,4.4,
+ntc,DE-LU,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,2.8,
+ntc,DE-BE,s_max_pu,0.7,,,p.u.,summer,no published NTC; fallback 0.7 (task rule),2026-12-11,not_found,,1.0,
