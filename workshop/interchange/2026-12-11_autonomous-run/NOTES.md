@@ -18,7 +18,7 @@ been exceeded"), and the subagent for the offshore chain S1a–S2 stopped. No BE
 | B3 | started (`workshop/powerplants_de_b3.csv`, not committed), no run |
 | M2c S6 onshore | evaluated; rejected by rule (chain = S6a, RMSE 3.87 vs 2.36 GW, fails a,b,c); f_on stays. S6b fails a,b,c; S6c d at bound (d) |
 | M2c S1–S5, S8 offshore | not done (subagent stopped by budget) |
-| B4–B9, wind adoption | not done |
+| B4 NTC (market run) | done, reviewed, pushed; B2a, B3, B4b, B5–B8, wind next |
 
 Order from here (group decision G3 added B4b):
 B2a waste must-run → B3 cost steps → B4 official NTC per direction (CH, DK; others 0.7) →
