@@ -19,7 +19,7 @@ in its interchange folder (convention: `workshop/interchange/README.md`), commit
 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment: MILP market run, its commitment as lower bound in the grid run; fallback linearized UC with start-up cost | open |
 | M7 | [M7_handin.md](M7_handin.md) | Final scores, test-week predictions, hand-in | open |
 
-The full plan as first approved: [overall_plan.md](overall_plan.md) (step files take precedence).
+The plan as a whole (task, approach, decisions, data, risks): [overall_plan.md](overall_plan.md).
 
 Order: M1 first (every later step uses its plots to judge a change), then M2 → M3 → M4 → M5 → M6,
 then M7. Inputs first (wind, availability), market rules next, unit commitment last because it is the
