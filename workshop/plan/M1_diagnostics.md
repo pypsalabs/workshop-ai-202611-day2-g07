@@ -19,6 +19,21 @@ changes with it. Nothing in the model changes in this step.
 - **Observed generation per technology, fetched** (also used by M2): `workshop/interchange/2026-12-11_wind-fit/measured_generation_<monday>.csv`
   (hourly, UTC, MW; includes Load, Wind onshore/offshore, Solar, lignite, hard coal, gas, cross border trading ...).
 
+## Facts for writing the script (checked 2026-12-11)
+- Snapshots are naive **UTC**, 216 per week (2 lead-in days + 7 days); observed and fetched CSVs are
+  naive UTC too. Scored hours: `week_window(week, 2, "Europe/Berlin")` → `(start, score_start, end)`.
+- DE generator carriers: CCGT, OCGT, biomass, coal, geothermal, lignite, load shedding, offwind-ac, oil,
+  onwind, ror, solar, waste. Storage units: PHS, hydro. VRE marginal cost ~0.01–0.015 EUR/MWh.
+- Market run: 100 `copper` links (the merged DE+LU zone, exclude from flows) + 4 `DC` links; 50 lines
+  (neighbours and cross-border). Grid run: all lines. Cross-border = branch with bus countries
+  {DE or LU} and a neighbour; for the market run treat DE+LU as one side.
+- `n.statistics` methods available: energy_balance, supply, curtailment, transmission, prices, ...
+- Import of the reused helpers works from the repo root: `from scripts.backcast.compute_metrics import
+  curtailment, zone_price` (run with `pixi run python` from `~/pypsa-eur`, not `-I`, since it reads only
+  our own networks; the fetch scripts run with `-I`).
+- Plot style: `sys.path.insert(0, "workshop/plotstyle"); import studystyle as st; st.use()`.
+  Example of a script in this style: `workshop/interchange/2026-12-11_inputs/plot_inputs.py`.
+
 ## Tasks
 Write `workshop/interchange/2026-12-11_diagnostics/diagnostics.py` (run from repo root with
 `pixi run python ...`). Reuse `curtailment()` and `zone_price()` from `scripts/backcast/compute_metrics.py`

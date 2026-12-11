@@ -1,4 +1,4 @@
-# M3 – Import capability and export limit at the German borders
+# M5 – Import capability and export limit at the German borders
 
 ## Goal
 Limit cross-border trade more realistically: lower import capability, and less export in hours with

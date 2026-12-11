@@ -1,4 +1,4 @@
-# M4 – Unit commitment: MILP market run, commitment as lower bound in the grid run
+# M6 – Unit commitment: MILP market run, commitment as lower bound in the grid run (fallback: linearized UC)
 
 ## Goal
 The model price is too flat and never negative (June: 32 observed negative hours). Minimum stable load,
@@ -21,7 +21,7 @@ start-up costs and minimum up/down times create must-run, negative prices and ev
 ## Tasks
 1. `calibrate()`: `committable=True` for lignite, coal, CCGT, nuclear (DE and neighbours); parameters read
    from `data/unit_commitment.csv`; `start_up_cost = EUR/MW × p_nom`. OCGT, oil, biomass stay LP.
-2. Config: switch `backcast: unit_commitment: true|false`; add `MipGap` (~0.005) and `TimeLimit` to the
+2. Config: switch `backcast: unit_commitment: milp | linearized | none` (see fallback levels); add `MipGap` (~0.005) and `TimeLimit` to the
    COPT options.
 3. `scripts/backcast/solve_week.py`, variant `market`: solve MILP → fix commitment
    (`p_max_pu ← status·p_max_pu`, `p_min_pu ← status·p_min_pu`, `committable=False`) → re-solve LP for
@@ -31,8 +31,21 @@ start-up costs and minimum up/down times create must-run, negative prices and ev
 5. `solve_week.py`, variant `grid`: MILP with the same committable units, plus lower bound on
    `m.variables["Generator-status"]` from the market status (constraint or bound in the internal
    `extra_functionality`, independent of the group's hook). Assert generator names agree in both runs.
-6. Optional (4b): winter CHP must-run as time-varying `p_min_pu` from the model's own temperature input.
+6. Heat-dependent CHP must-run is in M4; with UC, apply the M4 floor only to the committed CHP part, or use the higher of both.
 7. Rerun `backcast_all` (use `-c2` if memory is tight), M1 diagnostics, score row, NOTES.md.
+
+## Fallback levels (if the MILP is too slow, too large for 15 GB, or prices are unusable)
+1. **Linearized unit commitment with start-up cost** (PyPSA `n.optimize(..., linearized_unit_commitment=True)`):
+   status is continuous in [0, 1], start-up cost, `p_min_pu` and min up/down times enter the tight LP
+   relaxation. It stays an LP: prices come directly from the solve, no fix-and-resolve step, ~25 s per solve.
+   - Config switch `backcast: unit_commitment: milp | linearized | none`, read in `solve_week.py`
+     and passed to `n.optimize`.
+   - Grid run: same lower bound `status_grid ≥ status_market` on the continuous status.
+   - Start-up costs then partly enter the price (the relaxation spreads them over the hours), which
+     pushes evening peaks up; document this.
+2. **No UC, floors only:** M4 heat-dependent must-run and a flat minimum-load floor for large units.
+Compare levels on the training weeks with the M1 diagnostics; choose by realism and runtime, not by the
+lower score alone.
 
 ## Done when
 MIP gap within setting; fixed-LP prices without NaN; `status_grid ≥ status_market` in every hour
