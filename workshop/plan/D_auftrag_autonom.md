@@ -1,218 +1,231 @@
-# Autonomer Makro-Auftrag: Daten sammeln und die entschiedenen Modellschritte ausführen
+# Autonomer Makro-Auftrag: M2-Reparatur (M2c), Daten und die entschiedenen Modellschritte
 
-**Dieser Auftrag läuft ohne Rückfragen und ohne Abstimmung.** Alle Entscheidungen sind vorab getroffen.
-Wo eine Regel nicht greift, gilt die Ersatzregel. Wo auch die nicht greift, wird der Teil übersprungen,
-dokumentiert und mit dem nächsten weitergemacht. Am Ende steht ein Bericht, keine Frage.
+**Dieser Auftrag läuft ohne Rückfragen und ohne Abstimmung.** Alle Entscheidungen sind vorab getroffen
+oder werden nach einer vorab festgelegten Regel getroffen. Greift eine Regel nicht, entscheidet ein
+Entscheidungs-Subagent nach festen Kriterien. Was auch dann nicht geht, wird ausgelassen, begründet
+und dokumentiert. **Ergebnisse werden selbstständig in sinnvollen Schritten committet und gepusht**
+(Abschnitt 0e). Am Ende steht ein Bericht, keine Frage.
 
 Startzeile für den Chat:
 
-> Lies `AGENTS.md`, `workshop/BACKCAST.md`, `workshop/plan/README.md` und
-> `workshop/plan/D_auftrag_autonom.md` und führe den autonomen Auftrag vollständig aus, ohne Rückfragen.
+> Lies `AGENTS.md`, `workshop/BACKCAST.md`, `workshop/plan/README.md`, `workshop/plan/M2c_wind_timeseries.md`
+> und `workshop/plan/D_auftrag_autonom.md` und führe den autonomen Auftrag vollständig aus, ohne Rückfragen.
 
-Umfang: Phase A repariert M2 (Windprofile im Workflow, Option B aus `OPTIONS.md`), repariert die
-M1-Diagnose, falls nötig, und sammelt Daten (Teil D, parallel durch Subagenten). Phase B setzt die bereits entschiedenen Modellschritte um: M3b,
-M4.1, M5 (ohne Exportgrenze), den Rest von M4 und M3a/3b. Nach jedem Modellschritt wird die M1-Diagnose
-neu erzeugt. **Nicht** Teil des Auftrags: M6 (Einsatzplanung, ändert den gemeinsamen Workflow), die
-Exportgrenze aus M5, die offenen Optionen aus den M2-Notizen, M7 (Abgabe).
+## Umfang
+
+| Phase | Inhalt |
+|---|---|
+| **A** | M2-Reparatur nach `M2c_wind_timeseries.md` (Wind aus der Wetter-Zeitreihe, Optionen S0–S7), erweitert um Zeitreihen-Merkmale (S8) |
+| **A′** | Datenrecherche für M4, M5, M3 und Validierungspreise (D3–D8), parallel zu A durch Daten-Subagenten |
+| **A″** | M1-Reparatur, falls die Diagnose die neue Modellstruktur nicht kennt |
+| **B** | Entschiedene Modellschritte: M3b, M4.1, M5 (ohne Exportgrenze), Rest von M4, M3a/3b |
+
+**Nicht** Teil: M6 (Einsatzplanung, ändert den gemeinsamen Workflow), die Exportgrenze aus M5, die
+Optionen A und B aus `OPTIONS.md` von M2 (A nicht gewählt; B ersetzt durch M2c), M7 (Abgabe).
+
+**Vorab entschieden:** M2c läuft **statt** Option B (Entscheidung (a) in M2c): Die Nachbarn bleiben
+unverändert, und es gibt keinen Neubau der Profile. Die Onshore-Glättung ist keine eigene Änderung,
+sie wird höchstens als Vergleich in S6 mitgeführt.
 
 ## 0. Feste Regeln
 
-1. **Keine Rückfragen.** Unklarheit → die hier festgelegte Wahl treffen, in NOTES.md unter
-   „Entscheidungen“ mit Grund festhalten, weitermachen.
+1. **Keine Rückfragen.** Unklarheit → Regel dieses Auftrags, sonst Entscheidungs-Subagent (0b),
+   Ergebnis ins Annahmen-Register (0c), weiter.
 2. **Testwoche tabu:** nichts Beobachtetes von 15.–21. September 2025 abrufen oder öffnen (Preise,
-   Flüsse, Erzeugung, Abregelung, Aggregate, die diese Tage enthalten). Erlaubt: Wetter des ganzen
-   Jahres, Kapazitäten, veröffentlichte Grenzen, Tarifregeln. Brennstoff- und CO2-Preise nur so, wie sie
-   **vor** der Auktion bekannt waren (Regel B2). Jedes Abrufskript für Marktdaten sperrt September 2025.
+   Flüsse, Erzeugung, Abregelung, Aggregate, die diese Tage enthalten). Jedes Abrufskript sperrt
+   September 2025. Erlaubt: Wetter, Kapazitäten, veröffentlichte Grenzen, Tarifregeln, Prognosen;
+   Brennstoff- und CO2-Preise nur, wie sie vor der Auktion bekannt waren (B2).
 3. **Keine Zahl erfinden.** Jede Zahl hat eine Quelle (URL oder Dokument mit Seite/Tabelle) und ein
-   Abrufdatum. Ohne Quelle: `value` leer, `status = not_found`, in NOTES.md, was versucht wurde.
-4. **Nicht an den Trainingswerten ausrichten.** Kein Parameter wird nach den Scores gewählt oder
-   nachgestellt. Liefern Quellen eine Spanne, gilt deren Mitte. Ein Schritt wird **nicht** zurückgenommen,
-   weil sein Score schlechter ist. Er bekommt seine Zeile in der Punktetabelle, und die Diagnose zeigt, ob
-   er realistischer ist.
-5. **Zurückgenommen wird nur bei technischem Versagen:** Lösung bricht ab, unzulässig, Lastabwurf steigt
-   über 1 GWh pro Woche über den Stand davor, oder `backcast_all` scheitert. Dann `git checkout` der
-   geänderten Dateien auf den letzten Commit, Ursache in NOTES.md, weiter mit dem nächsten Schritt.
-6. **Ein Modellschritt = eine Änderung:** umsetzen, `pixi run snakemake backcast_all -c4 --configfile
-   config/config.backcast.yaml config/config.m2-wind.yaml` (die zweite Datei, sobald A0 sie angelegt
-   hat), Review-Subagent, Diagnose in den eigenen Ordner (B0), eine Zeile in der Punktetabelle in
-   `workshop/plan/README.md`, NOTES.md, ein Commit.
-7. **Datenquellen:** Rohdaten in `raw/` (git-ignoriert), Skripte daneben, Auswertung mit `pixi run python
-   -I <skript> <pfade>`.
-8. **Git:** nur eigene Dateien mit `git add <pfade>`. Vor jedem Push `git pull --rebase --autostash`.
-   Nie force-pushen.
-9. **Grafiken** im Workshop-Stil (`.claude/skills/plot-style/SKILL.md`, `workshop/plotstyle/`), PNG 300 dpi + PDF.
-10. **Parameter-CSV-Schema** für alle gesammelten Werte: `group, item, quantity, value, low, high, unit,
-    season, source, retrieved, status` (`ok`, `range`, `derived`, `not_found`).
+   Abrufdatum, oder sie ist eine dokumentierte Annahme (0c). Ohne beides: `status = not_found`.
+4. **Nie an den Trainingswochen ausrichten.** Trainingsscores werden notiert, entscheiden aber nichts.
+   Optionen werden nur nach der vorab festgelegten Regel entschieden (0d).
+5. **Methode vor Ergebnis:** Für jede Optionsgruppe legt der Methoden-Subagent Formeln, Parameter,
+   plausible Bereiche, Reihenfolge und Annahme-Regel fest; das Methodenblatt wird **committet und
+   gepusht, bevor** das erste Ergebnis berechnet ist. Danach ändert sich die Methode nur bei einem
+   Fehler (neu festlegen, Grund ins Register).
+6. **Zurückgenommen wird ein entschiedener Schritt nur bei technischem Versagen** (Lösung bricht ab,
+   unzulässig, Lastabwurf steigt um mehr als 1 GWh pro Woche, `backcast_all` scheitert): `git checkout`
+   der geänderten Dateien, Ursache dokumentieren, nächster Schritt.
+7. **Ein Modellschritt = eine Änderung:** umsetzen, `pixi run snakemake backcast_all -c4 --configfile
+   config/config.backcast.yaml` (plus jede Konfigurationsdatei, die ein früherer Schritt angelegt hat),
+   Validierungswochen (0d), Diagnose (A″), Review, Dokumentation, eine Zeile in der Punktetabelle in
+   `workshop/plan/README.md`, Commit und Push (0e).
+8. **Rohdaten** in `raw/` (git-ignoriert), Auswertung mit `pixi run python -I <skript> <pfade>`;
+   höchstens ein Subagent liest gleichzeitig die 7-GB-Wetterdatei (Speichergrenze 15 GB).
+9. **Grafiken** im Workshop-Stil (`.claude/skills/plot-style/SKILL.md`, `workshop/plotstyle/`).
 
+## 0b. Subagenten
 
-## 0b. Subagenten: Entscheidungen, Prüfung, parallele Datensuche
+Der Orchestrator (Hauptchat) hält Plan, Regeln, Git und `calibrate()`. Subagenten bekommen genau ihren
+Teil, Abschnitt 0 und ihren Zielordner; sie schreiben nur dort und **committen nie**. Frische Agenten
+(kein Fork) für Methode, Entscheidung und Review, damit sie nicht die Sicht des Orchestrators übernehmen.
 
-Statt Rückfragen an die Gruppe nutzt der Auftrag Subagenten (Agent-Tool). Ihre Ergebnisse sind
-Empfehlungen; der Hauptagent setzt sie um, außer sie verletzen eine Regel aus Abschnitt 0 (dann gilt
-die Regel, und der Konflikt steht in NOTES.md).
+| Rolle | Wann | Aufgabe | Liefert |
+|---|---|---|---|
+| **Daten** | Start von A (D1, D2 aus M2c) und A′ (D3–D8), parallel | Quellen suchen, abrufen, prüfen, im Parameter-Schema ablegen | Dateien, Quellen, Lücken |
+| **Methode** | vor jeder Optionsgruppe (M2c S0–S8, B3, B6) | Formeln, Parameter mit plausiblen Bereichen, Reihenfolge der Optionen, Annahme-Regel, Merkmale; als `METHOD.md` im Zielordner | Methodenblatt |
+| **Option** | je Option oder Variante, parallel wo unabhängig | Option hinter ihrem Schalter umsetzen, nach Protokoll bewerten; **entscheidet nichts** | Tabelle, Grafik, ein Absatz Lesart |
+| **Entscheidung** | nur wenn die Regel nicht entscheidet | Wahl nach Kriterien: 1. AGENTS.md, 2. Quelle/Physik, 3. Fehler außerhalb der Stichprobe bzw. Validierungswochen, 4. weniger Parameter; nie Trainingsscores | Wahl + 3–5 Sätze (wörtlich ins Register) |
+| **Dokumentation** | nach jedem Schritt und am Ende | NOTES.md des Schritts, Annahmen-Register, Punktetabelle, Gesamtbericht; nur aus den Dateien, keine Zahl ohne Datei | Texte |
+| **Review** | nach jedem angenommenen Schritt, vor dem Commit | bekommt `git diff`, NOTES.md, Methodenblatt und Abschnitt 0, nicht die Einschätzung des Orchestrators; prüft: September-Daten? Scores oder Abregelung für Entscheidungen genutzt? jede Woche 2025, nur Deutschland wo gemeint, beide Läufe? Einheiten, UTC, Vorzeichen? `calibration_data` vollständig? Zahlen in NOTES = Dateien? Annahmen im Register? | Befunde mit Schwere; kritische werden behoben (eine Runde) |
 
-- **Entscheidungs-Subagent** (frischer Agent, kein Fork), wenn eine Wahl zwischen Kandidaten nötig ist,
-  die hier nicht schon festgelegt ist. Er bekommt: die Kandidaten, die Kriterien in fester Reihenfolge
-  (1. Regeln aus AGENTS.md, 2. Quelle/Physik, 3. Fehler außerhalb der Stichprobe, nie Trainingsscores),
-  die Pfade der Daten. Er gibt zurück: Wahl, Begründung in 3–5 Sätzen, verworfene Kandidaten mit Grund.
-  Wahl und Begründung wörtlich in NOTES.md unter „Entscheidungen“.
-- **Review-Subagent** (frischer Agent) nach jedem Schritt, vor dem Commit. Er bekommt den Diff
-  (`git diff`), die NOTES.md des Schritts und den Auftrag, **nicht** die eigene Einschätzung des
-  Hauptagenten. Er prüft: Daten der Testwoche verwendet? Parameter nach Trainingsscores gewählt? Gilt die
-  Änderung für jede Woche 2025? Fehler im Code (Vorzeichen, Einheiten, Varianten markt/netz, nur
-  Deutschland wo gemeint)? Stimmen die Zahlen in NOTES.md mit den Dateien? Ergebnis: Liste von Befunden
-  mit Schwere. Befunde „kritisch“ werden behoben (eine Runde), die übrigen behoben oder in NOTES.md
-  begründet. Höchstens eine Review-Runde je Schritt.
-- **Daten-Subagenten** für A1–A5, parallel gestartet, während der Workflow in A0 die Profile neu baut.
-  Jeder bekommt genau seinen Abschnitt dieses Auftrags, Abschnitt 0 und seinen Zielordner; er schreibt
-  nur dort und **committet nicht** (der Hauptagent prüft und committet, damit keine Git-Konflikte
-  entstehen). Höchstens 5 Subagenten gleichzeitig; Speichergrenze des Arbeitsbereichs beachten (ein
-  laufender Neubau mit `-c2` plus Subagenten, die nur Daten laden, passt).
+## 0c. Annahmen-Register
 
-## Phase A0 – M2-Reparatur: Windprofile im Workflow (Option B)
+Eine Datei für den ganzen Lauf: `workshop/interchange/<datum>_autonomous-run/assumptions.csv` mit
+`id, schritt, annahme, grund, quelle, wirkung, geprüft_durch, status` (`angenommen`, `getestet`,
+`verworfen`). Jede Annahme kommt hinein, auch kleine: Umrechnungsfaktoren, Heizwerte, Saisongrenzen,
+Ersatzwerte, Zuordnungen (Knoten → See, Anlage → Knoten), Wahl eines Subagenten. Der
+Dokumentations-Subagent hält es aktuell; der Review-Subagent prüft, dass neue Annahmen eingetragen sind.
+Das Register wird mit jedem Commit mitgeführt.
 
-Hintergrund: `workshop/interchange/2026-12-11_wind-calibration/OPTIONS.md`, Option B. Das Offshore-Profil
-sättigt (Anlage `NREL_ReferenceTurbine_2020ATB_5.5MW`, Nennleistung bei 9,8 m/s), die Kurve muss 0,8855
-auf ~0,5 drücken und kann windreiche Stunden nicht abbilden; die Onshore-Spitzen sind zu hoch.
-**Vorab entschieden** (Vorgabe der Gruppe 2026-12-11, B vorgezogen):
-- Änderungen in einer eigenen Konfigurationsdatei `config/config.m2-wind.yaml`, ab dann bei **jedem**
-  Lauf hinter `config/config.backcast.yaml` angeben (auch `backcast_test` für die Abgabe; in
-  `workshop/plan/README.md` und `M7_handin.md` vermerken).
-- Die Nachbarländer ändern sich mit (der Standard-Workflow kann `renewable:` nicht auf Deutschland
-  begrenzen). Das wird akzeptiert und dokumentiert (bricht D8 aus `OPTIONS.md`).
-- Neubau mit `-c2` (Speicher), ~15 Minuten je Änderung.
-- **Annahme-Regel:** Nach jedem Neubau `fit_wind.py` neu anpassen (Einstellungen aus `workshop/wind_fit.yaml`,
-  Modus `balanced`) und `fit_wind.py --compare` laufen lassen. Die Änderung bleibt, wenn der
-  Leave-one-month-out-Fehler (mittlerer |Fehler| der Monatsenergie gegen die Prognose) der betroffenen
-  Technologie **nicht größer** ist als vorher (onshore 4,5 %, offshore 7,7 %) **oder** um höchstens
-  1 Prozentpunkt größer und der Anteil gesättigter Stunden (`p_max_pu` ≥ 0,99 × Maximum) deutlich
-  sinkt. Sonst Konfiguration zurücknehmen, neu bauen, dokumentieren.
+## 0d. Optionen vergleichen: Reihenfolge und Annahme-Regel
 
-| Schritt | Änderung | Kandidaten / Wahl |
+Optionen stehen in fester Reihenfolge; jede startet vom letzten angenommenen Stand.
+- **Wind (Phase A):** Protokoll und Regel aus M2c (Kreuzvalidierung Monat für Monat gegen die Prognose,
+  11 Falten; angenommen nur bei signifikant kleinerem stündlichem RMSE, windreiche Stunden höchstens
+  2 % schlechter, August/Oktober nicht schlechter).
+- **Modellschritte (Phase B), Validierungswochen:** vier Wochen außerhalb von Training und Test, vorab
+  fest: **10.–16. März, 12.–18. Mai, 18.–24. August, 20.–26. Oktober 2025** (Montage `2025-03-10`,
+  `2025-05-12`, `2025-08-18`, `2025-10-20`). Beobachteter Day-Ahead-Preis DE-LU dieser Wochen (D8).
+  Lösen über die Snakemake-Ziele `results/de-backcast-2025/backcast/weeks/<montag>/predictions.csv`;
+  Vergleich mit einem eigenen Skript `validate.py`, **nicht** über `data/backcast/observed/` und nicht
+  über die Config-Liste `weeks`.
+  - **Entschiedene Schritte** laufen immer; ihre Validierungswerte werden nur berichtet.
+  - **Wo Alternativen stehen** (in Phase B markiert): angenommen wird die erste Alternative in der
+    Reihenfolge, deren Preisfehler über die 28 Validierungstage (täglicher MAE, gepaart) nicht
+    signifikant größer ist als der der besten (mittlere Differenz < 2 Standardfehler); bei Gleichstand
+    die einfachere. Abregelung entscheidet nie (für diese Wochen nicht beobachtet).
+
+## 0e. Commits und Pushes in sinnvollen Schritten
+
+Der Orchestrator committet und pusht **selbstständig**, sobald eine Einheit fertig und geprüft ist,
+nicht erst am Ende. Vor jedem Push `git pull --rebase --autostash`; nie force-pushen; nur eigene
+Pfade mit `git add <pfade>`; Nachrichten sagen, was sich geändert hat und warum, und enden mit der
+Attributionszeile aus den Systemhinweisen.
+
+| Einheit | Inhalt des Commits | Wann |
 |---|---|---|
-| **A0.1 Onshore-Glättung** | `renewable: onwind: resource: smooth: true` | fest |
-| **A0.2 Offshore-Anlage + Glättung** | `renewable: offwind-ac: resource: turbine: <T>`, `smooth: true`, `correction_factor: 1.0` (Glättung enthält schon Parkverluste η 0,95; beides zusammen zählte doppelt) | `<T>` wählt der **Entscheidungs-Subagent** zwischen `Vestas_V164_7MW_offshore` und `Siemens_SWT_107_3600kW` (atlite-Bibliothek), Kriterium: Nähe der Nennwindgeschwindigkeit und spezifischen Leistung (W/m²) zur leistungsgewichteten deutschen Offshore-Flotte (WindGuard-Bericht, PDF in `../2026-12-11_wind-fit/raw/`) |
+| Methodenblatt | `METHOD.md` einer Optionsgruppe | vor dem ersten Ergebnis |
+| Datenordner | Skripte, CSVs, NOTES.md eines Daten-Subagenten (ohne `raw/`) | nach Prüfung durch den Orchestrator |
+| Option bewertet | Bewertungstabellen und Grafiken einer Option, auch einer **verworfenen** (mit Entscheidung) | nach der Entscheidung nach Regel |
+| Modellschritt | Code, Datendatei, `calibration_data`, Diagnose-Ordner, Score-Zeile, NOTES.md, Register | nach Review, nach erfolgreichem Lauf |
+| M1-Reparatur | Werkzeugänderung | nach Review |
+| Abschluss | Gesamtbericht, Register, Status im README | am Ende |
 
-Je Schritt: Neubau, Neuanpassung, `backcast_all`, Diagnose in
-`workshop/interchange/2026-12-11_wind-calibration/diag_4_<name>/`, Score-Zeile, Abschnitt in der M2-
-NOTES.md, Review-Subagent, Commit. Danach in den M2-Notizen den Status von Option B und C aktualisieren
-(„B ausgeführt; C: Januar nach M4/M5 erneut bewerten“).
+Schlägt ein Push fehl (Konflikt), wird der Konflikt aufgelöst, ohne fremde Änderungen zu verwerfen; ist
+das nicht eindeutig möglich, wird lokal committet, weitergearbeitet und der Konflikt im Schlussbericht
+genannt. Nie einen halb fertigen Modellschritt pushen (Lauf gescheitert, Review offen).
 
-## Phase A0b – M1-Reparatur, falls nötig
+## Vorbedingung (prüfen, nicht fragen)
 
-Die Diagnose (`diagnostics.py`, `report.py`) muss nach jedem Schritt ihre vier Prüfungen bestehen: Preis =
-`predictions.csv`; Summe der Abregelung je Technologie ≈ `metrics.csv` (Abweichung nur durch die
-Begrenzung je Technologie); deutsche Energiebilanz geht in beiden Läufen auf (< 1 MW); keine Ausnahme.
-Schlägt eine Prüfung fehl, weil das **Werkzeug** die neue Modellstruktur nicht kennt (nicht weil das
-Modell falsch rechnet), wird das Werkzeug repariert. Erwartbare Fälle:
-- geänderte Konfiguration (A0) → Pfade/Netze unverändert, aber Offshore-Generatoren und Nachbarn neu;
-- aufgeteilte Generatoren (B3, B8) → Gruppierung nach `carrier`, nicht nach Namen;
-- die Senke aus B8 → eigener Träger (z. B. `curtailment sink`), in Mix und Energiebilanz als eigene
-  Zeile, **nicht** in der Abregelung (die bewertete Definition in `compute_metrics.py` bleibt unverändert);
-- negative Preise und Preisbänder ≤ 0 → Preisband-Grafik muss leere Bänder vertragen.
-Regeln: Die bewertete Definition (`scripts/backcast/compute_metrics.py`) wird **nie** geändert. Der
-M1-Baseline-Ordner bleibt unverändert (Werkzeug nur mit Zielordner aufrufen). Jede Reparatur: eigener
-Commit „M1 repair: …“ mit Grund, Review-Subagent, Vermerk in
-`workshop/interchange/2026-12-11_diagnostics/NOTES.md`.
+`git status` zeigt keine fremden, nicht committeten Änderungen in `workshop/calibration.py`, `config/`,
+`rules/`, `scripts/`, `workshop/wind_*` und den Diagnoseskripten. Sonst: nur A′ (Daten) ausführen,
+alles andere auslassen und im Bericht vermerken. Existiert `config/config.m2-wind.yaml` (Option B lief
+doch), gilt Entscheidung (b) aus M2c: dann mit dieser Datei als Ausgangspunkt.
 
-## Vorbedingung für Phase B (prüfen, nicht fragen)
+## Phase A – M2-Reparatur nach M2c
 
-`git status` darf in `workshop/calibration.py`, `config/`, `rules/`, `scripts/` und
-`workshop/interchange/2026-12-11_diagnostics/*.py` **keine fremden, nicht committeten Änderungen**
-zeigen (das wäre jemand anderes, der gerade daran arbeitet). Sonst: Phase A vollständig ausführen,
-Phase B auslassen und im Schlussbericht vermerken. Dasselbe, wenn `diagnostics.py` keinen Zielordner als
-Argument annimmt (`diagnostics.py <ordner>`).
+Ablauf, Optionen S0–S7, Regeln, Subagenten D1/D2 und Ausgaben **wie in `M2c_wind_timeseries.md`**, mit
+diesen Ergänzungen:
+- Der Methoden-Subagent legt vor S0 das Methodenblatt für S0–S8 fest (Formeln, Bereiche, Merkmale).
+- **S8 – Zeitreihen-Merkmale** (nach S5, vor S6; je Merkmal eine Option, Reihenfolge fest; jedes nur mit
+  physikalischer Form und höchstens 1–2 Parametern; das Gesamtbudget aus M2c gilt weiter):
+  1. *Schwankung:* gleitende Standardabweichung der Windgeschwindigkeit über 3 h am Knoten (Böigkeit,
+     räumliche Streuung eines Parks) → Abschlag bei hoher Schwankung (1 Parameter, ≥ 0).
+  2. *Rampe:* Änderung der Windgeschwindigkeit zur Vorstunde (Fronten; Anlagen und Prognose reagieren
+     verzögert) → Glättung der Leistung über eine kurze Zeitkonstante (1 Parameter, 0–3 h).
+  3. *Tagesgang der Stabilität:* Stunde des Tages × Jahreszeit als zwei Harmonische auf den
+     Scherungsexponenten (nachts stabiler, mehr Scherung), nur onshore (2 Parameter, Vorzeichen
+     physikalisch festgelegt).
+  4. *Jahresgang statt Stufen:* je eine Sinus- und Kosinus-Harmonische des Tages im Jahr statt der
+     Winter-/Sommer-Kurven aus S0 (2 Parameter); ersetzt S0 nur nach der Regel.
+  Richtungssektoren sind S4, Luftdichte ist S5 (nicht doppelt). Zentrierte Fenster sind erlaubt, weil
+  das Wetter der ganzen Woche vor dem Lösen bekannt ist; Fenster legt das Methodenblatt fest.
+- Nach Phase A: in `M2c_wind_timeseries.md` Status `done` mit Verweis auf den Ordner; in den M2-Notizen
+  Option B als „ersetzt durch M2c“ markieren; Option C (Januar nach M4/M5 erneut bewerten) bleibt offen.
 
-## Phase A – Daten (keine Modelländerung; parallel durch Daten-Subagenten, siehe 0b)
+## Phase A′ – Daten für M4, M5, M3 und Validierung (parallel zu A)
 
-Ordner: `workshop/interchange/2026-12-11_heat-demand/`, `…_ntc/`, `…_res-marketing/`, `…_plant-costs/`.
+Daten-Subagenten, Zielordner je Teil, Parameter-Schema `group, item, quantity, value, low, high, unit,
+season, source, retrieved, status`. Der Orchestrator prüft und committet je Ordner (0e).
 
-**A1 Brennstoff- und CO2-Preise** (`…_plant-costs/fuel_prices_2025.csv`: `month, carrier, eur_per_mwh_th,
-source, status`; Monate Dez. 2024 bis Dez. 2025):
-- Erdgas: World Bank Commodity Price Data (Pink Sheet, monatlich) „Natural gas, Europe“ in USD/MMBtu →
-  EUR/MWh_th (Kurs: EZB-Referenzkurs Monatsmittel; 1 MMBtu = 0,29307 MWh).
-- Steinkohle: World Bank „Coal, South African“ USD/t → EUR/MWh_th (Heizwert 25,1 GJ/t = 6,97 MWh/t).
-  Ersatz: „Coal, Australian“.
-- CO2: EUA-Monatsmittel aus einer öffentlichen Quelle (z. B. Ember Carbon Price Viewer, Instrat). Ersatz:
-  74 EUR/t konstant (Wert der Baseline), `status = derived`.
-- Braunkohle: variable Brennstoffkosten aus Literatur/Studien zum deutschen Strommarkt (Spanne, Mitte).
-  Ersatz: 7,94 EUR/MWh_th der Kostendatenbank, `status = derived`.
-- Öl: World Bank „Crude oil, Brent“ → EUR/MWh_th. Biomasse bleibt beim Wert der Kostendatenbank.
+- **D3 Brennstoff und CO2** (`…_plant-costs/fuel_prices_2025.csv`, Monate Dez. 2024–Dez. 2025): Erdgas
+  World Bank „Natural gas, Europe“ USD/MMBtu → EUR/MWh_th (EZB-Monatskurs; 1 MMBtu = 0,29307 MWh);
+  Steinkohle World Bank „Coal, South African“ (Ersatz „Australian“) USD/t → EUR/MWh_th (Heizwert
+  25,1 GJ/t); Öl „Crude oil, Brent“; CO2 EUA-Monatsmittel aus öffentlicher Quelle (Ersatz 74 EUR/t,
+  Baseline); Braunkohle variable Brennstoffkosten aus Literatur (Ersatz 7,94 EUR/MWh_th).
+- **D4 Wärme** (`…_heat-demand/`, Ergebnis `workshop/heat_index_2025.csv`, 8760 h): Open-Meteo
+  Historical API, `temperature_2m`, 2025, zwölf Großstädte mit festen Gewichten (Mio. Einwohner: Berlin
+  3.7, Hamburg 1.9, München 1.5, Köln 1.1, Frankfurt 0.77, Stuttgart 0.63, Düsseldorf 0.63, Leipzig
+  0.62, Dortmund 0.59, Essen 0.58, Hannover 0.55, Nürnberg 0.53); Tagesmittel geglättet
+  1/0.5/0.25/0.125; `max(0, 15 − T)`; Tagesform `data/heat_load_profile_BDEW.csv`; Warmwasser 15 % des
+  Winter-Spitzenwerts; normiert 0..1.
+- **D5 Kraftwerksparameter** (`…_heat-demand/plant_parameters.csv`): KWK-Anteil je Träger (BNetzA
+  Kraftwerksliste → AGEB/Destatis → Ersatz `Set == 'CHP'` aus `powerplants.csv` als `derived`, mit
+  Vermerk „überschätzt“); Mindestlast je Träger (Literatur; Ersatz `data/unit_commitment.csv`);
+  saisonale Verfügbarkeit; Biomasse-Volllaststunden 2024.
+- **D6 Handelskapazitäten** (`…_ntc/ntc_seasonal.csv`, `ntc_vs_model.csv`): Grenzen AT, BE, CH, CZ, DK,
+  FR, LU, NL, PL, beide Richtungen, Winter (Okt.–März) und Sommer (Apr.–Sep., Daten nur Apr.–Aug.);
+  Quellen in dieser Reihenfolge: ENTSO-E Transparency ohne Schlüssel, ÜNB-Veröffentlichungen, JAO
+  (Median der Monate), ENTSO-E/ACER-Berichte; `s_max_pu = 0.7 · min(1, NTC_min / Modell)` je Grenze und
+  Saison (Modell GW: CH 14.0, NL 9.5, AT 7.0, DK 5.6, PL 4.9, CZ 4.8, FR 4.4, LU 2.8, BE 1.0).
+- **D7 Vermarktung der Erneuerbaren** (`…_res-marketing/res_marketing.csv`): Anteil feste Vergütung vs.
+  Direktvermarktung je Technologie; Marktprämien 2025 (Marktwerte ohne September) als Spanne;
+  Solarspitzengesetz; Redispatch 2.0 Mindestfaktor (EE 10) und typische Kosten konventionellen
+  Redispatchs → `C_REDISP`.
+- **D8 Validierungspreise** (`…_validation/`): Day-Ahead-Preise DE-LU der vier Validierungswochen
+  (0d), stündlich UTC, mit Sperre gegen September.
 
-**A2 Wärmeindex** (`…_heat-demand/`, Ergebnis `workshop/heat_index_2025.csv`: `time_utc, temperature_c,
-heat_index`, 8760 Zeilen):
-- Open-Meteo Historical API (`archive-api.open-meteo.com`, kein Schlüssel), `temperature_2m`, stündlich,
-  UTC, 2025. Ersatz: DWD CDC Stationsdaten. Städte (Gewicht Mio. Einwohner): Berlin 3.7, Hamburg 1.9,
-  München 1.5, Köln 1.1, Frankfurt 0.77, Stuttgart 0.63, Düsseldorf 0.63, Leipzig 0.62, Dortmund 0.59,
-  Essen 0.58, Hannover 0.55, Nürnberg 0.53.
-- Tagesmittel geglättet mit Gewichten 1, 0.5, 0.25, 0.125 (normiert); `h = max(0, 15 − T)`; Tagesform aus
-  `data/heat_load_profile_BDEW.csv` (Spalten `residential space weekday/weekend`); Warmwasser-Grundlast
-  15 % des Winter-Spitzenwerts; Normierung auf 0..1 über das Jahr.
+## Phase A″ – M1-Reparatur, falls nötig
 
-**A3 Kraftwerksparameter** (`…_heat-demand/plant_parameters.csv`, Schema Regel 10):
-- KWK-Anteil der Leistung je Träger (Braunkohle, Steinkohle, Erdgas, Biomasse, Abfall): BNetzA
-  Kraftwerksliste → AGEB/Destatis → Ersatz `Set == 'CHP'` aus `powerplants.csv` mit `status = derived`
-  und dem Vermerk, dass dieses Flag überschätzt.
-- Mindestlast je Träger (Literatur); Ersatz: `data/unit_commitment.csv`, `status = derived`.
-- Saisonale Verfügbarkeit je Träger (Winter, Sommer) aus Literatur; Ersatz: `not_found`.
-- Biomasse-Volllaststunden 2024 (AGEB oder Energy-Charts Jahreswerte).
-
-**A4 Handelskapazitäten** (`…_ntc/ntc_seasonal.csv`: `border, direction, season, mw, low, high, method,
-source, retrieved, status`): Grenzen AT, BE, CH, CZ, DK, FR, LU, NL, PL, beide Richtungen.
-Quellen: (1) ENTSO-E Transparency „Forecasted Transfer Capacities“, nur ohne Schlüssel; (2) ÜNB-
-Veröffentlichungen; (3) JAO Publication Tool (Core-Grenzen: Median der Monate der Saison); (4) ENTSO-E/
-ACER-Berichte. Saisons: Winter Okt.–März, Sommer Apr.–Sep., für Sommer nur Apr.–Aug. 2025 verwenden.
-Dazu `ntc_vs_model.csv` mit `s_max_pu = 0.7 · min(1, NTC_min / Modell)` je Grenze und Saison
-(`NTC_min` = kleinere Richtung; Modellkapazität GW: CH 14.0, NL 9.5, AT 7.0, DK 5.6, PL 4.9, CZ 4.8,
-FR 4.4, LU 2.8, BE 1.0).
-
-**A5 Vermarktung der Erneuerbaren** (`…_res-marketing/res_marketing.csv`): Anteil feste Vergütung vs.
-Direktvermarktung je Technologie; mittlere Marktprämie 2025 (Marktwerte ohne September) als Spanne;
-Solarspitzengesetz; Redispatch 2.0 Mindestfaktor (EE 10) und typische Kosten konventionellen
-Redispatchs → `C_REDISP`.
-
-Je Ordner NOTES.md (Frage, was getan, Ergebnis, Entscheidungen, Lücken, Dateien), ein Commit je Ordner.
+Nach jedem Modellschritt muss die Diagnose (`diagnostics.py <ordner>`, `report.py <ordner>`, **nie**
+ohne Zielordner) ihre Prüfungen bestehen: Preis = `predictions.csv`; Summe der Abregelung je
+Technologie ≈ `metrics.csv`; deutsche Energiebilanz geht in beiden Läufen auf (< 1 MW). Schlägt eine
+fehl, weil das **Werkzeug** die neue Struktur nicht kennt, wird das Werkzeug repariert. Erwartbar:
+neue Verfügbarkeitsdatei (A), aufgeteilte Generatoren (B3, B8; nach `carrier` gruppieren), die Senke aus
+B8 (eigener Träger, in Mix und Bilanz, nicht in der Abregelung), leere oder negative Preisbänder.
+`scripts/backcast/compute_metrics.py` wird **nie** geändert; der M1-Baseline-Ordner bleibt unverändert.
+Jede Reparatur: eigener Commit „M1 repair: …“, Review, Vermerk in der M1-NOTES.md.
 
 ## Phase B – Modellschritte (Reihenfolge fest)
 
-**B0 Diagnose nach jedem Schritt:** `pixi run python workshop/interchange/2026-12-11_diagnostics/
-diagnostics.py <schrittordner>` und `report.py <schrittordner>`. **Nie** ohne Zielordner aufrufen, sonst
-wird der Baseline-Bericht von M1 überschrieben. In NOTES.md: Scores vorher/nachher, Abregelung nach
-Technologie, Erzeugung je Preisband, Lastabwurf.
+Konstanten oben in `workshop/calibration.py` mit Quelle; jede Änderung eine eigene Funktion; bestehende
+Funktionen (M2, M2c) bleiben. Alle Dateien, die `calibrate()` liest, in `backcast: calibration_data`.
+„Alternativen“ werden nach 0d in der angegebenen Reihenfolge entschieden.
 
-Alle Konstanten stehen oben in `workshop/calibration.py` mit Quelle im Kommentar; jede Änderung als
-eigene Funktion, aufgerufen in `calibrate()`. Bestehende Funktionen (M2) bleiben unverändert.
-
-| Schritt | Änderung (fest entschieden) | Ersatzregel |
+| Schritt | Änderung | Alternativen (Reihenfolge) / Ersatzregel |
 |---|---|---|
-| **B1 M3b** | Netzlauf: deutsche Solar-Generatoren `marginal_cost = −1000` (letztes Mittel). Marktlauf unverändert. | Bei numerischen Problemen −200. |
-| **B2 M4.1 Preise** | `marginal_cost` aller thermischen Generatoren (alle Länder) neu: `fuel/eff + VOM + CO2 · intensity/eff`, VOM und Intensität aus `resources/de-backcast-2025/costs_2025_processed.csv`, eigene Effizienz je Generator. **Preise des Vormonats** der Woche (Woche im Januar → Dezember-Werte; Testwoche → August-Werte); so ist jeder Wert vor der Auktion bekannt. | Fehlt ein Preis: Wert der Kostendatenbank. |
-| **B3 M4.1 Kostenstufen** | Je deutschem Knoten: Braunkohle und Steinkohle in die Anlagen am Knoten aufteilen (`powerplants.csv`, Spalte `bus`, Anlagen ≥ 50 MW, Rest in eine Sammelanlage); Gas (GuD) bei ≥ 3 Anlagen am Knoten in 3 Wirkungsgrad-Klassen (Terzile). Summe `p_nom` je Knoten und Träger bleibt; Anteile proportional zur Anlagenleistung; eigene Effizienz und Kosten wie B2. | Ohne Anlagendaten am Knoten: Generator bleibt. |
-| **B4 M5 Grenzen** | `s_max_pu` aller Leitungen einer deutschen Grenze = Wert aus `ntc_vs_model.csv` für die Saison der Woche (Okt.–März Winter, sonst Sommer); DC-Verbindung nach BE: `p_max_pu`, `p_min_pu` entsprechend. Beide Läufe. Innere Leitungen bleiben 0,7. | Grenze ohne Wert: bleibt 0,7. |
-| **B5 M4 Verfügbarkeit** | Deutsche thermische Generatoren: `p_max_pu` × saisonale Verfügbarkeit (A3); Biomasse: `p_max_pu = Volllaststunden / 8760`. | Fehlender Wert: unverändert. |
-| **B6 M4 KWK-Mindestbetrieb** | `p_min_pu(t) = KWK-Anteil × Mindestlast × heat_index(t)`, je Träger, höchstens `p_max_pu`; beide Läufe. | Fehlender KWK-Anteil: Schritt für diesen Träger auslassen. |
-| **B7 M4 Braunkohle-Boden** | `p_min_pu = max(p_min_pu, Mindestlast_Braunkohle × p_max_pu)` für deutsche Braunkohle; als Übergang bis M6 markiert. | — |
-| **B8 M3a** | Marktlauf und Netzlauf: deutsche Wind- und Solar-Generatoren in einen Teil fester Vergütung (`p_min_pu = p_max_pu`) und einen Teil Direktvermarktung (`marginal_cost = −Marktprämie`, Mitte der Spanne) aufteilen, nach Anteilen aus A5. Je deutschem Knoten eine „Abregelung als letztes Mittel“ (Generator mit `p_max_pu = 0`, `p_min_pu = −1`, `p_nom` = Wind+Solar am Knoten, `marginal_cost = −500`: bei Aufnahme (`p < 0`) kostet jede MWh 500 EUR, die Senke wirkt also erst bei einem Preis von −500 EUR/MWh). Solar-Regel aus B1 bleibt. | Fehlen Anteile oder Prämien: Schritt auslassen. |
-| **B9 M3 3b Wind** | Netzlauf: deutsche Wind-Generatoren `marginal_cost = −C_REDISP` (A5). | Fehlt `C_REDISP`: auslassen. |
+| **B1 M3b** | Netzlauf: deutsche Solar-Generatoren `marginal_cost = −1000` (letztes Mittel); Marktlauf unverändert | Ersatz bei numerischen Problemen: −200 |
+| **B2 M4.1 Preise** | `marginal_cost` aller thermischen Generatoren (alle Länder) = `fuel/eff + VOM + CO2 · Intensität/eff`; VOM und Intensität aus `costs_2025_processed.csv`, Effizienz je Generator; **Preise des Vormonats** der Woche (Testwoche → August) | fehlender Preis: Kostendatenbank |
+| **B3 M4.1 Kostenstufen** | deutsche Braunkohle, Steinkohle, GuD je Knoten aufteilen; Summe `p_nom` bleibt, eigene Effizienz und Kosten wie B2 | Alternativen: (1) drei Wirkungsgrad-Klassen je Knoten (Terzile der Anlagen ≥ 50 MW), (2) eine Teilanlage je Anlage ≥ 50 MW plus Sammelanlage. Ohne Anlagendaten: unverändert |
+| **B4 M5 Grenzen** | `s_max_pu` aller Leitungen einer deutschen Grenze aus `ntc_vs_model.csv` für die Saison der Woche; DC nach BE `p_max_pu`/`p_min_pu` entsprechend; innere Leitungen 0,7 | Grenze ohne Wert: 0,7 |
+| **B5 M4 Verfügbarkeit** | deutsche Thermik `p_max_pu` × saisonale Verfügbarkeit; Biomasse `p_max_pu` = Volllaststunden/8760 | fehlender Wert: unverändert |
+| **B6 M4 KWK-Mindestbetrieb** | `p_min_pu(t) = KWK-Anteil × Mindestlast × Wärmefaktor(t)`, je Träger, höchstens `p_max_pu`, beide Läufe | Alternativen für den Wärmefaktor: (1) `heat_index(t)`, (2) konstanter Winter-/Sommerwert (Mittel des Index je Saison). Fehlender KWK-Anteil: Träger auslassen |
+| **B7 M4 Braunkohle-Boden** | `p_min_pu = max(p_min_pu, Mindestlast_Braunkohle × p_max_pu)`; als Übergang bis M6 markiert | — |
+| **B8 M3a** | deutsche Wind- und Solar-Generatoren in festen Vergütungsanteil (`p_min_pu = p_max_pu`) und Direktvermarktung (`marginal_cost = −Marktprämie`, Mitte der Spanne) aufteilen; je deutschem Knoten eine Senke (`p_max_pu = 0`, `p_min_pu = −1`, `p_nom` = Wind+Solar am Knoten, `marginal_cost = −500`: jede aufgenommene MWh kostet 500 EUR, wirkt also erst bei −500 EUR/MWh); B1 bleibt | fehlende Anteile oder Prämien: auslassen |
+| **B9 M3 3b Wind** | Netzlauf: deutsche Wind-Generatoren `marginal_cost = −C_REDISP` | fehlt `C_REDISP`: auslassen |
 
-Prüfungen nach jedem Schritt (in NOTES.md, nicht als Stellschraube): Lastabwurf, Energiebilanz,
-negative Preisstunden, Nutzung der Senke aus B8 (Energie je Woche).
+Nach jedem Schritt zusätzlich berichten (nicht entscheiden): Lastabwurf, Energiebilanz, negative
+Preisstunden (Training und Validierung), Nutzung der Senke (B8), Erzeugung je Preisband.
 
 ## Abschluss
 
-0. Reihenfolge des ganzen Laufs: A0.1 → A0.2 (Daten-Subagenten A1–A5 laufen parallel dazu) → A0b
-   nach Bedarf → B1 … B9.
-1. Punktetabelle in `workshop/plan/README.md` hat eine Zeile je ausgeführtem Schritt; Statusspalten der
-   betroffenen Schritte aktualisiert (`done`, `teilweise`, `ausgelassen: Grund`).
-2. Ein zusammenfassendes `workshop/interchange/<datum>_autonomous-run/NOTES.md`: Tabelle aller Schritte
-   (ausgeführt / zurückgenommen / ausgelassen, Grund), Scores nach jedem Schritt, alle Entscheidungen,
-   alle Lücken, was für M6 und M7 offen bleibt.
-3. Commit, `git pull --rebase --autostash`, Push.
-4. Schlussbericht im Chat mit denselben Punkten. Keine Rückfrage.
+1. Reihenfolge des Laufs: Vorbedingung → A (mit A′ parallel) → A″ nach Bedarf → B1 … B9; Commits und
+   Pushes laufend nach 0e.
+2. Punktetabelle in `workshop/plan/README.md`: eine Zeile je ausgeführtem Schritt, mit Spalte für den
+   mittleren Preisfehler der Validierungswochen; Statusspalten aktualisiert.
+3. Gesamtbericht des Dokumentations-Subagenten in `workshop/interchange/<datum>_autonomous-run/`:
+   `NOTES.md` (Tabelle aller Schritte und Optionen: angenommen / verworfen / ausgelassen, Regel und
+   Zahlen; Scores Training und Validierung nach jedem Schritt; was für M6 und M7 offen bleibt) und
+   `BERICHT.md` auf Deutsch mit der Storyline des M1-Berichts (Ausgangslage → was geändert wurde und
+   warum → Wirkung → offene Punkte), Grafiken aus den Diagnoseordnern; `assumptions.csv` vollständig.
+4. Letzter Commit und Push; Schlussbericht im Chat mit denselben Punkten, keine Frage.
 
 ## Fertig, wenn
-Phase A0: A0.1 und A0.2 ausgeführt oder nach der Annahme-Regel zurückgenommen, jeweils mit
-Score-Zeile und Diagnose; Phase A0b: alle Diagnose-Prüfungen nach jedem Schritt bestanden.
-Phase A: vier Datenordner mit CSV (Quelle oder `not_found` je Zeile) und NOTES.md gepusht, Wärmeindex
-mit 8760 Stunden. Phase B: jeder Schritt B1–B9 ausgeführt, zurückgenommen oder mit Grund ausgelassen;
-jede ausgeführte Änderung mit Score-Zeile, Diagnose-Ordner und Commit; der M1-Baseline-Ordner unverändert.
+- A: jede Option S0–S8 hat eine Bewertung und eine Entscheidung nach der Regel; S7 berichtet; Parameter
+  in ihren Bereichen; Budget eingehalten.
+- A′: Datenordner mit Quelle oder `not_found` je Zeile, Wärmeindex 8760 h, Validierungspreise vorhanden.
+- B: jeder Schritt ausgeführt, zurückgenommen oder begründet ausgelassen; jede Änderung mit Score-Zeile,
+  Validierungswerten, Diagnose, Review und Commit.
+- Jede fertige Einheit gepusht (0e); Methodenblätter vor den Ergebnissen gepusht; Annahmen-Register
+  vollständig; M1-Baseline unverändert.
