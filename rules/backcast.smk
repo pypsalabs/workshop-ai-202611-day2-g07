@@ -8,7 +8,8 @@
 # them against observed day-ahead prices and TSO-ordered curtailment.
 #
 #   composed_2025.nc --adjust_fleet--> backcast_2025.nc
-#     --solve_week--> weeks/{week}/solved_{grid,market}.nc
+#     --solve_week--> weeks/{week}/solved_market.nc
+#     --solve_week--> weeks/{week}/solved_grid.nc (redispatch of the market run)
 #     --backcast_metrics--> weeks/{week}/{predictions,metrics}.csv, comparison.png
 #   test week --backcast_test--> workshop/submission/{test_week}.csv (handed in)
 #
@@ -52,6 +53,14 @@ rule adjust_fleet:
         scripts("backcast/adjust_fleet.py")
 
 
+def backcast_market_result(w):
+    """The grid run redispatches the solved market run of the same week."""
+    rd = config_provider("backcast", "redispatch", default={})(w)
+    if w.variant != "grid" or not rd.get("enable", False):
+        return []
+    return BACKCAST_DIR + f"weeks/{w.week}/solved_market.nc"
+
+
 rule solve_week:
     input:
         network=resources(f"networks/backcast_{BACKCAST_HORIZON}.nc"),
@@ -59,6 +68,7 @@ rule solve_week:
         # data files read by calibrate(): listed here so that a change reruns the solves
         calibration_data=config_provider("backcast", "calibration_data", default=[]),
         custom_extra_functionality=input_custom_extra_functionality,
+        market=backcast_market_result,
     output:
         network=BACKCAST_DIR + "weeks/{week}/solved_{variant}.nc",
     log:
@@ -74,6 +84,7 @@ rule solve_week:
         timezone=config_provider("backcast", "timezone"),
         price_zone=config_provider("backcast", "price_zone"),
         load_shedding_cost=config_provider("backcast", "load_shedding_cost"),
+        redispatch=config_provider("backcast", "redispatch", default={}),
         solving=config_provider("solving"),
     message:
         "Solving the week of {wildcards.week} ({wildcards.variant})"

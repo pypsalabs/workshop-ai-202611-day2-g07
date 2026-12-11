@@ -10,12 +10,21 @@ levels at the start of the week are not arbitrary; they are not scored.
 
 Two variants (wildcard ``variant``):
 
-``grid``
-    The network as built, with every line limit.
 ``market``
-    The same network, but the countries in ``backcast: price_zone`` are merged
-    into one price zone: all lines inside the zone are replaced by links of
-    unlimited capacity. This is what the day-ahead market sees.
+    The countries in ``backcast: price_zone`` are merged into one price zone:
+    all lines inside the zone are replaced by links of unlimited capacity.
+    This is what the day-ahead market sees.
+``grid``
+    With ``backcast: redispatch: enable``, a redispatch of the solved market
+    run, as transmission operators do it: generators outside the price zone,
+    links that leave it and all storage units keep their market schedule;
+    plants inside the zone may deviate at their marginal cost, renewables only
+    at an extra cost per carrier (``curtailment_cost``). Injections abroad may
+    still change at ``countertrade_cost``, so that every market result can be
+    redispatched. Lines that do not touch the zone have no limit: congestion
+    abroad is not what German operators redispatch.
+    Without ``redispatch: enable``: the network as built, with every line
+    limit, solved on its own.
 
 Before the solve, ``calibrate(n, variant, config)`` from the file named in
 ``backcast: calibration`` is applied (default ``workshop/calibration.py``).
@@ -32,6 +41,7 @@ from pathlib import Path
 
 import pandas as pd
 import pypsa
+import xarray as xr
 
 from scripts._helpers import configure_logging, set_scenario_config
 from scripts.backcast.common import week_window
@@ -117,6 +127,86 @@ def merge_price_zone(n: pypsa.Network, countries: list[str]) -> None:
     )
 
 
+def apply_redispatch(n: pypsa.Network, market: pypsa.Network, price_zone: list[str], rd: dict):
+    """
+    Set up the grid run as a redispatch of the solved market run `market`.
+
+    Returns a function of the linopy model that holds the storage units to
+    their market schedule.
+    """
+    in_zone = n.buses.country.isin(price_zone)
+    if not market.snapshots.equals(n.snapshots):
+        raise ValueError("Market and grid run cover different snapshots.")
+    missing = n.generators.index.difference(market.generators.index)
+    if not missing.empty:
+        raise ValueError(f"Generators missing in the market run: {list(missing[:5])}")
+
+    # generators outside the zone: market schedule
+    gens = n.generators.index[~n.generators.bus.map(in_zone)]
+    pu = (market.generators_t.p[gens] / n.generators.p_nom[gens]).fillna(0.0)
+    for attr in ("p_max_pu", "p_min_pu"):
+        df = n.generators_t[attr].drop(columns=gens, errors="ignore")
+        n.generators_t[attr] = pd.concat([df, pu], axis=1)
+
+    # links that leave the zone or lie outside it (HVDC): market schedule
+    links = n.links.index[
+        ~(n.links.bus0.map(in_zone) & n.links.bus1.map(in_zone))
+        & n.links.index.isin(market.links.index)
+    ]
+    pu = (market.links_t.p0[links] / n.links.p_nom[links]).fillna(0.0)
+    for attr in ("p_max_pu", "p_min_pu"):
+        df = n.links_t[attr].drop(columns=links, errors="ignore")
+        n.links_t[attr] = pd.concat([df, pu], axis=1)
+
+    # renewables in the zone: reducing them costs extra, per carrier
+    cost = pd.Series(rd["curtailment_cost"], dtype=float)
+    res = n.generators.index[
+        n.generators.bus.map(in_zone) & n.generators.carrier.isin(cost.index)
+    ]
+    extra = n.generators.carrier[res].map(cost)
+    n.generators.loc[res, "marginal_cost"] -= extra
+    timevarying = n.generators_t.marginal_cost.columns.intersection(res)
+    if not timevarying.empty:
+        n.generators_t.marginal_cost[timevarying] -= extra[timevarying]
+
+    # countertrading abroad: last resort before load shedding
+    abroad = n.buses.index[~in_zone & (n.buses.carrier == "AC")]
+    if "countertrade" not in n.carriers.index:
+        n.add("Carrier", "countertrade")
+    ct = rd["countertrade_cost"]
+    n.add("Generator", abroad, suffix=" countertrade up", bus=abroad, carrier="countertrade",
+          p_nom=1e5, marginal_cost=ct)
+    n.add("Generator", abroad, suffix=" countertrade down", bus=abroad, carrier="countertrade",
+          p_nom=1e5, p_min_pu=-1.0, p_max_pu=0.0, marginal_cost=-ct)
+
+    # congestion abroad is not redispatched by German operators
+    outside = n.lines.index[~n.lines.bus0.map(in_zone) & ~n.lines.bus1.map(in_zone)]
+    n.lines.loc[outside, "s_max_pu"] = 1e3
+
+    logger.info(
+        f"Redispatch of the market run: {len(gens)} generators and {len(links)} links "
+        f"held to their market schedule; extra curtailment cost on {len(res)} "
+        f"renewable generators in the zone: {cost.to_dict()} EUR/MWh."
+    )
+
+    storage = n.storage_units.index.intersection(market.storage_units.index)
+    schedule = market.storage_units_t.p[storage]
+
+    def add_constraints(m, snapshots):
+        if storage.empty:
+            return
+        target = xr.DataArray(
+            schedule.loc[snapshots].values,
+            coords={"snapshot": snapshots, "name": storage},
+            dims=["snapshot", "name"],
+        )
+        d = m.variables["StorageUnit-p_dispatch"].sel(name=storage)
+        s = m.variables["StorageUnit-p_store"].sel(name=storage)
+        m.add_constraints(d - s == target, name="StorageUnit-market-schedule")
+
+    return add_constraints
+
+
 def load_function(path: str, name: str):
     """Load the function `name` from the Python file at `path`."""
     spec = importlib.util.spec_from_file_location(Path(path).stem, path)
@@ -144,8 +234,14 @@ if __name__ == "__main__":
         calibrate = load_function(snakemake.input.calibration, "calibrate")
         calibrate(n, variant, snakemake.config)
     drop_unused(n)
+    extra_constraints = []
     if variant == "market":
         merge_price_zone(n, params.price_zone)
+    elif snakemake.input.market:
+        market = pypsa.Network(snakemake.input.market)
+        extra_constraints.append(
+            apply_redispatch(n, market, params.price_zone, params.redispatch)
+        )
 
     hook = (
         load_function(
@@ -158,6 +254,8 @@ if __name__ == "__main__":
     def extra_functionality(n, snapshots):
         if hook is not None:
             hook(n, snapshots, snakemake)
+        for add in extra_constraints:
+            add(n.model, snapshots)
 
     solver_name = solving["solver"]["name"]
     solver_options = solving["solver_options"][solving["solver"]["options"]]

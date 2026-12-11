@@ -19,7 +19,7 @@ Steps in the order they are carried out (file names keep their original numbers)
 | 2 | M4.1 | [M4_1_costs.md](M4_1_costs.md) | Running costs: published 2025 fuel and CO2 prices, cost spread within a node (part 4c of M4) | **next, ready to start** (after the M2 follow-up is committed) |
 | 2b | M3b | [M3b_solar_redispatch.md](M3b_solar_redispatch.md) | No grid-caused solar curtailment (grid run only; part of M3, independent of M4/M5) | **ready**; before or after M4.1, one change at a time |
 | 2c | M4 rest | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Availability (incl. biomass), CHP must-run from heat demand, transitional lignite floor | open; needs D4 |
-| 3 | M5 | [M5_borders.md](M5_borders.md) | Seasonal published NTC per border as `s_max_pu`; export limit at high renewables | open; needs D5 |
+| 3 | M5 | [M5_borders.md](M5_borders.md) | Seasonal published NTC per border as `s_max_pu` (**market run only**, since C2); export limit at high renewables | open; needs D5 |
 | 3b | M5b | [M5b_flowbased.md](M5b_flowbased.md) | Flow-based market coupling: third model with zonal PTDF from the nodal PTDF and GSK from the market results; RAM, minRAM, CNEC; compare with the NTC market on validation weeks, then adopt by group decision | idea, planned (changes the shared workflow) |
 | 4 | M3 rest | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids (3a); wind redispatch cost (3b) | open; needs D3 |
 | 5 | M6 | [M6_unit_commitment.md](M6_unit_commitment.md) | Unit commitment (replaces the transitional lignite floor) | open |
@@ -50,6 +50,7 @@ table below. One change at a time, one commit per change.
 | AUTO start (= M2.3), validation weeks solved | 25.6 | 19.6 | 43.8 | 29.8 | 0 | 21.8 | `autonomous-run/val/00_start`; val. neg.-price h model 0 vs obs 59 |
 | B1 M3b: no grid-caused solar curtailment (grid run, solar −1000 EUR/MWh) | 25.6 | 19.6 | 44.1 | 23.1 | 0 | – | grid solar curtailment Jun 175→0 GWh, wind 207→309 GWh; load shedding unchanged (605 MWh Jan) |
 | C1: no line losses in the backcast solves (`transmission_losses: 0`) | 25.8 | 19.6 | 43.4 | 26.8 | 0 | – | load already contains losses, market run has none inside DE; Jun curtailment 390 GWh (obs 230) |
+| C2: grid run = redispatch of the market run; B1 moved into it (solar +1000, wind/ror/biomass +300 EUR/MWh extra curtailment cost) | 25.8 | 19.6 | 13.7 | 67.6 | 0 | – | Jan 227 vs 322 GWh (corr. 0.91); Jun 701 vs 230 GWh, solar 0; countertrade Jan 0.3, **Jun 1.4 TWh**: market run loads all border lines at once, needs M5 trade limits (market run only, see M5_borders.md) |
 
 ## Rules that hold for every step
 

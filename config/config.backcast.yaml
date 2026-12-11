@@ -111,6 +111,33 @@ backcast:
   calibration_data: # files calibrate() reads; a change reruns the solves
   - workshop/wind_calibration.csv
   observed_dir: data/backcast/observed
+  # Grid run as a redispatch of the market run, as transmission operators do
+  # it (scripts/backcast/solve_week.py): generators outside DE-LU, links that
+  # leave the zone and all storage keep their market schedule; plants inside
+  # the zone may deviate at their marginal cost, renewables at an extra cost.
+  redispatch:
+    enable: true
+    # Extra cost, EUR/MWh, of reducing a renewable in DE-LU below its market
+    # dispatch. Wind, run-of-river, biomass: Redispatch 2.0 (BNetzA
+    # BK6-20-059) cuts renewables only if that is at least 10 times as
+    # effective as cutting a conventional plant (Mindestfaktor 10); 10 x
+    # about 30 EUR/MWh, a typical cost of one conventional redispatch pair.
+    # Solar: group decision after M1, TSOs do not curtail solar (it is
+    # curtailed by DSOs, not in the observed series); 1000 as in B1 (M3b),
+    # so solar goes last. Assumptions, not fitted to the training weeks.
+    curtailment_cost:
+      onwind: 300
+      offwind-ac: 300
+      offwind-dc: 300
+      offwind-float: 300
+      ror: 300
+      biomass: 300
+      solar: 1000
+      solar-hsat: 1000
+    # Cost, EUR/MWh, of changing injections abroad (countertrading); last
+    # resort before load shedding, keeps the grid run feasible when market
+    # flows do not fit the physical grid.
+    countertrade_cost: 500
   fleet_reference: data/backcast/fleet_2025_reference.csv
   # GW per country and technology group (groups: scripts/backcast/common.py).
   # Existing capacity is scaled to these totals; the model's spatial
