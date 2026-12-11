@@ -1,0 +1,17 @@
+@font-face { font-family: "Libre Franklin"; font-weight: 400; src: url("../../../plotstyle/fonts/LibreFranklin-Regular.ttf"); }
+@font-face { font-family: "Libre Franklin"; font-weight: 600; src: url("../../../plotstyle/fonts/LibreFranklin-SemiBold.ttf"); }
+@font-face { font-family: "Libre Franklin"; font-weight: 700; src: url("../../../plotstyle/fonts/LibreFranklin-Bold.ttf"); }
+body { font-family: "Libre Franklin", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif; color: #222222;
+       max-width: 960px; margin: 2.5em auto; padding: 0 1.5em; line-height: 1.5; font-size: 15px; background: #fff; }
+h1 { font-size: 1.7em; font-weight: 700; margin-bottom: 0.2em; }
+h2 { font-size: 1.25em; font-weight: 700; margin-top: 2.2em; border-bottom: 0.8px solid #222222; padding-bottom: 0.2em; }
+h3 { font-size: 1.05em; font-weight: 600; margin-top: 1.6em; color: #333333; }
+img { width: 100%; height: auto; margin: 0.8em 0 1.2em; }
+table { border-collapse: collapse; margin: 0.8em 0 1.2em; font-size: 0.92em; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; border-bottom: 0.8px solid #222222; padding: 0.35em 0.8em 0.35em 0; }
+td { border-bottom: 0.5px solid #dcdcdc; padding: 0.3em 0.8em 0.3em 0; }
+code { font-size: 0.88em; background: #f4f4f4; padding: 0.05em 0.3em; border-radius: 3px; }
+pre { background: #f4f4f4; padding: 0.7em 1em; border-radius: 4px; overflow-x: auto; }
+a { color: #0072B2; }
+strong { font-weight: 600; }
+@media print { body { max-width: none; font-size: 11pt; } h2 { page-break-after: avoid; } img { page-break-inside: avoid; } }

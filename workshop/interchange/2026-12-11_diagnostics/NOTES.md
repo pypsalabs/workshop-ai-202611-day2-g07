@@ -79,3 +79,10 @@ What this shows, for the later steps:
   the model to the training weeks (overfitting).
 - The Luxembourg panel of the market run shows the copper-link flow inside the price zone. The
   observed commercial DE–LU exchange is not zero, so it is not directly comparable.
+
+**Report as one file** (all figures and fonts embedded, ~7 MB, opens in any browser, print to PDF from
+there; not committed, rebuild after `report.py`):
+
+    cd workshop/interchange/2026-12-11_diagnostics && pandoc REPORT.md -f gfm -t html5 --standalone \
+      --embed-resources --css report/report.css --resource-path=. \
+      --metadata pagetitle="M1 report" -o REPORT.html
