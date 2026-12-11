@@ -1,4 +1,7 @@
-# M4 – Plant unavailability and heat-dependent must-run floors
+# M4 – Plant costs, unavailability and must-run floors
+
+Run order: 2nd, right after M2. Sub-steps in this order, each its own run and score row:
+**4c costs → 4a availability → 4b CHP must-run → 4d lignite floor.**
 
 ## Goal
 Thermal plants are always fully available and never forced to run in the baseline. In reality
@@ -46,15 +49,26 @@ plants must run when heat is needed (more surplus, negative prices, curtailment 
   use whichever is higher.
 
 ## Adaptations after M1 (2026-12-11)
-- **New 4c, do first: running costs of lignite and hard coal.** Baseline mean marginal cost lignite 112,
-  hard coal 89 EUR/MWh, so coal runs before lignite (Jan: coal 1.9 vs 0.8 TWh observed, lignite 0.5 vs
-  1.4). Review fuel prices (`conventional: dynamic_fuel_price: true`, ~3 min rebuild), the 2025 CO2 price
-  and efficiencies, all from published 2025 values (allowed for any week). Not tuned to observed prices.
+- **4c, do first: running costs of the thermal fleet.**
+  1. *Fuel and CO2 prices of 2025* from published values (monthly fuel prices with
+     `conventional: dynamic_fuel_price: true`, ~3 min rebuild, or values set in `calibrate()`; EUA
+     price 2025). Allowed for any week.
+  2. *Efficiencies:* 20 of 36 German lignite plants have no efficiency in `powerplants.csv` and the model
+     uses mostly 0.33 (mean marginal cost lignite 112 > coal 89 EUR/MWh). Fill plant-specific values from
+     a published source (plant data, UBA/BNetzA lists, literature by commissioning year), not from prices.
+  3. *Cost spread within a node:* each node merges all plants of a carrier into one block with one
+     efficiency, so supply rises in large steps (M1 report, section 6: model coal 0 → 9 → 15 GW, observed
+     a gradual slope). Split each German thermal generator into 2–3 efficiency classes from the units at
+     that bus in `powerplants.csv` (same total `p_nom`, own `marginal_cost` each). Holds for any week.
 - **Biomass availability** into the 4a fallback: runs flat at 9 GW vs ~5.5 GW observed; cap by full-load
   hours from annual statistics (2024, or 2025 without September).
+- **4b widened:** must-run is not only lignite. At prices ≤ 0 in June about 9 GW thermal still ran
+  (lignite 2.9, hard coal 1.1, gas 1.2, biomass+waste 4.2 GW; context, not targets). Apply the CHP
+  floor to every carrier with CHP units (gas, hard coal, lignite, biomass, waste; share from the CHP flag
+  `Set == 'CHP'` in `powerplants.csv`), plus a constant industrial base for gas from statistics.
 - Targets to check in the M1 report: Jan gas towards 1.3 TWh (baseline 0.1), lignite towards 1.4 TWh
   (0.5); Jun lignite 0.9 TWh (0).
-- **Lignite minimum operation: options (group to decide).** Context, not a fit target: observed lignite
+- **Lignite minimum operation: options (decision below).** Context, not a fit target: observed lignite
   (scored hours) Jan 3.1 / 8.3 / 12.6 GW min / mean / max, Jun 2.5 / 5.4 / 9.9 GW; in June hours with price
   ≤ 0 still 2.9 GW. Model: 0 in June. Capacity 15.0 GW.
   - **A. Leave to M6 (unit commitment).** + The real mechanism (minimum stable load ~35–50 %, start-up
@@ -73,9 +87,9 @@ plants must run when heat is needed (more surplus, negative prices, curtailment 
   - **D. Reserve requirement** (published FCR/aFRR volumes, regelleistung.net, allowed): online thermal
     units must hold up/down reserve, as a constraint in `custom_extra_functionality`. + Physical, sourced,
     any week. − More work; in an LP it acts as a floor on all thermal plants, not specifically lignite.
-  - **Recommendation:** C first (part of 4c), then B as a transitional floor with a documented value,
-    replaced by UC in M6. Reason: M5 and M3 should be judged with a realistic thermal base; A leaves
-    two steps on a wrong base.
+  - **Adopted (2026-12-11): C, then B.** C is task 4c. Then **4d**: `p_min_pu = MIN_LIG × p_max_pu` for
+    German lignite after 4a, `MIN_LIG` from literature (state the source), removed or reduced when M6
+    adds unit commitment. Reason: M5 and M3 are judged with a realistic thermal base.
 - Minor: hydro (run-of-river + reservoir) Jan 0.69 TWh vs 0.35 measured; check the ror profile.
 
 ## Tasks

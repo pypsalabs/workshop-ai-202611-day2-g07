@@ -48,7 +48,7 @@ high German renewable infeed (flow-based market coupling leaves less room then).
   sign of CH in June (model +406, observed −46); NL in January (−572 vs −90).
 - NO and SE (~150 GWh/week observed import) stay a known limit: feeding in their observed flows would use
   outcomes, which is forbidden for the test week.
-- Possibly done before M3 (see M3, order open).
+- Runs before M3 (adopted 2026-12-11): 3rd in the run order, after M2 and M4.
 
 ## Tasks
 1. **Import capability (4d):** in `calibrate()`, `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`

@@ -1,5 +1,7 @@
 # M3 – How renewables bid in the market and how their curtailment is priced in redispatch
 
+Run order: 4th, after M2, M4 and M5 (see README).
+
 ## Goal
 Two known errors of the baseline:
 - The model never has negative prices (June: 32 observed hours), because wind and solar bid ~0 EUR/MWh
@@ -52,7 +54,7 @@ stays unchanged; the *model* must stop producing grid-caused solar curtailment.
   clipped once over all carriers, so it still counts only grid-caused curtailment. Check in the M1 report:
   solar share of grid-caused curtailment ≈ 0, total not inflated.
 - If 3a makes solar must-take in both runs, keep the grid-run solar cost anyway (consistency).
-- **Order with M5: recommendation M5 before M3** (group to confirm). In the June market run Germany
+- **Order: M5 runs before M3** (adopted 2026-12-11). In the June market run Germany
   exports up to 34.8 GW at midday (observed max 15.1 GW): neighbours absorb the surplus at ~0 EUR/MWh, so
   negative bids (3a) would mostly raise exports instead of lowering the price. Judging 3a on that model
   invites larger shares or premiums than the sources support (tuning one step to compensate another).

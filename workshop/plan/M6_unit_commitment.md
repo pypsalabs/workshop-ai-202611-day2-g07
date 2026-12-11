@@ -18,6 +18,15 @@ start-up costs and minimum up/down times create must-run, negative prices and ev
   ramp limits).
 - Solver settings in `config/config.backcast.yaml` are LP-only (barrier, crossover).
 
+## Adaptations after M1 (2026-12-11)
+- Run order: 5th, after M3. Baseline check: `p_min_pu` 0 everywhere, no UC attributes (M1 report §6).
+- **Replaces the transitional lignite floor of M4 (4d):** remove it (or keep only its CHP part) when
+  lignite becomes committable, to avoid double counting.
+- If M4 4c split the thermal generators into efficiency classes, commit per class (less lumpy than one
+  unit per node and carrier).
+- Check in the M1 report: thermal output by price band rises gradually and stays above zero at low prices;
+  evening peaks appear.
+
 ## Tasks
 1. `calibrate()`: `committable=True` for lignite, coal, CCGT, nuclear (DE and neighbours); parameters read
    from `data/unit_commitment.csv`; `start_up_cost = EUR/MW × p_nom`. OCGT, oil, biomass stay LP.

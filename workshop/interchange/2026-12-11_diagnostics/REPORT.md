@@ -17,9 +17,13 @@ Baseline model as handed out, no calibration yet. The training weeks are 6 to 12
   renewables and the cheap coal.
 - **June curtailment comes from all three technologies at once.** Observed curtailment follows the
   wind, with no midday solar peaks.
+- **Thermal plants switch fully on or off in the model; in reality they ramp with the price and never
+  go to zero** (section 6). `p_min_pu` is 0 for every thermal plant, and there is no unit commitment.
+  In June about 8.5 GW of thermal power still ran in hours with prices at or below zero.
 
-Order of the next steps follows from this: wind and solar inputs first (M2), then dispatch rules (M3,
-M4), then borders (M5).
+Order of the next steps (adapted after this report, see `workshop/plan/README.md`): wind (M2), then
+plant costs, availability and must-run (M4), then borders (M5), then renewable bidding (M3), then unit
+commitment (M6).
 
 ## Scores of the baseline
 
@@ -106,6 +110,41 @@ EUR/MWh at midday in June. It misses:
   premium (M6).
 - **Negative prices.** Renewables bid at ~0 and every thermal plant can switch off (M3 for renewable
   bids, M4 for must-run).
+
+## 6. Observed price against observed output: how plants respond to price
+
+![Output by price band, model vs observed](report/price_response.png)
+
+Each technology's mean output per price band. Observed output is grouped by observed price, model
+output by model price. Data: [report/price_response.csv](report/price_response.csv).
+
+| June, observed, GW | ≤ 0 (34 h) | 0–50 (19 h) | 50–100 (80 h) | 100–150 (32 h) | > 150 (3 h) |
+|---|---|---|---|---|---|
+| Lignite | 2.9 | 4.1 | 5.6 | 8.0 | 9.7 |
+| Hard coal | 1.1 | 1.5 | 1.8 | 2.9 | 5.1 |
+| Gas | 1.2 | 1.4 | 2.1 | 3.1 | 5.4 |
+| Biomass incl. waste | 4.2 | 4.4 | 4.7 | 5.1 | 5.3 |
+| Net import | −11.1 | −4.2 | +1.8 | +5.1 | +12.0 |
+
+- **In reality every thermal technology rises gradually with the price** (correlation 0.77 to 0.92
+  for lignite, hard coal, gas and biomass in both weeks) **and none goes to zero.** At prices at or
+  below zero in June, lignite 2.9, hard coal 1.1, gas 1.2 and biomass with waste 4.2 GW still ran.
+  That is about 9 GW of must-run, or plants too inflexible to switch off for a few hours: combined
+  heat and power, industry, minimum stable load, reserve provision.
+- **The model is a staircase of blocks.** Hard coal jumps from 0 to 9 to 15 GW across the bands in
+  January. Lignite and gas stay at 0 in June. Biomass sits at 9 to 10.5 GW at any price.
+- **Causes found in the network:**
+  - `p_min_pu` is 0 for every thermal carrier, with no start-up costs, no minimum up or down times, no
+    ramp limits and no committable units. `data/unit_commitment.csv` holds PyPSA-Eur's values (minimum
+    load lignite 0.5, nuclear 0.5, CCGT 0.45, coal 0.38, OCGT 0.2), but the baseline doesn't use them.
+  - Each node merges all its plants of one carrier into one block with one efficiency. Costs differ
+    between nodes (efficiency of hard coal 0.33 to 0.45, CCGT 0.38 to 0.59), but each block is large.
+  - Lignite efficiency is mostly 0.33. 20 of 36 German lignite plants in the plant list have no
+    efficiency value, which probably means a low default was filled in. This explains the lignite cost
+    of 112 EUR/MWh, above coal (89).
+- Caveat: price and output are both driven by demand minus wind and solar; this is correlation, not
+  cause. **These observed values show which mechanisms are missing. They must not set floors or slopes**
+  (that would fit the model to the training weeks). Values come from literature and plant data (M4, M6).
 
 ## Figures per week
 

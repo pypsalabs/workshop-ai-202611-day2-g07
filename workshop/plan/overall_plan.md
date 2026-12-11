@@ -5,6 +5,21 @@ status and score tables are in [README.md](README.md). This document explains th
 the task, the approach, the decisions taken and the data used. The first draft of this plan is in the
 git history of this file (commit `b7d0fc7`).
 
+## 0. Changes after M1 (2026-12-11)
+
+The M1 report (`workshop/interchange/2026-12-11_diagnostics/REPORT.md`) changed the plan; the step files
+and README carry the details and take precedence over the sections below.
+
+- **Order:** M1 → M2 → M4 → M5 → M3 → M6 → M7 (borders before renewable bidding).
+- **M2:** offshore capacity first moved to the published sea split (Baltic 1.8, not 4.9 GW), then the
+  wind curves. Solar availability not adapted.
+- **M4:** new first sub-step 4c on plant costs (2025 fuel/CO2 prices, missing lignite efficiencies,
+  cost spread within a node); must-run for every CHP carrier; biomass availability; transitional lignite
+  floor (4d) until M6.
+- **M3:** no grid-caused solar curtailment (TSO curtailment hits wind).
+- **M5:** seasonal published NTC per border as `s_max_pu`; flows are not matched.
+- **M6:** replaces the lignite floor; commits per efficiency class if M4 split the generators.
+
 ## 1. Task
 
 Calibrate the PyPSA-Eur model of the German power system of 2025 (100 German nodes, nine neighbours)

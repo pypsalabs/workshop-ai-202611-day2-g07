@@ -131,3 +131,44 @@ cols = ["week", "price_mae", "price_bias", "price_correlation", "price_model_mea
         "curtailment_model_gwh", "curtailment_observed_gwh", "curtailment_daily_correlation"]
 m[cols].round(2).to_csv(OUT / "scores.csv", index=False)
 print(m[cols].round(2).T.to_string())
+
+# 5. price response: output per technology by price band, observed (own price) vs model (own price) -----
+BANDS, BLABELS = [-1e4, 0, 50, 100, 150, 1e4], ["≤0", "0–50", "50–100", "100–150", ">150"]
+TECHS = ["Lignite", "Coal", "Gas", "Biomass", "Net import"]
+rows = []
+fig, axes = plt.subplots(2, len(TECHS), figsize=(7.6, 4.4), sharex=True)
+for r, (week, label) in enumerate(WEEKS.items()):
+    d = pd.read_csv(HERE / week / f"diagnostics_{week}.csv", index_col=0)
+    for src, price, color, marker in (("observed", d.price_observed, INK, "D"),
+                                      ("market", d.price_model, MODEL, "o")):
+        band = pd.cut(price, BANDS, labels=BLABELS)
+        for c, tech in enumerate(TECHS):
+            g = (d[f"gen_{src}_{tech}"] / 1e3).groupby(band, observed=False)
+            mean, hours = g.mean(), g.size()
+            for b in BLABELS:
+                rows.append((week, src, tech, b, hours[b], mean[b]))
+            ok = hours > 0
+            x = np.arange(len(BLABELS))[ok.values]
+            ax = axes[r, c]
+            ax.plot(x, mean[ok].values, color=color, lw=1.2, marker=marker, ms=4.5 if marker == "o" else 4,
+                    mew=0, zorder=3, label="model, market run" if src == "market" else "observed")
+    for c, tech in enumerate(TECHS):
+        ax = axes[r, c]
+        ax.axhline(0, color=INK, lw=0.5)
+        ax.set_title(f"{tech}" if r == 0 else "", loc="left", fontsize=8.5)
+        ax.set_xticks(range(len(BLABELS)), BLABELS, fontsize=6.5, rotation=45)
+        ax.tick_params(axis="y", labelsize=7)
+    axes[r, 0].set_ylabel(label, fontsize=8, color=st.TEXT)
+axes[1, 0].legend(loc="upper left", frameon=False, fontsize=7)
+fig.suptitle("Output in Germany by day-ahead price band, GW (mean per band)", x=0.01, ha="left",
+             fontweight="bold", fontsize=10)
+fig.supxlabel("Price band, EUR/MWh (observed output by observed price, model output by model price). "
+              "Biomass incl. waste; net import negative = export.", x=0.01, ha="left", fontsize=7.5,
+              color=st.FAINT)
+save(fig, "price_response")
+pr = pd.DataFrame(rows, columns=["week", "source", "technology", "price_band", "hours", "mean_gw"])
+pr.round(2).to_csv(OUT / "price_response.csv", index=False)
+print(pr[pr.source == "observed"].pivot_table(index=["week", "price_band"], columns="technology",
+                                               values="mean_gw", sort=False).round(1).to_string())
+print(pr[pr.source == "market"].pivot_table(index=["week", "price_band"], columns="technology",
+                                             values="mean_gw", sort=False).round(1).to_string())
