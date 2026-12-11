@@ -1,0 +1,22 @@
+# Settings of fit_ws.py (M2c, options S0-S8). Fixed by METHOD.md; every option is a switch here.
+# Do not change values to make an option pass (M2c rule 5). Later option subagents add their own section.
+
+curve:            # current state on p_max_pu (balanced preset of workshop/wind_fit.yaml, M2.3)
+  smooth: 0.03
+  knots:
+    onwind: [0.0, 0.1, 0.25, 0.45, 0.7, 1.0]
+    offwind: [0.0, 0.15, 0.3, 0.5, 0.7, 0.8855]
+  seasons:        # step seasons as in workshop/wind_fit.yaml
+    winter: [1, 2, 3, 10, 11, 12]
+    summer: [4, 5, 6, 7, 8, 9]
+  penalty_hours: season   # sqrt(N) with N = training hours of the season, as fit_wind.solve (METHOD 2.1)
+
+options:
+  S0:             # reference = one curve offshore, candidate = winter/summer step (METHOD.md 6, S0)
+    technology: offwind
+    reference: {seasonal: false}
+    candidate: {seasonal: true}
+  REPRO:          # control: M2.3 numbers of cv_timeseries.py (not an option)
+    # one curve onshore, step offshore; joint fit with sqrt(N) over all training hours and the annual
+    # windy quantile as in cv_timeseries.py, then again with the METHOD.md definitions
+    seasonal: {onwind: false, offwind: true}

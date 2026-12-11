@@ -153,7 +153,7 @@ Nach 0f darf der Orchestrator bei Zeitüberschreitung S3, S4, S8.2, S8.3 als „
 |---|---|---|
 | Y | Zielreihe | `workshop/interchange/2026-12-11_wind-calibration/forecast_wind_2025_without_september.csv` |
 | N | Netz vor `calibrate()`: Generatoren, `p_nom`, `p_max_pu`, Busse | `resources/de-backcast-2025/networks/backcast_2025.nc`, danach `calibration.relocate_offshore(n)` |
-| D1 | Knotenmittel je deutschem Bus (offshore je Bus und Träger `offwind-ac`/`-dc`/`-float`, soweit vorhanden; onshore je Bus): `wnd100m` (m/s), `wnd_shear_exp` (–), `wnd_azimuth`, `temperature` (K), stündlich UTC, zellgewichtet mit `availability_matrix_<träger>.nc` (Gewicht wie in D1-README) | `workshop/interchange/2026-12-11_wind-timeseries/data_weather/‹datei›` + README |
+| D1 | Knotenmittel je deutschem Bus (offshore je Bus und Träger `offwind-ac`/`-dc`/`-float`, soweit vorhanden; onshore je Bus): `wnd100m` (m/s), `wnd_shear_exp` (–), `wnd_azimuth`, `temperature` (°C, D1-NOTES; Korrektur 2026-12-11, siehe Abschnitt 11), stündlich UTC, zellgewichtet mit `availability_matrix_<träger>.nc` (Gewicht wie in D1-README) | `workshop/interchange/2026-12-11_wind-timeseries/data_weather/‹datei›` + README |
 | D2 | Flottenparameter, Schema `group, item, quantity, value, low, high, unit, source, retrieved, status` | `workshop/interchange/2026-12-11_wind-timeseries/data_fleet/‹datei›.csv` |
 | T | Referenz-Leistungskurve | atlite `resources/windturbine/NREL_ReferenceTurbine_2020ATB_5.5MW.yaml` (Paket in `.pixi/envs/default/…/atlite/`) |
 
@@ -285,7 +285,7 @@ Eingangsgeschwindigkeit der Leistungskurve (vor S1b/S1c bzw. vor `g`). `ρ₀ = 
 (ISA-Normdichte, Bezug der Herstellerkurven). `T_hub = T_2m − Γ · (h − 2 m)`, `Γ = 0,0065 K/m`;
 `p_hub = 101325 Pa · (1 − Γ·h/288,15 K)^{g/(R_d Γ)}`, `g = 9,80665 m/s²`, `R_d = 287,05 J/(kg K)`
 (Normatmosphäre ISA, Geländehöhe 0 m angenommen, D1 liefert keine Höhe); `ρ = p_hub / (R_d · T_hub)`.
-`temperature` aus D1 (2-m-Lufttemperatur des Cutouts, K). Kann die Saisonstufe ersetzen: Ist S5
+`temperature` aus D1 (2-m-Lufttemperatur des Cutouts in °C laut D1; `T_2m[K] = T_2m[°C] + 273,15`). Kann die Saisonstufe ersetzen: Ist S5
 angenommen und der Stand noch kurvenbasiert mit Stufe, wird nichts weiter getestet (S5 setzt eine
 Windgeschwindigkeits-Kette voraus).
 
@@ -421,3 +421,9 @@ W27,Übernahme,"apply_wind_availability ersetzt p_max_pu je (Bus, Träger); appl
 W28,Reihenfolge,"Ist weder Kette noch S2 angenommen, laufen S5, S8.1, S3, S4, S8.2 als weitere Kettenschritte, die verlängerte Kette wird jeweils erneut gegen den aktuellen Stand geprüft","M2c sagt nicht, worauf Geschwindigkeits-Optionen ohne angenommene Kette aufbauen","Methoden-Subagent","Reihenfolge"
 W29,Budget,"Max. 10 gefittete Zahlen je Technologie im Endstand; Option, die darüber führt, wird nicht gerechnet","M2c Parameter budget","M2c","Im S2-Pfad nach angenommenem S8.4 keine weiteren Parameter-Optionen"
 ```
+
+## 11. Korrekturen nach der Festlegung (Regel 0.5: nur bei Fehler)
+
+- 2026-12-11, Orchestrator: D1 liefert `temperature` in °C, nicht in K (D1-NOTES). Abschnitt 4 und S5
+  korrigiert: `T_2m[K] = T_2m[°C] + 273,15`. Reine Einheitenkorrektur, keine Änderung an Formel,
+  Parametern oder Regel; gemeldet vom Options-Subagenten S0 vor jeder S5-Rechnung.

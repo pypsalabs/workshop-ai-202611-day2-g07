@@ -1,0 +1,23 @@
+technology,config,option,model,month,rmse_gw,mae_gw,bias_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,hours,windy_hours
+offwind,reference,S0,"curve, one curve",1,1.06597,0.81590,0.16882,0.16882,0.76923,0.24558,0.81951,744,186
+offwind,reference,S0,"curve, one curve",2,0.98960,0.75324,-0.51353,0.51353,1.13621,0.52723,0.92752,672,168
+offwind,reference,S0,"curve, one curve",3,0.73882,0.58760,-0.12852,0.12852,0.85203,0.19019,0.92199,744,186
+offwind,reference,S0,"curve, one curve",4,0.78866,0.59620,0.32402,0.32402,1.03502,0.33809,0.86646,720,180
+offwind,reference,S0,"curve, one curve",5,0.93379,0.72213,0.16338,0.16338,1.04983,0.20579,0.82095,744,186
+offwind,reference,S0,"curve, one curve",6,1.14688,0.92046,0.44431,0.44431,1.05630,0.46567,0.75609,720,180
+offwind,reference,S0,"curve, one curve",7,0.92875,0.68275,0.37500,0.37500,1.03472,0.37528,0.81549,744,186
+offwind,reference,S0,"curve, one curve",8,0.96736,0.74914,0.04838,0.04838,1.11929,0.13092,0.78338,744,186
+offwind,reference,S0,"curve, one curve",10,0.93971,0.77448,-0.17878,0.17878,0.82536,0.35716,0.84567,744,186
+offwind,reference,S0,"curve, one curve",11,1.08734,0.87343,-0.46892,0.46892,1.07398,0.50038,0.88087,720,180
+offwind,reference,S0,"curve, one curve",12,1.03692,0.84011,-0.67417,0.67417,1.43008,0.67436,0.91367,744,186
+offwind,candidate,S0,"curve, winter/summer step",1,1.17506,0.89379,0.47014,0.47014,0.64357,0.48706,0.81893,744,186
+offwind,candidate,S0,"curve, winter/summer step",2,0.89525,0.67581,-0.30034,0.30034,0.89670,0.36807,0.92467,672,168
+offwind,candidate,S0,"curve, winter/summer step",3,0.74782,0.61668,0.12942,0.12942,0.65573,0.22540,0.91991,744,186
+offwind,candidate,S0,"curve, winter/summer step",4,0.71254,0.54249,0.13586,0.13586,1.00463,0.27582,0.85935,720,180
+offwind,candidate,S0,"curve, winter/summer step",5,0.92397,0.70708,-0.20062,0.20062,1.31515,0.35268,0.81953,744,186
+offwind,candidate,S0,"curve, winter/summer step",6,0.97638,0.77247,0.05324,0.05324,1.20962,0.20905,0.75668,720,180
+offwind,candidate,S0,"curve, winter/summer step",7,0.80569,0.60154,0.12414,0.12414,1.02755,0.22368,0.81389,744,186
+offwind,candidate,S0,"curve, winter/summer step",8,0.96099,0.75645,-0.24945,0.24945,1.38086,0.26779,0.78267,744,186
+offwind,candidate,S0,"curve, winter/summer step",10,0.95402,0.74258,0.10936,0.10936,0.55366,0.37934,0.84636,744,186
+offwind,candidate,S0,"curve, winter/summer step",11,1.00880,0.77041,-0.22162,0.22162,0.80888,0.34695,0.87869,720,180
+offwind,candidate,S0,"curve, winter/summer step",12,0.88154,0.68894,-0.41725,0.41725,1.16648,0.43164,0.91361,744,186

@@ -1,0 +1,25 @@
+technology,config,model,fold,all_y@0,all_y@0.15,all_y@0.3,all_y@0.5,all_y@0.7,all_y@0.8855,all_sum_rises_raw,edge_sum_rises_all,winter_y@0,winter_y@0.15,winter_y@0.3,winter_y@0.5,winter_y@0.7,winter_y@0.8855,winter_sum_rises_raw,summer_y@0,summer_y@0.15,summer_y@0.3,summer_y@0.5,summer_y@0.7,summer_y@0.8855,summer_sum_rises_raw,edge_sum_rises_winter,edge_sum_rises_summer
+offwind,reference,"curve, one curve",without_1,0.00000,0.10824,0.19689,0.30793,0.43129,0.56072,0.56072,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_2,0.00000,0.10801,0.19751,0.30636,0.42364,0.54458,0.54458,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_3,0.00000,0.10938,0.19764,0.30659,0.42753,0.55179,0.55179,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_4,0.00000,0.11396,0.20497,0.31420,0.43357,0.55422,0.55422,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_5,0.00000,0.10939,0.19971,0.31174,0.43220,0.55632,0.55632,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_6,0.00000,0.10912,0.19884,0.31108,0.43604,0.56464,0.56464,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_7,0.00000,0.11296,0.20413,0.31456,0.43433,0.55723,0.55723,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_8,0.00000,0.10746,0.19797,0.31091,0.43247,0.55560,0.55560,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_10,0.00000,0.10657,0.19418,0.30376,0.42607,0.55569,0.55569,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_11,0.00000,0.10770,0.19694,0.30622,0.42366,0.54455,0.54455,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",without_12,0.00000,0.10963,0.19662,0.30097,0.41769,0.53998,0.53998,False,,,,,,,,,,,,,,,,
+offwind,reference,"curve, one curve",all,0.00000,0.10924,0.19858,0.30855,0.42902,0.55332,0.55332,False,,,,,,,,,,,,,,,,
+offwind,candidate,"curve, winter/summer step",without_1,,,,,,,,,0.00000,0.12593,0.22947,0.35386,0.47811,0.59533,0.59533,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False
+offwind,candidate,"curve, winter/summer step",without_2,,,,,,,,,0.00000,0.12362,0.22648,0.34691,0.46410,0.57035,0.57035,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False
+offwind,candidate,"curve, winter/summer step",without_3,,,,,,,,,0.00000,0.12986,0.23274,0.35271,0.47209,0.57859,0.57859,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False
+offwind,candidate,"curve, winter/summer step",without_4,,,,,,,,,0.00000,0.12440,0.22601,0.34682,0.46767,0.57875,0.57875,0.00000,0.11037,0.19465,0.28696,0.37917,0.46445,0.46445,False,False
+offwind,candidate,"curve, winter/summer step",without_5,,,,,,,,,0.00000,0.12440,0.22601,0.34682,0.46767,0.57875,0.57875,0.00000,0.10179,0.18345,0.27790,0.36937,0.45893,0.45893,False,False
+offwind,candidate,"curve, winter/summer step",without_6,,,,,,,,,0.00000,0.12440,0.22601,0.34682,0.46767,0.57875,0.57875,0.00000,0.10121,0.18114,0.27592,0.37962,0.48643,0.48643,False,False
+offwind,candidate,"curve, winter/summer step",without_7,,,,,,,,,0.00000,0.12440,0.22601,0.34682,0.46767,0.57875,0.57875,0.00000,0.10778,0.19135,0.28381,0.37797,0.47396,0.47396,False,False
+offwind,candidate,"curve, winter/summer step",without_8,,,,,,,,,0.00000,0.12440,0.22601,0.34682,0.46767,0.57875,0.57875,0.00000,0.09660,0.17832,0.27581,0.37225,0.46628,0.46628,False,False
+offwind,candidate,"curve, winter/summer step",without_10,,,,,,,,,0.00000,0.12036,0.21991,0.34195,0.46839,0.59051,0.59051,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False
+offwind,candidate,"curve, winter/summer step",without_11,,,,,,,,,0.00000,0.12225,0.22493,0.34764,0.46593,0.57215,0.57215,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False
+offwind,candidate,"curve, winter/summer step",without_12,,,,,,,,,0.00000,0.12530,0.22342,0.33724,0.45611,0.56707,0.56707,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False
+offwind,candidate,"curve, winter/summer step",all,,,,,,,,,0.00000,0.12440,0.22601,0.34682,0.46767,0.57875,0.57875,0.00000,0.10346,0.18585,0.28034,0.37568,0.46940,0.46940,False,False

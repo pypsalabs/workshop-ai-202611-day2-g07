@@ -1,0 +1,5 @@
+technology,config,rmse_gw,mae_gw,abs_bias_gw,rmse_windy_gw,duration_gw,corr,rmse_month_sd_gw,rmse_aug_gw,rmse_oct_gw,rmse_aug_oct_gw
+onwind,as cv_timeseries.py,2.36432,1.76236,0.59017,3.40662,0.87443,0.95547,0.54204,1.58724,2.69191,2.13957
+onwind,METHOD.md definitions,2.36432,1.76236,0.59017,3.26705,0.87443,0.95547,0.54204,1.58724,2.69191,2.13957
+offwind,as cv_timeseries.py,0.91282,0.70511,0.21684,1.09651,0.31988,0.84872,0.13039,0.96366,0.95551,0.95958
+offwind,METHOD.md definitions,0.91292,0.70620,0.21922,0.96935,0.32432,0.84857,0.12894,0.96099,0.95402,0.95751
