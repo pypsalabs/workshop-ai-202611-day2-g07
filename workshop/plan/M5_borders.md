@@ -30,6 +30,15 @@ high German renewable infeed (flow-based market coupling leaves less room then).
       borders (pre-auction data, allowed for every week);
   (b) per-border scaling to published NTC directly (also not overfitting, since NTCs are not outcomes);
   (c) rule in bus count combined with interconnector rating per bus.
+- **Decided (2026-12-11): option (b).** The rule acts on `s_max_pu` (and `p_max_pu` of the DC link to BE),
+  per border, not on GW, and should only reduce it a little below the default 0.7:
+  `s_max_pu[border] = 0.7 · min(1, NTC_published[border] / usable_model[border])`, the same value for all
+  lines of a border, interior lines unchanged. Source of `NTC_published`: published pre-auction
+  capacities (ENTSO-E / TSO NTC, or JAO flow-based limits); note the source and the period in
+  `calibration.py`. Fixed values for all weeks (no sweep against training scores).
+- **Check first in M5:** if a published value would push `s_max_pu` far below 0.7 (CH is the likely case,
+  14 GW usable in the model), show the group the factor per border before applying. A large cut there
+  conflicts with "only a little", and that conflict is the group's call.
 
 ## Tasks
 1. **Import capability (4d):** in `calibrate()`, `n.lines.loc[crossborder, "s_max_pu"] = X_BORDER`
