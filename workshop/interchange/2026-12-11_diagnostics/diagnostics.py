@@ -127,9 +127,10 @@ def stack(ax, t, df):
     return cols
 
 
-def note(ax, text, loc=(1, 1)):
-    ax.annotate(text, loc, xycoords="axes fraction", xytext=(0, 6), textcoords="offset points", ha="right",
-                va="bottom", fontsize=7.5, color=st.TEXT)
+def note(ax, text):
+    """Small note in the upper right corner inside the axes, on a white backing."""
+    ax.text(0.99, 0.97, text, transform=ax.transAxes, ha="right", va="top", fontsize=7, color=st.TEXT,
+            zorder=5, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.5))
 
 
 def save(fig, out, name):
@@ -179,6 +180,7 @@ def diagnose(week, label):
     ax.plot(t, meas["Residual load"] / 1e3, color=INK, lw=0.6, ls="--")
     ax.axhline(0, color=INK, lw=0.5)
     ax.set_title("Load and residual load, GW", loc="left")
+    note(ax, "residual: model = load minus available wind and solar,\nobserved = load minus measured output")
     ax.legend(handles=[plt.Line2D([], [], color=MODEL, lw=1.3, label="model"),
                        plt.Line2D([], [], color=INK, lw=0.8, label="observed"),
                        plt.Line2D([], [], color="#666666", lw=0.8, ls="--", label="residual")],
@@ -190,6 +192,8 @@ def diagnose(week, label):
         note(ax, f"week {avail[k].sum() / 1e3:,.0f} vs {measured_vre[k].sum() / 1e3:,.0f} GWh")
         ax.set_ylim(bottom=0)
     for ax in axes.flat:
+        lo, hi = ax.get_ylim()
+        ax.set_ylim(lo, hi + 0.22 * (hi - lo))  # room for the note
         day_axis(ax, t)
     fig.suptitle(f"Germany, {label}: inputs of the model against measured data", x=0.01, ha="left",
                  fontweight="bold", fontsize=10)
@@ -229,8 +233,8 @@ def diagnose(week, label):
               if any(g in m.columns and (m[g].abs() > 1).any() for m in mixes.values())]
     handles = [Patch(facecolor=st.GROUPS.get(g, EXTRA.get(g, st.NEUTRAL)), label=g) for g in groups]
     handles.append(plt.Line2D([], [], color=INK, lw=0.9, label="Load"))
-    fig.legend(handles=handles, loc="outside lower center", ncols=8, frameon=False, fontsize=7.5,
-               handlelength=0.9, handleheight=0.9)
+    axes[-1].legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=8,
+                    frameon=False, fontsize=7.5, handlelength=0.9, handleheight=0.9)
     fig.suptitle(f"Electricity generation in Germany, {label}", x=0.01, ha="left", fontweight="bold",
                  fontsize=10)
     save(fig, out, "mix")
@@ -333,9 +337,9 @@ def diagnose(week, label):
             ax.xaxis.set_major_locator(mdates.DayLocator(interval=2, tz=t.tz))
             ax.xaxis.set_major_formatter(mdates.DateFormatter("%d", tz=t.tz))
             ax.set_xlim(t[0], t[-1])
-        fig.legend(handles=[plt.Line2D([], [], color=MODEL, lw=1.1, label=f"model, {v} run"),
-                            plt.Line2D([], [], color=INK, lw=0.8, label=f"observed {refname}")],
-                   loc="outside lower center", ncols=2, frameon=False, fontsize=7.5)
+        axes[2, 1].legend(handles=[plt.Line2D([], [], color=MODEL, lw=1.1, label=f"model, {v} run"),
+                                   plt.Line2D([], [], color=INK, lw=0.8, label=f"observed {refname}")],
+                          loc="lower left", frameon=False, fontsize=7)
         fig.suptitle(f"Net import into Germany per border, {label}, GW (positive = import)", x=0.01,
                      ha="left", fontweight="bold", fontsize=10)
         save(fig, out, f"borders_{v}")
@@ -353,8 +357,10 @@ def diagnose(week, label):
         ax.bar(x + dx, weekly[col].fillna(0), 0.19, color=c, alpha=a, lw=0, zorder=2)
     ax.axhline(0, color=INK, lw=0.5)
     ax.set_xticks(x, [c + ("*" if c in NOT_MODELLED else "") for c in weekly.index])
+    lo, hi = ax.get_ylim()
+    ax.set_ylim(lo, hi + 0.25 * (hi - lo))
     st.legend_squares(ax, [(c, col, a) for col, (c, a, _) in zip(weekly.columns, styles)],
-                      loc="lower left", ncols=4, fontsize=7.5)
+                      loc="upper left", ncols=4, fontsize=7.5)
     ax.set_title(f"Weekly net import into Germany per border, {label}, GWh", loc="left")
     ax.set_xlabel("* not modelled; LU in the market run: inside the price zone", fontsize=7.5,
                   color=st.FAINT, loc="right")

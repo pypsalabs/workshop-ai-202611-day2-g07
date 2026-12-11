@@ -11,8 +11,8 @@ in its interchange folder (convention: `workshop/interchange/README.md`), commit
 
 | Step | File | Content | Status |
 |---|---|---|---|
-| M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, import/export vs observed | **ready to start**: data fetched, script open |
-| M2 | [M2_wind.md](M2_wind.md) | Wind availability `p_max_pu_cal = f(p_max_pu)`, onshore and offshore separately | data fetched, fit open |
+| M1 | [M1_diagnostics.md](M1_diagnostics.md) | Diagnostics: inputs, mix, curtailment by technology, prices, import/export vs observed | **done** 2026-12-11: `workshop/interchange/2026-12-11_diagnostics/diagnostics.py`, findings in its `NOTES.md` |
+| M2 | [M2_wind.md](M2_wind.md) | Wind availability `p_max_pu_cal = f(p_max_pu)`, onshore and offshore separately | **next**; data fetched, fit open |
 | M3 | [M3_renewable_dispatch.md](M3_renewable_dispatch.md) | Renewables as must-take / negative bids in the market run (no flexible plant); expensive renewable curtailment in redispatch | open |
 | M4 | [M4_availability_mustrun.md](M4_availability_mustrun.md) | Plant unavailability (announced outages, fallback availability factors); CHP must-run floors from heat demand (public temperature data) | open |
 | M5 | [M5_borders.md](M5_borders.md) | Import capability (`s_max_pu` of cross-border lines) and export limit at high renewables | open |
@@ -25,7 +25,8 @@ Order: M1 first (every later step uses its plots to judge a change), then M2 →
 then M7. Inputs first (wind, availability), market rules next, unit commitment last because it is the
 slowest and interacts with M3/M4 (all three create negative prices and must-run; judge each on its own
 row in the score table, do not tune one to compensate another).
-After each of M2 to M6: rerun `backcast_all`, rerun the M1 diagnostics, add one row to the score
+After each of M2 to M6: rerun `backcast_all`, rerun the M1 diagnostics
+(`pixi run python workshop/interchange/2026-12-11_diagnostics/diagnostics.py`), add one row to the score
 table below. One change at a time, one commit per change.
 
 ## Score table (training weeks)
@@ -57,3 +58,7 @@ table below. One change at a time, one commit per change.
   2 DC links (BE, DK). No NO and SE (they exist in reality).
 - Energy-Charts API (no token) sign convention for cross-border data: **positive = import into DE**
   (checked: 6 Jan 2025 12:00 UTC, DE exporting ~10 GW, both `/cbpf` and `/cbet` sum −10).
+- Grid run has transmission losses (lines `p0 + p1 ≠ 0`, 0.6 to 0.8 GW inside DE); the market run has none
+  inside the zone (copper links). Energy balances must include them.
+- Baseline merit order puts hard coal (89 EUR/MWh) before lignite (112) and runs biomass flat at 9 GW;
+  observed: lignite baseload, gas 1.3 TWh/week in January (M1 `NOTES.md`).
